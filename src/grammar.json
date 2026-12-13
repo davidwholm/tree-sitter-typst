@@ -7,24 +7,46 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_line_start_check"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_token_shebang"
+              },
+              "named": true,
+              "value": "shebang"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_content_lb"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_line_content"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_line_start_check"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_content_lb"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_line_content"
+                  }
+                ]
               }
-            ]
-          }
+            }
+          ]
         }
       ]
     },
@@ -383,6 +405,22 @@
         {
           "type": "SYMBOL",
           "name": "_barrier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_line_start_check"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "heading"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -3686,6 +3724,10 @@
     {
       "type": "SYMBOL",
       "name": "_token_label_open"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_token_shebang"
     },
     {
       "type": "SYMBOL",

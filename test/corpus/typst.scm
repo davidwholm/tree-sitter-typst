@@ -137735,7 +137735,8 @@ typst/enum/issue-5719-enum-nested
     (item
       (text)))
   (item
-    (text)
+    (heading
+      (text))
     (text)))
 
 ====================
@@ -145078,7 +145079,8 @@ typst/list/issue-5719-list-nested
     (item
       (text)))
   (item
-    (text)
+    (heading
+      (text))
     (text)))
 
 ====================
@@ -181182,10 +181184,7 @@ typst/shebang/shebang
 --------------------
 
 (source_file
-  (code
-    (ERROR)
-    (ident))
-  (text)
+  (shebang)
   (parbreak)
   (comment)
   (comment)

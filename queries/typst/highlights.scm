@@ -5,6 +5,7 @@
 (tagged field: (ident) @tag)
 (field field: (ident) @tag)
 (comment) @comment
+(shebang) @keyword.directive
 
 ; CONTROL
 (let "let" @keyword.storage.type)

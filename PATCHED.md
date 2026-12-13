@@ -29,16 +29,21 @@ build with upstream's.
 
 ## Tests
 
-`tree-sitter test` reports 94 failures that upstream has too (mostly
-from Typst's own test suite, imported into `test/corpus/typst.scm`).
-A change is fine if it adds none:
+All corpus tests pass (`npx -y tree-sitter-cli@0.24.7 test`).  Two kinds:
 
-    npx -y tree-sitter-cli@0.24.7 test 2>&1 | sed 's/\x1b\[[0-9;]*m//g' \
-      | grep -E '^ *[0-9]+\. ✗'
+- `test/corpus/positive.scm` etc.: hand-written cases.  Each fix gets one.
+  `tree-sitter test -u` rewrites the whole file with spaces and adds blank
+  lines, so write new cases by hand (tab-indented) from
+  `tree-sitter parse --no-ranges` output.
+- `test/corpus/typst.scm`: Typst v0.15.1's own test suite, imported by
+  `test/import_typst_tests.py PATH/TO/typst` (a checkout at a release
+  tag).  Its trees are snapshots of this grammar, ERROR included, so they
+  only catch changes.  After a grammar change, check what changed with
+  `git diff`, then re-run the importer to accept the new trees.
 
-Each fix gets a case in `test/corpus/positive.scm`.  `tree-sitter test -u`
-rewrites the whole corpus file with spaces and adds blank lines, so write
-new cases by hand (tab-indented) from `tree-sitter parse` output.
+What is right is checked by `test/typst_errors.py`: it lists the tests
+that Typst parses without error (no `// Error:` annotation) but that this
+grammar parses with ERROR or MISSING.  It lists none now; keep it so.
 
 ## Updating from upstream
 
@@ -56,3 +61,19 @@ and regenerate.
   An external token `_immediate_math_colon` (zero-width) only matches
   when `:` follows the name directly and doesn't begin `:=` or `::=`.
   Tests: positive/434–436.
+- **Comments before a continuing `.method()` or `else`** on a later line
+  no longer end the expression.  positive/437–438.
+- **Loops end after their body in markup**, like `if`:
+  `A#for x in y {x}B`.  positive/439.
+- **`<` opens a label only when `<name>` is complete** (external token
+  `_token_label_open`); otherwise it is text, so `1 < 2` in markup is no
+  longer an error.  positive/440.
+- **A statement whose value ends in an `if`** (`#let a = if x {1}`)
+  ends at the newline; the scanner used to return before reaching the
+  end token.  positive/441.
+- **A heading may start a list item** (`- = Heading`, Typst 0.13).
+  Nested items (`- - b`) are not done: the inner item's indentation
+  would end the outer one.  positive/442.
+- **Shebang:** a `#!` first line is a `shebang` node (Typst 0.13),
+  emitted by the scanner before the zero-width line start check.
+  positive/443–444.

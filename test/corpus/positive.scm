@@ -6123,7 +6123,7 @@ positive/393
 
 (source_file
 	(item
-		(text)
+		(heading)
 		(section
 			(heading)
 			(content))))
@@ -6892,3 +6892,48 @@ c
 					(content
 						(text))))))
 	(text))
+
+
+=====================
+positive/442
+=====================
+- = Heading
+  body
+- x = y
+---------------------
+
+(source_file
+	(item
+		(heading
+			(text))
+		(text))
+	(item
+		(text)))
+
+
+=====================
+positive/443
+=====================
+#!/usr/bin/env typst
+#let a = 1
+---------------------
+
+(source_file
+	(shebang)
+	(code
+		(let
+			pattern: (ident)
+			value: (number))))
+
+
+=====================
+positive/444
+=====================
+#let a = 1
+---------------------
+
+(source_file
+	(code
+		(let
+			pattern: (ident)
+			value: (number))))

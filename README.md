@@ -21,18 +21,27 @@ The documentation of the current implementation (not the rewrite) is available i
 
 ## TODO
 
-- [ ] Update 0.13
-  - [ ] Identify changes
-- [ ] More tests, objectif 1000, current 433
-  - [x] generate tests from official Typst parser. https://github.com/uben0/tree-sitter-typst-utils/tree/main/test-gen
-- [X] Editor support
-  - [X] Helix
-  - [X] Emacs
-  - [X] NeoVim
-- [ ] Simplification
-  - [ ] Full rewrite for a correct and maintainable code base (on branch `rewrite`)
-  - [ ] Implement a type 3/4 parser generator (work in progress). The rewrite have a lexer based on the official parser but may benefit from automatic code generation.
-  - [ ] Migrate all lexing to external scanner (work in progress on `rewrite` branch)
+The status in this fork (see [PATCHED.md](PATCHED.md)), updated from upstream's list.
+
+- [x] Update to Typst 0.15.1 (from 0.12)
+  - [x] Identify changes: the Syntax sections of the 0.13–0.15 changelogs
+  - [x] A heading may start a list item (`- = Heading`, 0.13)
+  - [x] A shebang line `#!...` at the start of a file (0.13)
+  - [ ] An item may start a list item (`- - nested`, 0.13): needs the
+        scanner to keep one indentation level per open item
+  - The other changes are errors or hints in Typst that need nothing here
+    (`#set text (red)`, units with a base prefix, backslashes in paths)
+- [x] More tests, objective 1000: 444 here, plus all 3684 of Typst
+      v0.15.1's own tests (`test/import_typst_tests.py`); every one that
+      Typst parses without error parses without error here
+      (`test/typst_errors.py`)
+- [x] Editor support
+  - [x] Helix
+  - [x] Emacs
+  - [x] NeoVim
+- Not pursued in this fork: the full rewrite, a parser generator, and
+  moving all lexing to the scanner.  Editors' queries depend on this
+  grammar's node names, so this fork fixes the grammar in place.
 
 ## Features
 

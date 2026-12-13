@@ -86,6 +86,7 @@ module.exports = grammar({
     $._immediate_math_prime,
     $._immediate_math_colon,
     $._token_label_open,
+    $._token_shebang,
 
     $._recovery,
   ],
@@ -93,7 +94,9 @@ module.exports = grammar({
     [$._math_attach_sup, $._math_attach_sub],
   ],
   rules: {
-    source_file: $ => content($),
+    // Typst (0.13+) ignores a "#!" line at the very start of a file.
+    // (From the scanner, before the zero-width line start check.)
+    source_file: $ => seq(optional(alias($._token_shebang, $.shebang)), content($)),
 
     _line_content: $ => prec.right(choice(
       seq(choice($.section, $.item, $.term), repeat($._markup)),
@@ -139,9 +142,14 @@ module.exports = grammar({
     ))),
 
     _indented: $ => seq($._indent, inside($), $._dedent),
+    // Since Typst 0.13 a heading may begin a list item: "- = A".
+    // (Typst also nests "- - b"; that is not done here, as the
+    // indentation of the inner item would end the outer one.)
     item: $ => seq(
       alias($._token_item, '-'),
       $._barrier,
+      $._line_start_check,
+      optional($.heading),
       repeat($._markup),
       $._termination,
       optional($._indented),

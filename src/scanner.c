@@ -70,6 +70,7 @@ enum token_type {
 	TOKEN_IMMEDIATE_MATH_PRIME,
 	TOKEN_IMMEDIATE_MATH_COLON,
 	TOKEN_LABEL_OPEN,
+	TOKEN_SHEBANG,
 
 	// error recovery state detection
 	TOKEN_RECOVERY,
@@ -485,6 +486,24 @@ bool tree_sitter_typst_external_scanner_scan(
 		// the external scanner don't try any recovery
 		lexer->result_symbol = TOKEN_RECOVERY;
 		return true;
+	}
+
+	// "#!..." as the first line of a file.  Only valid there; when the
+	// "#" starts code instead, give the zero-width line start check
+	// that the file begins with (mark_end is still at the start).
+	if (valid_symbols[TOKEN_SHEBANG] && lex_next == '#') {
+		lex_advance();
+		if (lex_next == '!') {
+			while (!lexer->eof(lexer) && !is_lb(lex_next)) {
+				lex_advance();
+			}
+			lex_accept(TOKEN_SHEBANG);
+		}
+		if (valid_symbols[TOKEN_LINE_START_CHECK]) {
+			lexer->result_symbol = TOKEN_LINE_START_CHECK;
+			return true;
+		}
+		return false;
 	}
 
 	// must be before SPACE and COMMENT
