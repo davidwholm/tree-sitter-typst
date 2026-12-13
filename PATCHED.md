@@ -4,7 +4,13 @@ This checkout is our own fork of https://github.com/uben0/tree-sitter-typst,
 the grammar typst-ts-mode is written against.  Our fixes live on branch
 `local`, one commit each, on top of upstream `master`.
 
-Remotes (both fetch-only; pushing to them is disabled):
+Remotes:
+
+- `origin`: our fork, https://github.com/davidwholm/tree-sitter-typst;
+  `local` tracks `origin/local` (push with `git push --force-with-lease`
+  after a rebase)
+
+Fetch-only (pushing to them is disabled):
 
 - `upstream`: uben0/tree-sitter-typst, the original
 - `ziqi`: Ziqi-Yang's mirror, which typst-ts-mode's docs point to
