@@ -27,11 +27,10 @@ The status in this fork (see [PATCHED.md](PATCHED.md)), updated from upstream's 
   - [x] Identify changes: the Syntax sections of the 0.13–0.15 changelogs
   - [x] A heading may start a list item (`- = Heading`, 0.13)
   - [x] A shebang line `#!...` at the start of a file (0.13)
-  - [ ] An item may start a list item (`- - nested`, 0.13): needs the
-        scanner to keep one indentation level per open item
+  - [x] An item may start a list item (`- - nested`, 0.13)
   - The other changes are errors or hints in Typst that need nothing here
     (`#set text (red)`, units with a base prefix, backslashes in paths)
-- [x] More tests, objective 1000: 444 here, plus all 3684 of Typst
+- [x] More tests, objective 1000: 447 here, plus all 3684 of Typst
       v0.15.1's own tests (`test/import_typst_tests.py`); every one that
       Typst parses without error parses without error here
       (`test/typst_errors.py`)

@@ -72,8 +72,11 @@ and regenerate.
   ends at the newline; the scanner used to return before reaching the
   end token.  positive/441.
 - **A heading may start a list item** (`- = Heading`, Typst 0.13).
-  Nested items (`- - b`) are not done: the inner item's indentation
-  would end the outer one.  positive/442.
+  positive/442.
+- **An item may start a list item** (`- - b`, `2. 1. b`, Typst 0.13).
+  After a marker, a zero-width external token `_nested_indent` (instead
+  of the barrier) opens an indented block at the inner marker's column,
+  so later lines at that column stay in the outer item.  positive/445–447.
 - **Shebang:** a `#!` first line is a `shebang` node (Typst 0.13),
   emitted by the scanner before the zero-width line start check.
   positive/443–444.

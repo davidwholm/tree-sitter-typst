@@ -87,6 +87,7 @@ module.exports = grammar({
     $._immediate_math_colon,
     $._token_label_open,
     $._token_shebang,
+    $._nested_indent,
 
     $._recovery,
   ],
@@ -142,17 +143,23 @@ module.exports = grammar({
     ))),
 
     _indented: $ => seq($._indent, inside($), $._dedent),
-    // Since Typst 0.13 a heading may begin a list item: "- = A".
-    // (Typst also nests "- - b"; that is not done here, as the
-    // indentation of the inner item would end the outer one.)
+    // Since Typst 0.13 a heading may begin a list item ("- = A"), and so
+    // may another item ("- - b"): the scanner then opens an indented
+    // block at the inner marker's column, as if it began the next line,
+    // so that later lines at that column stay in the outer item.
     item: $ => seq(
       alias($._token_item, '-'),
-      $._barrier,
-      $._line_start_check,
-      optional($.heading),
-      repeat($._markup),
-      $._termination,
-      optional($._indented),
+      choice(
+        seq($._nested_indent, inside($), $._dedent),
+        seq(
+          $._barrier,
+          $._line_start_check,
+          optional($.heading),
+          repeat($._markup),
+          $._termination,
+          optional($._indented),
+        ),
+      ),
     ),
     term: $ => seq(
       alias($._token_term, '/'),

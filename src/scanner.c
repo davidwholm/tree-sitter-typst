@@ -71,6 +71,7 @@ enum token_type {
 	TOKEN_IMMEDIATE_MATH_COLON,
 	TOKEN_LABEL_OPEN,
 	TOKEN_SHEBANG,
+	TOKEN_NESTED_INDENT,
 
 	// error recovery state detection
 	TOKEN_RECOVERY,
@@ -897,6 +898,38 @@ bool tree_sitter_typst_external_scanner_scan(
 			}
 			return false;
 		}
+	}
+
+	// Right after an item marker: another marker on the same line nests
+	// an item ("- - b", "2. 1. b").  Open an indented block at its
+	// column, as for an item on the next line, and let it start a line.
+	// Otherwise the item's barrier.  Both are zero-width (mark_end was
+	// called at the start), so peeking here consumes nothing.
+	if (valid_symbols[TOKEN_NESTED_INDENT] && valid_symbols[TOKEN_BARRIER]) {
+		uint32_t column = lexer->get_column(lexer);
+		bool marker = false;
+		if (lex_next == '-' || lex_next == '+') {
+			lex_advance();
+			marker = true;
+		}
+		else if (lex_next >= '0' && lex_next <= '9') {
+			while (lex_next >= '0' && lex_next <= '9') {
+				lex_advance();
+			}
+			if (lex_next == '.') {
+				lex_advance();
+				marker = true;
+			}
+		}
+		if (marker && (is_sp(lex_next) || is_lb(lex_next) || lexer->eof(lexer))) {
+			scanner_indent(self, column);
+			self->line_start = true;
+			lexer->result_symbol = TOKEN_NESTED_INDENT;
+			return true;
+		}
+		scanner_container_push(self, CONTAINER_BARRIER);
+		lexer->result_symbol = TOKEN_BARRIER;
+		return true;
 	}
 
 	if (valid_symbols[TOKEN_SECTION]) {

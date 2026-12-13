@@ -137727,11 +137727,13 @@ typst/enum/issue-5719-enum-nested
   (item
     (text))
   (item
-    (text)
+    (item
+      (text))
     (item
       (text)))
   (item
-    (text)
+    (item
+      (text))
     (item
       (text)))
   (item
@@ -145075,7 +145077,8 @@ typst/list/issue-5719-list-nested
   (item
     (text))
   (item
-    (text)
+    (item
+      (text))
     (item
       (text)))
   (item

@@ -6937,3 +6937,65 @@ positive/444
 		(let
 			pattern: (ident)
 			value: (number))))
+
+
+=====================
+positive/445
+=====================
+- - a
+    more a
+  - b
+- c
+---------------------
+
+(source_file
+	(item
+		(item
+			(text)
+			(text))
+		(item
+			(text)))
+	(item
+		(text)))
+
+
+=====================
+positive/446
+=====================
+2. 1. a
+   2. b
++ + - c
+    - d
+  + e
+after
+---------------------
+
+(source_file
+	(item
+		(item
+			(text))
+		(item
+			(text)))
+	(item
+		(item
+			(item
+				(text))
+			(item
+				(text)))
+		(item
+			(text)))
+	(text))
+
+
+=====================
+positive/447
+=====================
+- -x
+- 3 apples
+---------------------
+
+(source_file
+	(item
+		(text))
+	(item
+		(text)))
