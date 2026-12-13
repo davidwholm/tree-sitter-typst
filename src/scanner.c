@@ -69,6 +69,7 @@ enum token_type {
 	TOKEN_IMMEDIATE_MATH_FIELD,
 	TOKEN_IMMEDIATE_MATH_PRIME,
 	TOKEN_IMMEDIATE_MATH_COLON,
+	TOKEN_LABEL_OPEN,
 
 	// error recovery state detection
 	TOKEN_RECOVERY,
@@ -425,6 +426,44 @@ static bool parse_comment(struct scanner* self, TSLexer* lexer) {
 	}
 	return false;
 }
+// At a '/', skip a line or block comment for lookahead only.  Returns
+// false when the '/' starts no comment (the '/' is then consumed).
+static bool skip_comment(TSLexer* lexer) {
+	lex_advance();
+	if (lex_next == '/') {
+		while (!lexer->eof(lexer) && !is_lb(lex_next)) {
+			lex_advance();
+		}
+		return true;
+	}
+	if (lex_next == '*') {
+		lex_advance();
+		unsigned int level = 0;
+		while (!lexer->eof(lexer)) {
+			if (lex_next == '*') {
+				lex_advance();
+				if (lex_next == '/') {
+					lex_advance();
+					if (level == 0) break;
+					level -= 1;
+				}
+			}
+			else if (lex_next == '/') {
+				lex_advance();
+				if (lex_next == '*') {
+					lex_advance();
+					level += 1;
+				}
+			}
+			else {
+				lex_advance();
+			}
+		}
+		return true;
+	}
+	return false;
+}
+
 static bool parse_space(struct scanner* self, TSLexer* lexer) {
 	lex_advance_if(is_sp(lex_next));
 	while (is_sp(lex_next)) {
@@ -463,6 +502,24 @@ bool tree_sitter_typst_external_scanner_scan(
 		}
 		self->immediate = true;
 		lex_accept(TOKEN_IDENTIFIER);
+	}
+
+	// "<" of a label, only when "<name>" follows complete.
+	if (valid_symbols[TOKEN_LABEL_OPEN] && lex_next == '<') {
+		lex_advance();
+		lexer->mark_end(lexer);
+		if (!is_id_continue(lex_next) && lex_next != '-') return false;
+		while (
+			is_id_continue(lex_next) ||
+			lex_next == '-' ||
+			lex_next == '.' ||
+			lex_next == ':'
+		) {
+			lex_advance();
+		}
+		if (lex_next != '>') return false;
+		lexer->result_symbol = TOKEN_LABEL_OPEN;
+		return true;
 	}
 
 	if (valid_symbols[TOKEN_LABEL] && (is_id_continue(lex_next) || lex_next == '-')) {
@@ -972,10 +1029,41 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_ELSE]) {
 		if (valid_symbols[TOKEN_BLOCKED_EXPR_END]) {
 			lexer->result_symbol = TOKEN_BLOCKED_EXPR_END;
-			while (is_sp(lex_next) || is_lb(lex_next)) {
-				lex_advance();
+			// Comments may stand between the branch and its "else", as
+			// in Typst.  The end token then stops before the first one.
+			bool comment = false;
+			for (;;) {
+				if (is_sp(lex_next) || is_lb(lex_next)) {
+					lex_advance();
+				}
+				else if (lex_next == '/') {
+					if (!comment) lexer->mark_end(lexer);
+					if (!skip_comment(lexer)) return true;
+					comment = true;
+				}
+				else break;
 			}
 			if (lex_next != 'e') return true;
+			if (comment) {
+				// Let the comments be parsed first; "else" is scanned
+				// after them.
+				lex_advance();
+				if (lex_next != 'l') return true;
+				lex_advance();
+				if (lex_next != 's') return true;
+				lex_advance();
+				if (lex_next != 'e') return true;
+				lex_advance();
+				if (
+					lex_next == '[' ||
+					lex_next == '{' ||
+					lex_next == '/' ||
+					is_sp(lex_next)
+				) {
+					return false;
+				}
+				return true;
+			}
 			lex_advance();
 			if (lex_next != 'l') return true;
 			lex_advance();
@@ -993,8 +1081,10 @@ bool tree_sitter_typst_external_scanner_scan(
 			}
 			return true;
 		}
-		else {
-			lex_advance_if(lex_next == 'e');
+		// Without an "e" here there is no "else": go on to the other
+		// tokens, such as the end of "#let x = if c {..}" at a newline.
+		else if (lex_next == 'e') {
+			lex_advance();
 			lex_advance_if(lex_next == 'l');
 			lex_advance_if(lex_next == 's');
 			lex_advance_if(lex_next == 'e');
@@ -1022,8 +1112,16 @@ bool tree_sitter_typst_external_scanner_scan(
 		if (is_lb(lex_next)) {
 			lexer->mark_end(lexer);
 			lex_advance();
-			while (is_lb(lex_next) || is_sp(lex_next)) {
-				lexer->advance(lexer, false);
+			// A '.' on a later line continues the expression, also
+			// across comments.
+			for (;;) {
+				if (is_lb(lex_next) || is_sp(lex_next)) {
+					lexer->advance(lexer, false);
+				}
+				else if (lex_next == '/') {
+					if (!skip_comment(lexer)) break;
+				}
+				else break;
 			}
 			if (lex_next == '.') {
 				return false;

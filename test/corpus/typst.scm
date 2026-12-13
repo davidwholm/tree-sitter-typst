@@ -19771,7 +19771,6 @@ typst/label/label-unclosed-is-text
 (source_file
   (comment)
   (text)
-  (ERROR)
   (code
     (branch
       (cmp
@@ -133538,8 +133537,7 @@ A @netwok @arrgh @quark, B.
               (group))
             (string))
           (block
-            (ident)))))
-    (MISSING "end"))
+            (ident))))))
   (code
     (call
       (ident)
@@ -172414,8 +172412,14 @@ typst/ops/ops-bad-token-lhs
     (text)
     (comment)
     (comment)
-    (ERROR)
-    (text)
+    (code
+      (group
+        (and
+          (cmp
+            (bool
+              (MISSING "true"))
+            (ident))
+          (number))))
     (MISSING *)))
 
 ====================
@@ -180872,11 +180876,11 @@ typst/newlines/newline-continuation-method-line-comment-between
       (ident)
       (group
         (block
-          (string)
-          (comment)
-          (ERROR)
           (call
-            (ident)
+            (field
+              (string)
+              (comment)
+              (ident))
             (group)))
         (group
           (string)
@@ -180899,11 +180903,11 @@ typst/newlines/newline-continuation-method-block-comment-between
       (ident)
       (group
         (block
-          (string)
-          (comment)
-          (ERROR)
           (call
-            (ident)
+            (field
+              (string)
+              (comment)
+              (ident))
             (group)))
         (group
           (string)
@@ -180930,12 +180934,12 @@ typst/newlines/newline-continuation-method-comments-and-blanks
       (ident)
       (group
         (block
-          (string)
-          (comment)
-          (comment)
-          (ERROR)
           (call
-            (ident)
+            (field
+              (string)
+              (comment)
+              (comment)
+              (ident))
             (group)))
         (group
           (string)
@@ -180974,12 +180978,10 @@ typst/newlines/newline-continuation-if-else-comment
                   (ident)
                   (number))
                 (block
-                  (string)))
-              (comment)
-              (ident)
-              (MISSING "sep")
-              (block
-                (string))))
+                  (string))
+                (comment)
+                (block
+                  (string)))))
           (call
             (ident)
             (group
@@ -190754,17 +190756,16 @@ T#for _ in (none,) {"U"}V
       (bool)))
   (text)
   (code
-    (ERROR
-      (while
-        (ident)
-        (content
-          (code
-            (group
-              (assign
-                (ident)
-                (bool))))
-          (text))))
-    (ident))
+    (while
+      (ident)
+      (content
+        (code
+          (group
+            (assign
+              (ident)
+              (bool))))
+        (text))))
+  (text)
   (linebreak)
   (code
     (let
@@ -190772,26 +190773,24 @@ T#for _ in (none,) {"U"}V
       (bool)))
   (text)
   (code
-    (ERROR
-      (while
-        (ident)
-        (block
-          (assign
-            (ident)
-            (bool))
-          (string))))
-    (ident))
+    (while
+      (ident)
+      (block
+        (assign
+          (ident)
+          (bool))
+        (string))))
+  (text)
   (linebreak)
   (text)
   (code
-    (ERROR
-      (for
-        (ident)
-        (group
-          (none))
-        (block
-          (string))))
-    (ident))
+    (for
+      (ident)
+      (group
+        (none))
+      (block
+        (string))))
+  (text)
   (code
     (let
       (ident)

@@ -6786,3 +6786,109 @@ $ rule(name: "Bool", "bool" b : "Expr", b : ) $
 				(formula
 					(letter)
 					(symbol))))))
+
+
+=====================
+positive/437
+=====================
+#{
+	"a"
+	// comment
+	/* comment */.len()
+}
+---------------------
+
+(source_file
+	(code
+		(block
+			(call
+				item: (field
+					(string)
+					(comment)
+					(comment)
+					field: (ident))
+				(group)))))
+
+
+=====================
+positive/438
+=====================
+#{
+	if x { 1 }
+	// comment
+	else { 2 }
+}
+---------------------
+
+(source_file
+	(code
+		(block
+			(branch
+				condition: (ident)
+				(block
+					(number))
+				(comment)
+				(block
+					(number))))))
+
+
+=====================
+positive/439
+=====================
+A#for x in y {x}B #while c [d] E
+---------------------
+
+(source_file
+	(text)
+	(code
+		(for
+			pattern: (ident)
+			value: (ident)
+			(block
+				(ident))))
+	(text)
+	(code
+		(while
+			condition: (ident)
+			(content
+				(text))))
+	(text))
+
+
+=====================
+positive/440
+=====================
+1 < 2 and <a b but <c>
+---------------------
+
+(source_file
+	(text)
+	(label))
+
+
+=====================
+positive/441
+=====================
+#let a = if x { 1 }
+#show b: it => if y [it]
+c
+---------------------
+
+(source_file
+	(code
+		(let
+			pattern: (ident)
+			value: (branch
+				condition: (ident)
+				(block
+					(number)))))
+	(code
+		(show
+			pattern: (ident)
+			value: (lambda
+				pattern: (ident)
+				value: (branch
+					condition: (ident)
+					(content
+						(text))))))
+	(text))

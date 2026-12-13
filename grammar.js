@@ -85,6 +85,7 @@ module.exports = grammar({
     $._immediate_math_field,
     $._immediate_math_prime,
     $._immediate_math_colon,
+    $._token_label_open,
 
     $._recovery,
   ],
@@ -327,6 +328,9 @@ module.exports = grammar({
       $.number,
       $.string,
       $.branch,
+      // Loops end after their body, like branch (Typst: "A#for x in y {x}B")
+      $.for,
+      $.while,
       $.field,
       $.block,
       $.group,
@@ -340,8 +344,6 @@ module.exports = grammar({
       $.set,
       $.import,
       $.include,
-      $.for,
-      $.while,
       $.show,
       $.return,
     ),
@@ -423,7 +425,9 @@ module.exports = grammar({
     sign:   $ =>      prec( 12, seq(choice('+', '-'), $._expr)),
     call:   $ =>      prec( 13, seq(field('item', $._expr), choice( seq($._immediate_brack, $.content), seq($._immediate_paren, $.group) ))),
     field:  $ => prec(13, seq($._expr, '.', field('field', $.ident))),
-    label: $ => seq('<', $._token_label, '>'),
+    // "<" opens a label only when "<name>" is complete; otherwise, as in
+    // Typst, it is text (in markup) or a comparison (in code).
+    label: $ => seq(alias($._token_label_open, '<'), $._token_label, '>'),
     ref: $ => seq('@', $._token_label, optional(seq($._immediate_brack, $.content))),
     content: $ => seq(
       alias($._token_content, '['),

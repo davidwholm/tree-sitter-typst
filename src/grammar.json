@@ -1834,6 +1834,14 @@
           },
           {
             "type": "SYMBOL",
+            "name": "for"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "while"
+          },
+          {
+            "type": "SYMBOL",
             "name": "field"
           },
           {
@@ -1877,14 +1885,6 @@
         {
           "type": "SYMBOL",
           "name": "include"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "for"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "while"
         },
         {
           "type": "SYMBOL",
@@ -2682,7 +2682,12 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_token_label_open"
+          },
+          "named": false,
           "value": "<"
         },
         {
@@ -3677,6 +3682,10 @@
     {
       "type": "SYMBOL",
       "name": "_immediate_math_colon"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_token_label_open"
     },
     {
       "type": "SYMBOL",
