@@ -68,6 +68,7 @@ enum token_type {
 	TOKEN_IMMEDIATE_MATH_APPLY,
 	TOKEN_IMMEDIATE_MATH_FIELD,
 	TOKEN_IMMEDIATE_MATH_PRIME,
+	TOKEN_IMMEDIATE_MATH_COLON,
 
 	// error recovery state detection
 	TOKEN_RECOVERY,
@@ -783,6 +784,21 @@ bool tree_sitter_typst_external_scanner_scan(
 		}
 		if (valid_symbols[TOKEN_IMMEDIATE_MATH_CALL] && lex_next == '(') {
 			lex_accept(TOKEN_IMMEDIATE_MATH_CALL);
+		}
+		// Zero-width: the colon itself stays an ordinary token.  It does
+		// not start a named argument when it begins the shorthands ":="
+		// or "::=" (Typst reads "m:=" as "m" then ":=").
+		if (valid_symbols[TOKEN_IMMEDIATE_MATH_COLON] && lex_next == ':') {
+			lexer->mark_end(lexer);
+			lex_advance();
+			if (lex_next == ':') {
+				lex_advance();
+			}
+			if (lex_next == '=') {
+				return false;
+			}
+			lexer->result_symbol = TOKEN_IMMEDIATE_MATH_COLON;
+			return true;
 		}
 		if (valid_symbols[TOKEN_IMMEDIATE_MATH_APPLY] && (
 			lex_next == '(' ||

@@ -6711,3 +6711,78 @@ positive/433
 					(ident)))
 			(binding
 				(ident)))))
+
+
+=====================
+positive/434
+=====================
+$func(b: x) func(b : x)$
+---------------------
+
+(source_file
+	(math
+		(formula
+			(call
+				item: (ident)
+				(tagged
+					field: (ident)
+					(formula
+						(letter))))
+			(call
+				item: (ident)
+				(formula
+					(letter)
+					(symbol)
+					(letter))))))
+
+
+=====================
+positive/435
+=====================
+$func(m::) func(m:=) func(m::=)$
+---------------------
+
+(source_file
+	(math
+		(formula
+			(call
+				item: (ident)
+				(tagged
+					field: (ident)
+					(formula
+						(symbol))))
+			(call
+				item: (ident)
+				(formula
+					(letter)
+					(shorthand)))
+			(call
+				item: (ident)
+				(formula
+					(letter)
+					(shorthand))))))
+
+
+=====================
+positive/436
+=====================
+$ rule(name: "Bool", "bool" b : "Expr", b : ) $
+---------------------
+
+(source_file
+	(math
+		(formula
+			(call
+				item: (ident)
+				(tagged
+					field: (ident)
+					(formula
+						(string)))
+				(formula
+					(string)
+					(letter)
+					(symbol)
+					(string))
+				(formula
+					(letter)
+					(symbol))))))

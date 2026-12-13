@@ -1506,6 +1506,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "_immediate_math_colon"
+          },
+          {
+            "type": "SYMBOL",
             "name": "_math_token_colon"
           },
           {
@@ -3669,6 +3673,10 @@
     {
       "type": "SYMBOL",
       "name": "_immediate_math_prime"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_immediate_math_colon"
     },
     {
       "type": "SYMBOL",

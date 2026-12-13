@@ -67092,10 +67092,10 @@ $ func(m : a) $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (letter))))))
+        (formula
+          (letter)
+          (symbol)
+          (letter)))))
   (parbreak))
 
 ====================
@@ -68450,10 +68450,10 @@ typst/call/math-call-2d-escape-repr
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
-                (formula
-                  (letter))))))
+              (formula
+                (letter)
+                (symbol)
+                (letter)))))
         (string))))
   (code
     (call

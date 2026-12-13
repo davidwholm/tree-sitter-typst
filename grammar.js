@@ -84,6 +84,7 @@ module.exports = grammar({
     $._immediate_math_apply,
     $._immediate_math_field,
     $._immediate_math_prime,
+    $._immediate_math_colon,
 
     $._recovery,
   ],
@@ -267,8 +268,11 @@ module.exports = grammar({
       alias($._token_math_ident, $.ident),
       alias($._token_math_letter, $.ident),
     )),
+    // As in Typst, "name: value" is a named argument only when the
+    // colon directly follows the name; "b : x" is math.
     _math_tagged: $ => prec(9, seq(
       field('field', $._math_tag),
+      $._immediate_math_colon,
       $._math_token_colon,
       $.formula,
     )),
