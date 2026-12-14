@@ -157557,9 +157557,19 @@ typst/blocks/code-block-incomplete-expressions
 --------------------
 
 (source_file
-  (ERROR
-    (comment)
-    (ERROR)))
+  (code
+    (block
+      (comment)
+      (ERROR)
+      (string)
+      (comment)
+      (comment)
+      (ERROR
+        (ident))
+      (sign
+        (number))
+      (ident))))
+
 
 ====================
 typst/blocks/code-block-unclosed
@@ -163067,14 +163077,14 @@ c
   (comment)
   (code
     (for
-      (ident)
+      pattern: (ident)
       (comment)
       (ERROR)
       (comment)
       (ERROR
         (for
-          (ident)
-          (in
+          pattern: (ident)
+          value: (in
             (ident)
             (comment)
             (ERROR)
@@ -163082,7 +163092,7 @@ c
           (block))
         (comment)
         (comment))
-      (in
+      value: (in
         (string)
         (ERROR)
         (comment)
@@ -163093,17 +163103,15 @@ c
   (comment)
   (code
     (for
-      (ident)
+      pattern: (ident)
       (ERROR)
-      (ident)
+      value: (ident)
       (block)))
   (parbreak)
   (comment)
   (ERROR
-    (ident))
-  (text)
-  (text)
-  (text))
+    (ident)))
+
 
 ====================
 typst/get-rule/get-rule-basic
@@ -165792,11 +165800,13 @@ typst/import/import-item-after-star
 (source_file
   (comment)
   (comment)
-  (ERROR
-    (import
-      (string)
-      (wildcard)))
-  (text))
+  (code
+    (ERROR
+      (import
+        import: (string)
+        (wildcard)))
+    (ident)))
+
 
 ====================
 typst/import/import-bad-colon-in-items
@@ -166193,12 +166203,14 @@ c
 
 (source_file
   (comment)
-  (ERROR
+  (code
     (import
-      (string)))
-  (text)
+      (ERROR
+        (string))
+      import: (ident)))
   (text)
   (text))
+
 
 ====================
 typst/include/include-file
@@ -174253,18 +174265,18 @@ typst/return/return-semicolon-or-linebreak
   (comment)
   (code
     (let
-      (call
-        (ident)
+      pattern: (call
+        item: (ident)
         (group))
-      (content
+      value: (content
         (comment)
-        (code
+        (ERROR
           (return
             (add
               (ident)
-              (ERROR
-                (ident))
-              (ident))))))))
+              (ident))))
+        (text)))))
+
 
 ====================
 typst/return/return-discard-content
@@ -175323,33 +175335,34 @@ typst/set/set-bad-trivia
     (ERROR
       (group
         (tagged
-          (ident)
+          field: (ident)
           (string)))
       (comment)
-      (comment)
-      (tagged
-        (ident)
+      (comment))
+    (tagged
+      field: (ident)
+      (ERROR
         (string))
       (ERROR)
       (comment)
-      (comment))
-    (ERROR
-      (ident))
-    (comment)
-    (ERROR
-      (group
-        (tagged
-          (ident)
-          (string)))
-      (comment))
-    (set
       (comment)
-      (call
-        (ident)
+      (ERROR)
+      (comment)
+      (ERROR
         (group
           (tagged
-            (ident)
-            (string)))))))
+            field: (ident)
+            (string)))
+        (comment))
+      (set
+        (comment)
+        (call
+          item: (ident)
+          (group
+            (tagged
+              field: (ident)
+              (string))))))))
+
 
 ====================
 typst/set/set-vs-construct-1
@@ -180149,7 +180162,9 @@ typst/code/embedded-code-invalid-character
   (comment)
   (comment)
   (code
-    (ERROR)
+    (ERROR
+      (align)
+      (align))
     (ident))
   (text)
   (raw_span
@@ -180158,6 +180173,7 @@ typst/code/embedded-code-invalid-character
   (comment)
   (comment)
   (ERROR))
+
 
 ====================
 typst/code/code-syntax-extra-hash
@@ -180236,7 +180252,9 @@ typst/code/code-syntax-bad-boolean-ops
   (comment)
   (ERROR
     (comment)
-    (comment))
+    (comment)
+    (align)
+    (align))
   (comment)
   (text)
   (comment)
@@ -180260,6 +180278,7 @@ typst/code/code-syntax-bad-boolean-ops
   (shorthand)
   (text)
   (text))
+
 
 ====================
 typst/comment/comments

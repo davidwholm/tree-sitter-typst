@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "unicode.h"
+#include "lexer.h"
 
 // #define unreachable() fprintf(stderr, "unreachable src/scanner.c:%d\n", __LINE__)
 // #define assert(a, ...) \
@@ -14,8 +15,10 @@
 #define assert(a, ...) while (false);
 
 
+// After the lexical tokens of lexer/tokens.js (enum lex_token), which
+// come first in grammar.js.
 enum token_type {
-	TOKEN_INDENT,
+	TOKEN_INDENT = LEX_COUNT,
 	TOKEN_DEDENT,
 	TOKEN_REDENT,
 
@@ -75,7 +78,9 @@ enum token_type {
 
 	// error recovery state detection
 	TOKEN_RECOVERY,
+	TOKEN_HINT,
 };
+#define TOKEN_LEX_FIRST 0
 
 enum container {
 	CONTAINER_CONTENT,
@@ -100,15 +105,15 @@ enum termination {
 
 #define lex_accept(a) \
 	lexer->result_symbol = a;\
-	lexer->mark_end(lexer);\
+	mark(self, lexer);\
 	return true;
 
 #define lex_advance_if(a) \
 	if (!(a)) { return false; }\
-	lexer->advance(lexer, false);
+	adv(self, lexer);
 
 #define lex_advance() \
-	lexer->advance(lexer, false);
+	adv(self, lexer);
 
 #define lex_next lexer->lookahead
 
@@ -210,6 +215,8 @@ static size_t vec_u32_deserialize(struct vec_u32* self, const char* buffer) {
 //////////////////////////////////////////////////////////////////// vec<u32> //
 
 
+#define SCAN_BUF 64
+
 struct scanner {
 	struct vec_u32 indentation;
 	struct vec_u32 containers;
@@ -221,7 +228,27 @@ struct scanner {
 	uint8_t heading_level;
 	bool line_start;
 	uint8_t raw_level;
+	// The next token is lexed by the DFA alone, without the context scan:
+	// set with a zero-width hint token (see the scan function).
+	bool lexical_only;
+
+	// Not part of the state: the characters consumed since the start of
+	// the token being scanned, and how many of them the token end has
+	// been marked after.
+	int32_t buf[SCAN_BUF];
+	unsigned n;
+	unsigned marked;
 };
+
+static void adv(struct scanner* self, TSLexer* lexer) {
+	if (self->n < SCAN_BUF) self->buf[self->n] = lexer->lookahead;
+	self->n++;
+	lexer->advance(lexer, false);
+}
+static void mark(struct scanner* self, TSLexer* lexer) {
+	lexer->mark_end(lexer);
+	self->marked = self->n;
+}
 
 static void scanner_redent(struct scanner* self, uint32_t col) {
 	if (self->indentation.len == 0) {
@@ -335,6 +362,7 @@ void * tree_sitter_typst_external_scanner_create() {
 	self->heading_level = 0;
 	self->line_start = false;
 	self->raw_level = 0;
+	self->lexical_only = false;
 	return self;
 }
 
@@ -358,6 +386,7 @@ unsigned tree_sitter_typst_external_scanner_serialize(
 	buffer[written++] = self->heading_level;
 	buffer[written++] = self->line_start;
 	buffer[written++] = self->raw_level;
+	buffer[written++] = self->lexical_only;
 	return written;
 }
 
@@ -374,6 +403,7 @@ void tree_sitter_typst_external_scanner_deserialize(
 	self->heading_level = 0;
 	self->line_start = false;
 	self->raw_level = 0;
+	self->lexical_only = false;
 	if (length != 0) {
 		size_t read = 0;
 		read += vec_u32_deserialize(&self->indentation, buffer + read);
@@ -382,6 +412,7 @@ void tree_sitter_typst_external_scanner_deserialize(
 		self->heading_level = buffer[read++];
 		self->line_start = buffer[read++];
 		self->raw_level = buffer[read++];
+		self->lexical_only = buffer[read++];
 	}
 	else {
 		vec_u32_push(&self->indentation, 0);
@@ -430,7 +461,7 @@ static bool parse_comment(struct scanner* self, TSLexer* lexer) {
 }
 // At a '/', skip a line or block comment for lookahead only.  Returns
 // false when the '/' starts no comment (the '/' is then consumed).
-static bool skip_comment(TSLexer* lexer) {
+static bool skip_comment(struct scanner* self, TSLexer* lexer) {
 	lex_advance();
 	if (lex_next == '/') {
 		while (!lexer->eof(lexer) && !is_lb(lex_next)) {
@@ -475,19 +506,7 @@ static bool parse_space(struct scanner* self, TSLexer* lexer) {
 	lex_accept(TOKEN_SPACE);
 }
 
-bool tree_sitter_typst_external_scanner_scan(
-	void *payload,
-	TSLexer *lexer,
-	const bool *valid_symbols
-) {
-	struct scanner* self = payload;
-	lexer->mark_end(lexer);
-
-	if (valid_symbols[TOKEN_RECOVERY]) {
-		// the external scanner don't try any recovery
-		lexer->result_symbol = TOKEN_RECOVERY;
-		return true;
-	}
+static bool scan_context(struct scanner* self, TSLexer *lexer, const bool *valid_symbols) {
 
 	// "#!..." as the first line of a file.  Only valid there; when the
 	// "#" starts code instead, give the zero-width line start check
@@ -527,7 +546,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	// "<" of a label, only when "<name>" follows complete.
 	if (valid_symbols[TOKEN_LABEL_OPEN] && lex_next == '<') {
 		lex_advance();
-		lexer->mark_end(lexer);
+		mark(self, lexer);
 		if (!is_id_continue(lex_next) && lex_next != '-') return false;
 		while (
 			is_id_continue(lex_next) ||
@@ -544,7 +563,7 @@ bool tree_sitter_typst_external_scanner_scan(
 
 	if (valid_symbols[TOKEN_LABEL] && (is_id_continue(lex_next) || lex_next == '-')) {
 		lex_advance();
-    lexer->mark_end(lexer);
+    mark(self, lexer);
 		while (
       is_id_continue(lex_next) ||
       lex_next == '-' ||
@@ -554,7 +573,7 @@ bool tree_sitter_typst_external_scanner_scan(
       bool up_to = lex_next != '.' && lex_next != ':';
 			lex_advance();
       if (up_to) {
-        lexer->mark_end(lexer);
+        mark(self, lexer);
       }
 		}
 		self->immediate = true;
@@ -605,7 +624,7 @@ bool tree_sitter_typst_external_scanner_scan(
 				}
 			}
 			lex_advance();
-			lexer->mark_end(lexer);
+			mark(self, lexer);
 		}
 		return false;
 	}
@@ -622,7 +641,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_URL]) {
 		self->worker.len = 0;
 		enum { BRACK, PAREN, };
-		for (; true; lexer->advance(lexer, false)) {
+		for (; true; adv(self, lexer)) {
 			uint32_t c = lex_next;
 			size_t len = self->worker.len;
 			if (
@@ -673,8 +692,8 @@ bool tree_sitter_typst_external_scanner_scan(
 		switch (scanner_termination(self, lexer, valid_symbols, 0)) {
 			case TERMINATION_NONE: break;
 			case TERMINATION_INCLUSIVE:
-			lexer->advance(lexer, false);
-			lexer->mark_end(lexer);
+			adv(self, lexer);
+			mark(self, lexer);
 			if (scanner_container_at(self, 0) != CONTAINER_BRACKET) {
 				scanner_dedent(self);
 			}
@@ -769,7 +788,7 @@ bool tree_sitter_typst_external_scanner_scan(
 
 		if (lex_next == ';') {
 			lex_advance();
-			lexer->mark_end(lexer);
+			mark(self, lexer);
 		}
 
 		lexer->result_symbol = TOKEN_INLINED_ITEM_END;
@@ -866,7 +885,7 @@ bool tree_sitter_typst_external_scanner_scan(
 		// not start a named argument when it begins the shorthands ":="
 		// or "::=" (Typst reads "m:=" as "m" then ":=").
 		if (valid_symbols[TOKEN_IMMEDIATE_MATH_COLON] && lex_next == ':') {
-			lexer->mark_end(lexer);
+			mark(self, lexer);
 			lex_advance();
 			if (lex_next == ':') {
 				lex_advance();
@@ -941,19 +960,19 @@ bool tree_sitter_typst_external_scanner_scan(
 		lex_accept(TOKEN_BARRIER);
 	}
 	if (valid_symbols[TOKEN_CONTENT] && lex_next == '[') {
-		lexer->advance(lexer, false);
+		adv(self, lexer);
 		scanner_indent(self, 0);
 		scanner_container_push(self, CONTAINER_CONTENT);
 		lex_accept(TOKEN_CONTENT);
 	}
 	if (valid_symbols[TOKEN_STRONG] && lex_next == '*') {
-		lexer->advance(lexer, false);
+		adv(self, lexer);
 		scanner_indent(self, 0);
 		scanner_container_push(self, CONTAINER_STRONG);
 		lex_accept(TOKEN_STRONG);
 	}
 	if (valid_symbols[TOKEN_EMPH] && lex_next == '_') {
-		lexer->advance(lexer, false);
+		adv(self, lexer);
 		scanner_indent(self, 0);
 		scanner_container_push(self, CONTAINER_EMPH);
 		lex_accept(TOKEN_EMPH);
@@ -1003,7 +1022,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (self->line_start && valid_symbols[TOKEN_ITEM]) {
 		if (lex_next == '-' || lex_next == '+') {
 			uint32_t column = lexer->get_column(lexer);
-			lexer->advance(lexer, false);
+			adv(self, lexer);
 			if (
 				is_sp(lex_next) ||
 				is_lb(lex_next) ||
@@ -1017,12 +1036,12 @@ bool tree_sitter_typst_external_scanner_scan(
 		}
 		if (lex_next >= '0' && lex_next <= '9') {
 			uint32_t column = lexer->get_column(lexer);
-			lexer->advance(lexer, false);
+			adv(self, lexer);
 			while (lex_next >= '0' && lex_next <= '9') {
-				lexer->advance(lexer, false);
+				adv(self, lexer);
 			}
 			if (lex_next == '.') {
-				lexer->advance(lexer, false);
+				adv(self, lexer);
 				if (
 					is_sp(lex_next) ||
 					is_lb(lex_next) ||
@@ -1046,7 +1065,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	}
 
 	if (valid_symbols[TOKEN_MATH_IDENT] && is_id_start(lex_next)) {
-		lexer->advance(lexer, false);
+		adv(self, lexer);
 		if (
 			valid_symbols[TOKEN_MATH_LETTER] && (
 				lex_next == '_' ||
@@ -1057,7 +1076,7 @@ bool tree_sitter_typst_external_scanner_scan(
 			lex_accept(TOKEN_MATH_LETTER);
 		}
 		while (lex_next != '_' && is_id_continue(lex_next)) {
-			lexer->advance(lexer, false);
+			adv(self, lexer);
 		}
 		self->immediate = true;
 		lex_accept(TOKEN_MATH_IDENT);
@@ -1089,8 +1108,8 @@ bool tree_sitter_typst_external_scanner_scan(
 					lex_advance();
 				}
 				else if (lex_next == '/') {
-					if (!comment) lexer->mark_end(lexer);
-					if (!skip_comment(lexer)) return true;
+					if (!comment) mark(self, lexer);
+					if (!skip_comment(self, lexer)) return true;
 					comment = true;
 				}
 				else break;
@@ -1112,7 +1131,10 @@ bool tree_sitter_typst_external_scanner_scan(
 					lex_next == '/' ||
 					is_sp(lex_next)
 				) {
-					return false;
+					// The whitespace up to the first comment, which
+					// is marked: an extra line break.
+					lexer->result_symbol = TOKEN_LEX_FIRST + LEX_LB;
+					return true;
 				}
 				return true;
 			}
@@ -1162,16 +1184,16 @@ bool tree_sitter_typst_external_scanner_scan(
 			lex_accept(TOKEN_BLOCKED_EXPR_END);
 		}
 		if (is_lb(lex_next)) {
-			lexer->mark_end(lexer);
+			mark(self, lexer);
 			lex_advance();
 			// A '.' on a later line continues the expression, also
 			// across comments.
 			for (;;) {
 				if (is_lb(lex_next) || is_sp(lex_next)) {
-					lexer->advance(lexer, false);
+					adv(self, lexer);
 				}
 				else if (lex_next == '/') {
-					if (!skip_comment(lexer)) break;
+					if (!skip_comment(self, lexer)) break;
 				}
 				else break;
 			}
@@ -1186,11 +1208,11 @@ bool tree_sitter_typst_external_scanner_scan(
 
 	if (valid_symbols[TOKEN_INLINED_STMT_END]) {
 		while (is_sp(lex_next)) {
-			lexer->advance(lexer, false);
+			adv(self, lexer);
 		}
 		if (lex_next == ';') {
-			lexer->advance(lexer, false);
-			lexer->mark_end(lexer);
+			adv(self, lexer);
+			mark(self, lexer);
 			lexer->result_symbol = TOKEN_INLINED_STMT_END;
 			return true;
 		}
@@ -1208,7 +1230,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_INDENT] || valid_symbols[TOKEN_DEDENT]) {
 
 		while (is_lb(lex_next) || is_sp(lex_next)) {
-			lexer->advance(lexer, false);
+			adv(self, lexer);
 		}
 
 		// when a container terminates
@@ -1268,5 +1290,131 @@ bool tree_sitter_typst_external_scanner_scan(
 		return false;
 	}
 
+	return false;
+}
+
+// Lex one of the tokens of lexer/tokens.js with the generated DFA.  The
+// context scan may have consumed characters already (self->buf): the DFA
+// first runs over them, then goes on reading.
+// mode: LEX_NORMAL with the tokens valid in the parse state; LEX_ERROR with
+// those of tree-sitter's error recovery state; LEX_INVALID, when no valid
+// token matches, with the general tokens of the parse state's mode (as
+// tree-sitter's own lexer, whose states hold the tokens of similar parse
+// states, would lex an invalid token for the parser to recover from).
+enum lex_mode { LEX_NORMAL, LEX_ERROR, LEX_INVALID };
+
+static bool scan_lexical(struct scanner* self, TSLexer* lexer, const bool* valid_symbols, enum lex_mode mode, bool* stuck) {
+	bool recovery = mode != LEX_NORMAL;
+	bool valid[LEX_COUNT];
+	bool keywords = false;
+	// The mode of the parse state: that of its valid single-mode tokens.
+	uint8_t modes = 0;
+	if (mode == LEX_INVALID) {
+		for (int i = 0; i < LEX_COUNT; i++) {
+			uint8_t m = lex_modes[i];
+			if (valid_symbols[TOKEN_LEX_FIRST + i] && (m == 1 || m == 2 || m == 4)) modes |= m;
+		}
+	}
+	for (int i = 0; i < LEX_COUNT; i++) {
+		if (mode == LEX_NORMAL) valid[i] = valid_symbols[TOKEN_LEX_FIRST + i];
+		else if (mode == LEX_ERROR) valid[i] = lex_recovery[i];
+		else valid[i] = (lex_modes[i] & modes) && !lex_variant[i];
+	}
+	for (unsigned k = 0; k < LEX_KEYWORD_COUNT; k++) {
+		if (valid[lex_keywords[k].token]) keywords = true;
+	}
+	// As in tree-sitter, keywords are lexed as the word token.
+	if (keywords) valid[LEX_WORD] = true;
+
+	unsigned consumed = self->n;
+	if (consumed > SCAN_BUF) return false;
+	uint16_t state = 0;
+	int result = -1;
+	unsigned result_end = 0;
+	unsigned pos = 0;
+	for (;;) {
+		int done = lex_completion(state, valid);
+		if (done >= 0) {
+			result = done;
+			result_end = pos;
+			if (pos >= consumed) mark(self, lexer);
+		}
+		int32_t c;
+		if (pos < consumed) {
+			c = self->buf[pos];
+		}
+		else {
+			if (lexer->eof(lexer)) break;
+			c = lexer->lookahead;
+		}
+		int next = lex_step(state, c, valid, done);
+		if (next < 0) break;
+		state = next;
+		if (pos >= consumed) adv(self, lexer);
+		pos++;
+	}
+	if (result < 0) return false;
+	if (result_end < consumed && result_end != self->marked) {
+		// The token ends before what the context scan read, too late to
+		// mark its end: have it lexed again from its start.
+		*stuck = true;
+		return false;
+	}
+	if (result == LEX_WORD && keywords && result_end <= SCAN_BUF) {
+		int keyword = lex_keyword(self->buf, result_end);
+		if (keyword >= 0 && (recovery || valid_symbols[TOKEN_LEX_FIRST + keyword])) result = keyword;
+	}
+	lexer->result_symbol = TOKEN_LEX_FIRST + result;
+	return true;
+}
+
+bool tree_sitter_typst_external_scanner_scan(
+	void *payload,
+	TSLexer *lexer,
+	const bool *valid_symbols
+) {
+	struct scanner* self = payload;
+	self->n = 0;
+	self->marked = 0;
+	lexer->mark_end(lexer);
+	bool stuck = false;
+	// After a syntax error every token is valid: lex without context.
+	if (valid_symbols[TOKEN_RECOVERY]) {
+		return scan_lexical(self, lexer, valid_symbols, LEX_ERROR, &stuck);
+	}
+	if (self->lexical_only) {
+		self->lexical_only = false;
+	}
+	else if (scan_context(self, lexer, valid_symbols)) {
+		return true;
+	}
+	if (scan_lexical(self, lexer, valid_symbols, LEX_NORMAL, &stuck)) {
+		return true;
+	}
+	// The context scan read past the end of the token that starts here,
+	// and tree-sitter's lexer cannot go back.  Return a zero-width extra
+	// instead: the parse state stays the same, and the next call lexes
+	// from here with the DFA alone.
+	if (stuck && self->marked == 0 && valid_symbols[TOKEN_HINT]) {
+		self->lexical_only = true;
+		lexer->result_symbol = TOKEN_HINT;
+		return true;
+	}
+#ifdef TYPST_DEBUG
+	if (stuck) fprintf(stderr, "typst scanner: stuck (consumed %u, marked %u)\n", self->n, self->marked);
+#endif
+	// No valid token here.  Tree-sitter would now lex again with the
+	// tokens of error recovery; do it here, since its own lexer, which
+	// has no tokens, takes anything for the end of input.  The token is
+	// not valid: the parser handles the error.
+	if (self->n > 0 || !lexer->eof(lexer)) {
+		if (scan_lexical(self, lexer, valid_symbols, LEX_INVALID, &stuck)) return true;
+		if (!stuck && scan_lexical(self, lexer, valid_symbols, LEX_ERROR, &stuck)) return true;
+		if (stuck && self->marked == 0 && valid_symbols[TOKEN_HINT]) {
+			self->lexical_only = true;
+			lexer->result_symbol = TOKEN_HINT;
+			return true;
+		}
+	}
 	return false;
 }

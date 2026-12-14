@@ -43,6 +43,8 @@ def main(argv):
             p = Path(d) / f"{i}.typ"
             p.write_text(src)
             paths.append(str(p))
+        # Rebuild once: the build cache is shared by every checkout.
+        subprocess.run(CLI + ["parse", "-q", "-r", paths[0]], cwd=ROOT, capture_output=True)
         out = subprocess.run(
             CLI + ["parse", "-q", *paths],
             cwd=ROOT, capture_output=True, text=True,

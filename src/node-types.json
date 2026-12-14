@@ -1,15 +1,5 @@
 [
   {
-    "type": "(",
-    "named": false,
-    "fields": {}
-  },
-  {
-    "type": ")",
-    "named": false,
-    "fields": {}
-  },
-  {
     "type": "add",
     "named": true,
     "fields": {},
@@ -179,11 +169,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "align",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "and",
@@ -7476,6 +7461,11 @@
     }
   },
   {
+    "type": "wildcard",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "!",
     "named": false
   },
@@ -7493,10 +7483,6 @@
   },
   {
     "type": "$",
-    "named": false
-  },
-  {
-    "type": "&",
     "named": false
   },
   {
@@ -7614,6 +7600,10 @@
   {
     "type": "```",
     "named": false
+  },
+  {
+    "type": "align",
+    "named": true
   },
   {
     "type": "and",
@@ -7742,10 +7732,6 @@
   {
     "type": "while",
     "named": false
-  },
-  {
-    "type": "wildcard",
-    "named": true
   },
   {
     "type": "{",
