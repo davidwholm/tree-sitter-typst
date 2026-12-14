@@ -1287,6 +1287,24 @@
             "type": "ALIAS",
             "content": {
               "type": "SYMBOL",
+              "name": "_math_args"
+            },
+            "named": true,
+            "value": "group"
+          }
+        ]
+      }
+    },
+    "_math_args": {
+      "type": "PREC",
+      "value": 8,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
               "name": "_l_math_lpar"
             },
             "named": false,
@@ -1498,8 +1516,13 @@
             "name": "_immediate_math_apply"
           },
           {
-            "type": "SYMBOL",
-            "name": "_math_group"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_math_group"
+            },
+            "named": true,
+            "value": "group"
           }
         ]
       }

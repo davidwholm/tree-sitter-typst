@@ -17099,31 +17099,33 @@ $f(a) = cases(a + b\, space space x >= 3,a + b\, space space x = 5)$
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (escape)
-          (ident)
-          (ident)
-          (letter)
-          (shorthand)
-          (number))
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (escape)
-          (ident)
-          (ident)
-          (letter)
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)
+            (escape)
+            (ident)
+            (ident)
+            (letter)
+            (shorthand)
+            (number))
+          (formula
+            (letter)
+            (symbol)
+            (letter)
+            (escape)
+            (ident)
+            (ident)
+            (letter)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/eval/issue-6067-eval-warnings
@@ -21500,12 +21502,13 @@ $ std.rect(x + y = 5) $
         (field
           (ident)
           (ident))
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/str/str-constructor
@@ -25662,13 +25665,14 @@ $ op("custom", limits: #true)_(n -> oo) n $
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (bool)))))
+              (string))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (bool))))))
         (group
           (formula
             (letter)
@@ -25704,18 +25708,19 @@ $ lr((a + b), size: #5em) $
     (formula
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (letter))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (letter))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/mathml/mathml-spacing-resolve
@@ -25892,32 +25897,35 @@ $ stretch(integral, size: #50%) $
     (formula
       (call
         (ident)
-        (formula
-          (ident)))))
+        (group
+          (formula
+            (ident))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/mathml/mathml-stretch-vertical-alignment
@@ -25930,29 +25938,31 @@ $ stretch(\[, size: #4em) a/b stretch(arrow.t, size: #4em) $
     (formula
       (call
         (ident)
-        (formula
-          (escape))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (escape))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (fraction
         (letter)
         (letter))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (field
+              (ident)
+              (ident)))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/mathml/mathml-stretch
@@ -25974,36 +25984,39 @@ $ a stretch(->, size: #200%) b $
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand)))
+        (group
+          (formula
+            (shorthand))))
       (letter)))
   (math
     (formula
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (shorthand))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (letter)))
   (math
     (formula
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (shorthand))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (letter))))
 
 ====================
@@ -26085,17 +26098,19 @@ $ n' + (n+1)' + class("punctuation", ') + class("opening", ') + ' $
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (fac
         (symbol))))
   (math
@@ -26112,17 +26127,19 @@ $ n' + (n+1)' + class("punctuation", ') + class("opening", ') + ' $
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (symbol)
       (symbol))))
 
@@ -26160,20 +26177,23 @@ $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (number))))
 
@@ -26705,8 +26725,9 @@ $ a/sqrt(b) $
         (letter)
         (call
           (ident)
-          (formula
-            (letter)))))))
+          (group
+            (formula
+              (letter))))))))
 
 ====================
 typst/mathml/mathml-show-rule-math-in-non-math-in-math
@@ -26745,8 +26766,9 @@ $ a/sqrt(b) $
         (letter)
         (call
           (ident)
-          (formula
-            (letter)))))))
+          (group
+            (formula
+              (letter))))))))
 
 ====================
 typst/mathml/mathml-custom-head-stylesheet
@@ -79261,16 +79283,17 @@ It is $a_j = sum_(i in A_j) q_i$ of value $(p_i)/(q_i)$ and $abs({X_(i_j)})$.
     (formula
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (attach
-                (letter)
-                (group
-                  (formula
-                    (attach
-                      (letter)
-                      (letter)))))))))))
+        (group
+          (formula
+            (group
+              (formula
+                (attach
+                  (letter)
+                  (group
+                    (formula
+                      (attach
+                        (letter)
+                        (letter))))))))))))
   (text)
   (parbreak)
   (code
@@ -79317,16 +79340,17 @@ It is $a_j = sum_(i in A_j) q_i$ of value $(p_i)/(q_i)$ and $abs({X_(i_j)})$.
     (formula
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (attach
-                (letter)
-                (group
-                  (formula
-                    (attach
-                      (letter)
-                      (letter)))))))))))
+        (group
+          (formula
+            (group
+              (formula
+                (attach
+                  (letter)
+                  (group
+                    (formula
+                      (attach
+                        (letter)
+                        (letter))))))))))))
   (text))
 
 ====================
@@ -85155,24 +85179,25 @@ typst/linebreak/issue-5489-matrix-stray-linebreak
             (formula
               (call
                 (ident)
-                (formula
-                  (fraction
-                    (number)
-                    (number)))
-                (formula
-                  (symbol)
-                  (fraction
-                    (number)
-                    (number)))
-                (formula
-                  (symbol)
-                  (fraction
-                    (number)
-                    (number)))
-                (formula
-                  (fraction
-                    (number)
-                    (number)))))))))))
+                (group
+                  (formula
+                    (fraction
+                      (number)
+                      (number)))
+                  (formula
+                    (symbol)
+                    (fraction
+                      (number)
+                      (number)))
+                  (formula
+                    (symbol)
+                    (fraction
+                      (number)
+                      (number)))
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))))))))))
 
 ====================
 typst/linebreak/linebreak-default-ignorables
@@ -101290,100 +101315,117 @@ $ grave(a), acute(b), hat(f), tilde(§), macron(ä), dash(ä), breve(ä), \
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (linebreak)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (symbol)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (field
@@ -101391,21 +101433,24 @@ $ grave(a), acute(b), hat(f), tilde(§), macron(ä), dash(ä), breve(ä), \
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/accent/math-accent-sym-call-error
@@ -101466,8 +101511,9 @@ $ x &= p \ dot(x) &= v \ dot.double(x) &= a \ dot.triple(x) &= j \ dot.quad(x) &
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (align)
       (symbol)
       (letter)
@@ -101476,8 +101522,9 @@ $ x &= p \ dot(x) &= v \ dot.double(x) &= a \ dot.triple(x) &= j \ dot.quad(x) &
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (align)
       (symbol)
       (letter)
@@ -101486,8 +101533,9 @@ $ x &= p \ dot(x) &= v \ dot.double(x) &= a \ dot.triple(x) &= j \ dot.quad(x) &
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (align)
       (symbol)
       (letter)
@@ -101496,8 +101544,9 @@ $ x &= p \ dot(x) &= v \ dot.double(x) &= a \ dot.triple(x) &= j \ dot.quad(x) &
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (align)
       (symbol)
       (letter))))
@@ -101515,24 +101564,27 @@ $accent(ö, .), accent(v, <-), accent(ZZ, \u{0303})$
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (symbol))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (shorthand)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (shorthand))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/math-accent-bounds
@@ -101547,21 +101599,25 @@ $sqrt(tilde(T)) + hat(f)/hat(g)$
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (call
           (ident)
-          (formula
-            (letter)))))))
+          (group
+            (formula
+              (letter))))))))
 
 ====================
 typst/accent/math-accent-wide-base
@@ -101576,15 +101632,17 @@ $arrow("ABC" + d), tilde(sum)$
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (symbol)
-          (letter)))
+        (group
+          (formula
+            (string)
+            (symbol)
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/accent/math-accent-superscript
@@ -101604,18 +101662,21 @@ $A^x != hat(A)^x != hat(hat(A))^x$
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter)))))
 
 ====================
@@ -101631,24 +101692,27 @@ $ tilde(integral), tilde(integral)_a^b, tilde(integral_a^b) $
     (formula
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (letter)
         (letter))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (ident)
-            (letter)
-            (letter)))))))
+        (group
+          (formula
+            (attach
+              (ident)
+              (letter)
+              (letter))))))))
 
 ====================
 typst/accent/math-accent-sized
@@ -101663,32 +101727,35 @@ $tilde(sum), tilde(sum, size: #50%), accent(H, hat, size: #200%)$
     (formula
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter))
+          (formula
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/accent/math-accent-sized-script
@@ -101703,19 +101770,7 @@ $tilde(U, size: #1.1em), x^tilde(U, size: #1.1em), sscript(tilde(U, size: #1.1em
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (symbol)
-      (attach
-        (letter)
-        (call
-          (ident)
+        (group
           (formula
             (letter))
           (tagged
@@ -101725,11 +101780,11 @@ $tilde(U, size: #1.1em), x^tilde(U, size: #1.1em), sscript(tilde(U, size: #1.1em
                 (number
                   (unit)))))))
       (symbol)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
+      (attach
+        (letter)
+        (call
+          (ident)
+          (group
             (formula
               (letter))
             (tagged
@@ -101737,7 +101792,23 @@ $tilde(U, size: #1.1em), x^tilde(U, size: #1.1em), sscript(tilde(U, size: #1.1em
               (formula
                 (code
                   (number
-                    (unit)))))))))))
+                    (unit))))))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit)))))))))))))
 
 ====================
 typst/accent/math-accent-dotless
@@ -101761,119 +101832,145 @@ $test(i) \ test(j)$
         (formula
           (call
             (ident)
-            (formula
-              (code
-                (ident))))
+            (group
+              (formula
+                (code
+                  (ident)))))
           (symbol)
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (code
-                    (ident))))))
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (call
-                    (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
                     (formula
                       (code
                         (ident))))))))
           (symbol)
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (call
-                    (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
                     (formula
                       (code
                         (ident))))))))
           (symbol)
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (call
-                    (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
                     (formula
                       (code
-                        (ident))))))))))))
+                        (ident))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (code
+                        (ident))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (code
+                        (ident))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (code
+                        (ident))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (code
+                        (ident))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (call
+                        (ident)
+                        (group
+                          (formula
+                            (code
+                              (ident)))))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (call
+                        (ident)
+                        (group
+                          (formula
+                            (code
+                              (ident)))))))))))
+          (symbol)
+          (call
+            (ident)
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (call
+                        (ident)
+                        (group
+                          (formula
+                            (code
+                              (ident)))))))))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/accent/math-accent-dotless-disabled
@@ -101888,37 +101985,41 @@ $hat(i), hat(i, dotless: #false), accent(j, tilde), accent(j, tilde, dotless: #f
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (ident)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter))
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))
+          (formula
+            (ident))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))
+          (formula
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool)))))))))
 
 ====================
 typst/accent/math-accent-dotless-set-rule
@@ -101942,8 +102043,9 @@ $ hat(i) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/accent/math-accent-dotless-greedy
@@ -101961,50 +102063,52 @@ $ arrow(P_(c, i dot j) P_(1, i) j) \
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (ident)
-                (letter))))
-          (attach
-            (letter)
-            (group
-              (formula
-                (number)
-                (symbol)
-                (letter))))
-          (letter)))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (ident)
+                  (letter))))
+            (attach
+              (letter)
+              (group
+                (formula
+                  (number)
+                  (symbol)
+                  (letter))))
+            (letter))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (ident)
-                (letter))))
-          (attach
-            (letter)
-            (group
-              (formula
-                (number)
-                (symbol)
-                (letter))))
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))))))
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (ident)
+                  (letter))))
+            (attach
+              (letter)
+              (group
+                (formula
+                  (number)
+                  (symbol)
+                  (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool)))))))))
 
 ====================
 typst/accent/math-accent-flattened
@@ -102035,42 +102139,50 @@ $grave(I) grave(J)$
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/accent/math-accent-flattened-fallback
@@ -102099,57 +102211,63 @@ $ hat(A, size: #2em) quad hat(A) quad hat(A, size: #200%) \
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/accent/math-accent-bottom
@@ -102166,66 +102284,75 @@ $accent(a, \u{20EE}), accent(T, \u{0323}), accent(xi, \u{0332}),
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (ident))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (symbol))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/math-accent-bottom-wide-base
@@ -102240,19 +102367,21 @@ $accent(x + y, \u{20EF}), accent(sum, \u{032D})$
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/math-accent-bottom-subscript
@@ -102272,24 +102401,27 @@ $q_x != accent(q, \u{032C})_x != accent(accent(q, \u{032C}), \u{032C})_x$
       (attach
         (call
           (ident)
-          (formula
-            (letter))
-          (formula
-            (escape)))
+          (group
+            (formula
+              (letter))
+            (formula
+              (escape))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter))
-              (formula
-                (escape))))
-          (formula
-            (escape)))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter))
+                  (formula
+                    (escape)))))
+            (formula
+              (escape))))
         (letter)))))
 
 ====================
@@ -102305,30 +102437,33 @@ $ accent(integral, \u{20EC}), accent(integral, \u{20EC})_a^b, accent(integral_a^
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (ident))
+          (formula
+            (escape))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (ident))
-          (formula
-            (escape)))
+          (group
+            (formula
+              (ident))
+            (formula
+              (escape))))
         (letter)
         (letter))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (ident)
-            (letter)
-            (letter)))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (attach
+              (ident)
+              (letter)
+              (letter)))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/math-accent-bottom-sized
@@ -102343,36 +102478,39 @@ $accent(sum, \u{0330}), accent(sum, \u{0330}, size: #50%), accent(H, \u{032D}, s
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (ident))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (escape))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (formula
+            (escape))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter))
+          (formula
+            (escape))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/accent/math-accent-cramped
@@ -102388,10 +102526,11 @@ $ breve(scripts(sum)^X^X) scripts(sum)^X^X $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (attach
         (letter)
         (number))))
@@ -102399,20 +102538,23 @@ $ breve(scripts(sum)^X^X) scripts(sum)^X^X $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (call
-              (ident)
-              (formula
-                (ident)))
+        (group
+          (formula
             (attach
-              (letter)
-              (letter)))))
+              (call
+                (ident)
+                (group
+                  (formula
+                    (ident))))
+              (attach
+                (letter)
+                (letter))))))
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (attach
           (letter)
           (letter))))))
@@ -102431,12 +102573,13 @@ $ accent(scripts(sum)^X^X, \u{032D}) scripts(sum)^X^X $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (escape))))
       (attach
         (letter)
         (number))))
@@ -102444,22 +102587,25 @@ $ accent(scripts(sum)^X^X, \u{032D}) scripts(sum)^X^X $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (call
-              (ident)
-              (formula
-                (ident)))
+        (group
+          (formula
             (attach
-              (letter)
-              (letter))))
-        (formula
-          (escape)))
+              (call
+                (ident)
+                (group
+                  (formula
+                    (ident))))
+              (attach
+                (letter)
+                (letter))))
+          (formula
+            (escape))))
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (attach
           (letter)
           (letter))))))
@@ -102479,61 +102625,73 @@ $hat(accent(L, \u{0330})), accent(circle(p), \u{0323}),
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (escape)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (escape)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (formula
+            (escape))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (call
                     (ident)
-                    (formula
-                      (letter))
-                    (formula
-                      (escape))))))
-            (formula
-              (escape)))))
+                    (group
+                      (formula
+                        (call
+                          (ident)
+                          (group
+                            (formula
+                              (letter))
+                            (formula
+                              (escape))))))))
+                (formula
+                  (escape)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident))
-            (formula
-              (escape)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident))
+                (formula
+                  (escape)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident))))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/math-accent-string-too-long
@@ -102548,12 +102706,13 @@ $ accent(x + y, "..") $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (string)))))))
 
 ====================
 typst/accent/math-accent-content-too-long
@@ -102568,13 +102727,14 @@ $ accent(x + y, ..) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (symbol)
-          (symbol))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (symbol)
+            (symbol)))))))
 
 ====================
 typst/accent/math-accent-overlay
@@ -102599,19 +102759,21 @@ $accent(W, \u{0338})$, $accent(y, \u{0338})$
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (escape))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (escape)))))))
 
 ====================
 typst/accent/issue-7437-math-accent-text-presentation
@@ -102640,49 +102802,53 @@ $ arrow.l.r(x + y) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (field
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
             (field
-              (ident)
-              (ident))
-            (ident))))))
+              (field
+                (ident)
+                (ident))
+              (ident)))))))
   (comment)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (string)))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (string))))))
   (comment)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (symbol)))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (symbol))))))
   (comment)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (shorthand)))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (shorthand))))))
   (comment)
   (math
     (formula
@@ -102692,10 +102858,11 @@ $ arrow.l.r(x + y) $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/accent/issue-7437-math-accent-emoji-presentation
@@ -102726,18 +102893,19 @@ $accent(A, std.emoji.arrow.l.r)$
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (field
+        (group
+          (formula
+            (letter))
+          (formula
             (field
               (field
                 (field
-                  (ident)
+                  (field
+                    (ident)
+                    (ident))
                   (ident))
                 (ident))
-              (ident))
-            (ident)))))))
+              (ident))))))))
 
 ====================
 typst/accent/issue-7437-math-accent-trailing-text
@@ -102756,17 +102924,18 @@ $accent(A, #symbol("\u{2194}\u{fe0e}\u{fe0f}"))$
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (code
-            (call
-              (ident)
-              (group
-                (string
-                  (escape)
-                  (escape)
-                  (escape))))))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (code
+              (call
+                (ident)
+                (group
+                  (string
+                    (escape)
+                    (escape)
+                    (escape)))))))))))
 
 ====================
 typst/alignment/math-align-weird
@@ -103033,16 +103202,17 @@ $f_x + t^b + V_1^2 + attach(A, t: alpha, b: beta)$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (ident)))
-        (tagged
-          (ident)
-          (formula
-            (ident)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (ident)))
+          (tagged
+            (ident)
+            (formula
+              (ident))))))))
 
 ====================
 typst/attach/math-attach-prescripts
@@ -103062,64 +103232,70 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)
-            (symbol))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)
+              (symbol)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+            (string))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (symbol)
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+              (symbol)
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (linebreak))))
 
@@ -103161,381 +103337,416 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+            (letter))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+            (letter))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter)
         (letter))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+            (letter))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/attach/math-attach-followed-by-func-call
@@ -103560,8 +103771,9 @@ $pi_1(Y), a_f(x), a^zeta (x), a^abs(b)_sqrt(c) \
         (letter)
         (apply
           (letter)
-          (formula
-            (letter))))
+          (group
+            (formula
+              (letter)))))
       (symbol)
       (attach
         (letter)
@@ -103574,12 +103786,14 @@ $pi_1(Y), a_f(x), a^zeta (x), a^abs(b)_sqrt(c) \
         (letter)
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (call
           (ident)
-          (formula
-            (letter))))
+          (group
+            (formula
+              (letter)))))
       (linebreak)
       (attach
         (letter)
@@ -103596,8 +103810,9 @@ $pi_1(Y), a_f(x), a^zeta (x), a^abs(b)_sqrt(c) \
           (formula
             (call
               (ident)
-              (formula
-                (letter))))))
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (attach
         (ident)
@@ -103614,14 +103829,16 @@ $pi_1(Y), a_f(x), a^zeta (x), a^abs(b)_sqrt(c) \
           (formula
             (call
               (ident)
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (group
           (formula
             (call
               (ident)
-              (formula
-                (letter)))))))))
+              (group
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/attach/math-attach-nested
@@ -103662,177 +103879,201 @@ $
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
-                  (letter))))
-            (tagged
-              (ident)
-              (formula
-                (call
-                  (ident)
-                  (formula
-                    (number))
-                  (tagged
+                  (call
                     (ident)
-                    (formula
-                      (number))))))
-            (tagged
-              (ident)
-              (formula
-                (call
+                    (group
+                      (formula
+                        (letter)))))
+                (tagged
                   (ident)
                   (formula
                     (call
                       (ident)
-                      (formula
-                        (number))))
-                  (tagged
-                    (ident)
-                    (formula
-                      (number))))))))
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (letter))))
-            (tagged
-              (ident)
-              (formula
-                (call
-                  (ident)
-                  (formula
-                    (number))
-                  (tagged
-                    (ident)
-                    (formula
-                      (number))))))
-            (tagged
-              (ident)
-              (formula
-                (call
+                      (group
+                        (formula
+                          (number))
+                        (tagged
+                          (ident)
+                          (formula
+                            (number)))))))
+                (tagged
                   (ident)
                   (formula
                     (call
                       (ident)
-                      (formula
-                        (number))))
-                  (tagged
+                      (group
+                        (formula
+                          (call
+                            (ident)
+                            (group
+                              (formula
+                                (number)))))
+                        (tagged
+                          (ident)
+                          (formula
+                            (number))))))))))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
                     (ident)
-                    (formula
-                      (number)))))))))
+                    (group
+                      (formula
+                        (letter)))))
+                (tagged
+                  (ident)
+                  (formula
+                    (call
+                      (ident)
+                      (group
+                        (formula
+                          (number))
+                        (tagged
+                          (ident)
+                          (formula
+                            (number)))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (call
+                      (ident)
+                      (group
+                        (formula
+                          (call
+                            (ident)
+                            (group
+                              (formula
+                                (number)))))
+                        (tagged
+                          (ident)
+                          (formula
+                            (number))))))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (tagged
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (call
                 (ident)
-                (formula
-                  (call
+                (group
+                  (formula
+                    (number))
+                  (tagged
                     (ident)
                     (formula
-                      (number))
-                    (tagged
-                      (ident)
-                      (formula
-                        (call
-                          (ident)
+                      (call
+                        (ident)
+                        (group
                           (formula
                             (number))
                           (tagged
                             (ident)
                             (formula
-                              (number))))))))))))
-        (tagged
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (tagged
+                              (call
+                                (ident)
+                                (group
+                                  (formula
+                                    (number))
+                                  (tagged
+                                    (ident)
+                                    (formula
+                                      (number)))))))))))))))
+          (tagged
+            (ident)
+            (formula
+              (call
                 (ident)
-                (formula
-                  (call
+                (group
+                  (formula
+                    (number))
+                  (tagged
                     (ident)
                     (formula
-                      (number))
-                    (tagged
-                      (ident)
-                      (formula
-                        (call
-                          (ident)
+                      (call
+                        (ident)
+                        (group
                           (formula
                             (number))
                           (tagged
                             (ident)
                             (formula
-                              (number))))))))))))
-        (tagged
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (tagged
+                              (call
+                                (ident)
+                                (group
+                                  (formula
+                                    (number))
+                                  (tagged
+                                    (ident)
+                                    (formula
+                                      (number)))))))))))))))
+          (tagged
+            (ident)
+            (formula
+              (call
                 (ident)
-                (formula
-                  (call
+                (group
+                  (formula
+                    (number))
+                  (tagged
                     (ident)
                     (formula
-                      (number))
-                    (tagged
-                      (ident)
-                      (formula
-                        (call
-                          (ident)
+                      (call
+                        (ident)
+                        (group
                           (formula
                             (number))
                           (tagged
                             (ident)
                             (formula
-                              (number))))))))))))
-        (tagged
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (tagged
+                              (call
+                                (ident)
+                                (group
+                                  (formula
+                                    (number))
+                                  (tagged
+                                    (ident)
+                                    (formula
+                                      (number)))))))))))))))
+          (tagged
+            (ident)
+            (formula
+              (call
                 (ident)
-                (formula
-                  (call
+                (group
+                  (formula
+                    (number))
+                  (tagged
                     (ident)
                     (formula
-                      (number))
-                    (tagged
-                      (ident)
-                      (formula
-                        (call
-                          (ident)
+                      (call
+                        (ident)
+                        (group
                           (formula
                             (number))
                           (tagged
                             (ident)
                             (formula
-                              (number))))))))))))))))
+                              (call
+                                (ident)
+                                (group
+                                  (formula
+                                    (number))
+                                  (tagged
+                                    (ident)
+                                    (formula
+                                      (number))))))))))))))))))))
 
 ====================
 typst/attach/math-attach-high
@@ -103849,95 +104090,102 @@ $ sqrt(a_(1/2)^zeta), sqrt(a_alpha^(1/2)), sqrt(a_(1/2)^(3/4)) \
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (ident))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (ident)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number)))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (ident)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number)))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (tagged
-              (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number)))))))
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number)))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (tagged
-              (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (tagged
-              (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (tagged
-              (ident)
-              (formula
-                (fraction
-                  (number)
-                  (number))))))))))
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))
+                (tagged
+                  (ident)
+                  (formula
+                    (fraction
+                      (number)
+                      (number))))))))))))
 
 ====================
 typst/attach/math-attach-descender-collision
@@ -103977,13 +104225,14 @@ $ op("fff",limits: #true)^(y) quad op("yyy", limits:#true)_(f) $
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (bool)))))
+              (string))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (bool))))))
         (group
           (formula
             (letter))))
@@ -103991,13 +104240,14 @@ $ op("fff",limits: #true)^(y) quad op("yyy", limits:#true)_(f) $
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (bool)))))
+              (string))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (bool))))))
         (group
           (formula
             (letter)))))))
@@ -104071,8 +104321,9 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (attach
         (number)
@@ -104098,8 +104349,9 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
       (attach
         (call
           (ident)
-          (formula
-            (string)))
+          (group
+            (formula
+              (string))))
         (number))
       (linebreak)
       (attach
@@ -104111,8 +104363,9 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (attach
         (number)
@@ -104138,8 +104391,9 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
       (attach
         (call
           (ident)
-          (formula
-            (string)))
+          (group
+            (formula
+              (string))))
         (number))
       (linebreak)
       (attach
@@ -104162,29 +104416,31 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
         (number))
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (number)
         (number))
       (attach
@@ -104194,10 +104450,11 @@ $ x_1 p_1 frak(p)_1 2_1 dot_1 lg_1 !_1 \\_1 ]_1 "ip"_1 op("iq")_1 \
       (attach
         (call
           (ident)
-          (formula
-            (fraction
-              (number)
-              (number))))
+          (group
+            (formula
+              (fraction
+                (number)
+                (number)))))
         (number)
         (number))
       (linebreak)
@@ -104279,8 +104536,9 @@ $ limits(integral)_a^b != integral_a^b $
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number)
         (number))
       (shorthand)
@@ -104293,8 +104551,9 @@ $ limits(integral)_a^b != integral_a^b $
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (number)
         (number))
       (shorthand)
@@ -104307,8 +104566,9 @@ $ limits(integral)_a^b != integral_a^b $
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (letter)
         (letter))
       (shorthand)
@@ -104330,14 +104590,15 @@ $ attach(A, t: #context oops) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (context
-                (ident)))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (context
+                  (ident))))))))))
 
 ====================
 typst/attach/math-attach-show-limit
@@ -104494,8 +104755,9 @@ $a scripts(=)^"def" b quad a scripts(lt.eq)_"really" b quad a scripts(arrow.r.lo
       (attach
         (call
           (ident)
-          (formula
-            (symbol)))
+          (group
+            (formula
+              (symbol))))
         (string))
       (letter)
       (ident)
@@ -104503,10 +104765,11 @@ $a scripts(=)^"def" b quad a scripts(lt.eq)_"really" b quad a scripts(arrow.r.lo
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
+          (group
+            (formula
+              (field
+                (ident)
+                (ident)))))
         (string))
       (letter)
       (ident)
@@ -104514,14 +104777,15 @@ $a scripts(=)^"def" b quad a scripts(lt.eq)_"really" b quad a scripts(arrow.r.lo
       (attach
         (call
           (ident)
-          (formula
-            (field
+          (group
+            (formula
               (field
                 (field
-                  (ident)
+                  (field
+                    (ident)
+                    (ident))
                   (ident))
-                (ident))
-              (ident))))
+                (ident)))))
         (string))
       (letter))))
 
@@ -104552,8 +104816,9 @@ $integral.inter_a^b quad \u{2a1b}_a^b quad limits(\u{2a1b})_a^b$
       (attach
         (call
           (ident)
-          (formula
-            (escape)))
+          (group
+            (formula
+              (escape))))
         (letter)
         (letter))))
   (math
@@ -104573,8 +104838,9 @@ $integral.inter_a^b quad \u{2a1b}_a^b quad limits(\u{2a1b})_a^b$
       (attach
         (call
           (ident)
-          (formula
-            (escape)))
+          (group
+            (formula
+              (escape))))
         (letter)
         (letter)))))
 
@@ -104650,102 +104916,114 @@ $attach(limits(product), b: 123456789) attach(limits(product), b: 123456789, tr:
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+              (number)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+              (number)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/attach/math-attach-kerning
@@ -104861,8 +105139,9 @@ $ L^A Y^c R^2 delta^y omega^f a^2 t^w gamma^V p^+ \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (attach
         (ident)
@@ -104870,80 +105149,92 @@ $ L^A Y^c R^2 delta^y omega^f a^2 t^w gamma^V p^+ \
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (number))))
-      (call
-        (ident)
-        (formula
-          (call
+            (letter))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (ident))))
+              (letter)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (letter))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (ident))))
+              (number)))))
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
-      (call
-        (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (call
-        (ident)
-        (formula
-          (call
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (ident))))
+              (ident)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
+              (ident)))))
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (ident)))))
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/attach/math-attach-kerning-mixed
@@ -105058,28 +105349,30 @@ $ x_1^i x_2^lambda x_2^(2alpha) x_2^(k+1) x_2^(-p_(-1)) x_j^gamma \
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (attach
         (letter)
         (attach
@@ -105098,121 +105391,133 @@ $ x_1^i x_2^lambda x_2^(2alpha) x_2^(k+1) x_2^(-p_(-1)) x_j^gamma \
               (number)))))
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)
-            (letter))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)
+              (letter)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (symbol)))
-        (tagged
-          (ident)
-          (formula
-            (ident))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))
+          (tagged
+            (ident)
+            (formula
+              (ident)))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (ident)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (ident)))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/attach/math-attach-nested-base
@@ -105236,58 +105541,65 @@ $ a0 + a1 + a0_2 \
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (letter)))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter))))
+            (attach
+              (letter)
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (call
                     (ident)
-                    (formula
-                      (call
-                        (ident)
-                        (formula
-                          (call
-                            (ident)
+                    (group
+                      (formula
+                        (call
+                          (ident)
+                          (group
                             (formula
-                              (ident))
+                              (call
+                                (ident)
+                                (group
+                                  (formula
+                                    (call
+                                      (ident)
+                                      (group
+                                        (formula
+                                          (ident))
+                                        (tagged
+                                          (ident)
+                                          (formula
+                                            (number))))))
+                                  (tagged
+                                    (ident)
+                                    (formula
+                                      (number))))))
                             (tagged
                               (ident)
                               (formula
-                                (number)))))
-                        (tagged
-                          (ident)
-                          (formula
-                            (number)))))
-                    (tagged
-                      (ident)
-                      (formula
-                        (number)))))
+                                (number))))))
+                      (tagged
+                        (ident)
+                        (formula
+                          (number))))))
                 (tagged
                   (ident)
                   (formula
-                    (number)))))
-            (tagged
-              (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
-          (formula
-            (number))))))
+                    (number))))))
+          (tagged
+            (ident)
+            (formula
+              (number)))))))
   (parbreak)
   (code
     (let
@@ -105319,12 +105631,13 @@ $ a0 + a1 + a0_2 \
         (formula
           (call
             (ident)
-            (formula
-              (ident))
-            (tagged
-              (ident)
+            (group
               (formula
-                (number))))))))
+                (ident))
+              (tagged
+                (ident)
+                (formula
+                  (number)))))))))
   (parbreak)
   (math
     (formula
@@ -105377,54 +105690,59 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))
+                      (tagged
+                        (ident)
+                        (formula
+                          (number))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (number))))))
+          (tagged
             (ident)
             (formula
-              (call
-                (ident)
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (letter))
                 (tagged
                   (ident)
                   (formula
-                    (number)))))
-            (tagged
-              (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
+                    (number)))
+                (tagged
+                  (ident)
+                  (formula
+                    (number))))))
+          (tagged
             (ident)
             (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (number)))
-            (tagged
-              (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))))))
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number))))))))
 
 ====================
 typst/attach/math-attach-nested-deep-base
@@ -105487,16 +105805,17 @@ $n^2, (n + 1)^2, sum_0^1, integral_0^1$
       (attach
         (call
           (ident)
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit)))))
-          (formula
-            (group
+          (group
+            (tagged
+              (ident)
               (formula
-                (letter)))))
+                (code
+                  (number
+                    (unit)))))
+            (formula
+              (group
+                (formula
+                  (letter))))))
         (number)
         (number))
       (symbol)
@@ -105595,103 +105914,104 @@ $ mat(delim: #none,
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (none))))
           (formula
-            (code
-              (none))))
-        (formula
-          (attach
-            (letter)
             (attach
-              (number)
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
+              (letter)
+              (attach
+                (number)
+                (number)
+                (number))))
+          (formula
             (attach
-              (number)
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
-            (number)
+              (letter)
+              (attach
+                (number)
+                (number)
+                (number))))
+          (formula
             (attach
+              (letter)
               (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
-            (number)
+              (attach
+                (number)
+                (number))))
+          (formula
             (attach
+              (letter)
               (number)
-              (number))))
-        (formula
-          (attach
-            (prime
-              (letter))
-            (attach
-              (number)
-              (number)
-              (number))))
-        (formula
-          (attach
-            (prime
-              (letter))
-            (attach
-              (number)
-              (number)
-              (number))))
-        (formula
-          (attach
-            (prime
-              (letter))
-            (number)
-            (attach
-              (number)
-              (number))))
-        (formula
-          (attach
-            (prime
-              (letter))
-            (number)
-            (attach
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
+              (attach
+                (number)
+                (number))))
+          (formula
             (attach
               (prime
-                (number))
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
+                (letter))
+              (attach
+                (number)
+                (number)
+                (number))))
+          (formula
             (attach
               (prime
+                (letter))
+              (attach
+                (number)
+                (number)
+                (number))))
+          (formula
+            (attach
+              (prime
+                (letter))
+              (number)
+              (attach
+                (number)
+                (number))))
+          (formula
+            (attach
+              (prime
+                (letter))
+              (number)
+              (attach
+                (number)
+                (number))))
+          (formula
+            (attach
+              (letter)
+              (attach
+                (prime
+                  (number))
+                (number)
+                (number))))
+          (formula
+            (attach
+              (letter)
+              (attach
+                (prime
+                  (number))
+                (number)
+                (number))))
+          (formula
+            (attach
+              (letter)
+              (prime
                 (number))
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
-            (prime
-              (number))
+              (attach
+                (number)
+                (number))))
+          (formula
             (attach
-              (number)
-              (number))))
-        (formula
-          (attach
-            (letter)
-            (prime
-              (number))
-            (attach
-              (number)
-              (number))))))))
+              (letter)
+              (prime
+                (number))
+              (attach
+                (number)
+                (number)))))))))
 
 ====================
 typst/call/math-call-non-func
@@ -105709,20 +106029,22 @@ $ phi(x, y, 1/2) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (fraction
-            (number)
-            (number)))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (fraction
+              (number)
+              (number))))))))
 
 ====================
 typst/call/math-call-non-func-empty-args
@@ -105739,23 +106061,25 @@ $ sin( ,/**/x/**/, , /**/y, ,/**/, ) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))))))
   (comment)
   (math
     (formula
       (call
         (ident)
-        (comment)
-        (formula
-          (letter))
-        (comment)
-        (comment)
-        (formula
-          (letter))
-        (comment)))))
+        (group
+          (comment)
+          (formula
+            (letter))
+          (comment)
+          (comment)
+          (formula
+            (letter))
+          (comment))))))
 
 ====================
 typst/call/math-call-non-func-named
@@ -105774,12 +106098,13 @@ $ phi(x, alpha: y) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/call/math-call-non-func-spread
@@ -105798,12 +106123,13 @@ $ phi(x, ..alpha) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (symbol)
-          (symbol)
-          (ident))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (symbol)
+            (symbol)
+            (ident)))))))
 
 ====================
 typst/call/math-call-non-func-2d
@@ -105816,24 +106142,28 @@ $ pi(a;b) quad gamma(;) quad eta(#"a";;, ; upright(b),) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))
-      (ident)
-      (call
-        (ident))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (code
-            (string)))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))))))))
+        (group))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (code
+              (string)))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/call/math-call-non-func-spacing
@@ -105866,12 +106196,13 @@ $ phi(| , | ; |) \
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (formula
-          (symbol))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))
+          (formula
+            (symbol))
+          (formula
+            (symbol))))
       (linebreak)
       (ident)
       (comment)
@@ -105890,12 +106221,13 @@ $ phi(| , | ; |) \
           (formula
             (call
               (ident)
-              (formula
-                (symbol))
-              (formula
-                (symbol))
-              (formula
-                (symbol)))))
+              (group
+                (formula
+                  (symbol))
+                (formula
+                  (symbol))
+                (formula
+                  (symbol))))))
         (math
           (formula
             (ident)
@@ -106013,8 +106345,9 @@ typst/call/math-call-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106024,8 +106357,9 @@ typst/call/math-call-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106035,10 +106369,11 @@ typst/call/math-call-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106048,10 +106383,11 @@ typst/call/math-call-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string)))))
 
 ====================
@@ -106097,10 +106433,11 @@ typst/call/math-call-empty-args
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (comment)
   (code
@@ -106111,14 +106448,15 @@ typst/call/math-call-empty-args
           (formula
             (call
               (ident)
-              (comment)
-              (formula
-                (letter))
-              (comment)
-              (comment)
-              (formula
-                (letter))
-              (comment))))
+              (group
+                (comment)
+                (formula
+                  (letter))
+                (comment)
+                (comment)
+                (formula
+                  (letter))
+                (comment)))))
         (string)))))
 
 ====================
@@ -106171,10 +106509,11 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (escape)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106184,12 +106523,13 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (escape)
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106199,14 +106539,15 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter)
-                (escape)
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (escape)
+                  (letter)
+                  (escape)
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106216,10 +106557,11 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (escape)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106229,10 +106571,11 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106242,10 +106585,11 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (escape)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (escape)
+                  (symbol)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106255,10 +106599,11 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106268,11 +106613,12 @@ typst/call/math-call-escape
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (symbol)
+                  (letter))))))
         (string)))))
 
 ====================
@@ -106367,81 +106713,90 @@ $
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)
-          (letter)))
-      (align)
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (group
-            (formula
-              (letter)
-              (letter)))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (attach
+        (group
+          (formula
             (letter)
             (letter))))
+      (align)
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (group
+              (formula
+                (letter)
+                (letter))))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (attach
+              (letter)
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)
-          (letter)))
-      (align)
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (group
-            (formula
-              (letter)
-              (letter)))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (attach
+        (group
+          (formula
             (letter)
             (letter))))
+      (align)
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (group
+              (formula
+                (letter)
+                (letter))))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (attach
+              (letter)
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)
-          (letter)))
-      (align)
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (group
-            (formula
-              (letter)
-              (letter)))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (letter)
-          (attach
+        (group
+          (formula
             (letter)
             (letter))))
+      (align)
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (group
+              (formula
+                (letter)
+                (letter))))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter)
+            (attach
+              (letter)
+              (letter)))))
       (linebreak))))
 
 ====================
@@ -106496,87 +106851,9 @@ typst/call/math-call-named-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
-                (symbol)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (tagged
-                (ident)
+              (group
                 (formula
+                  (symbol)
                   (letter)
                   (symbol)
                   (letter))))))
@@ -106589,9 +106866,11 @@ typst/call/math-call-named-basic
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
                 (formula
+                  (symbol)
+                  (letter)
+                  (symbol)
                   (letter)
                   (symbol)
                   (letter))))))
@@ -106604,9 +106883,10 @@ typst/call/math-call-named-basic
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
                 (formula
+                  (letter)
+                  (symbol)
                   (letter)
                   (symbol)
                   (letter))))))
@@ -106619,14 +106899,15 @@ typst/call/math-call-named-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))))))
         (string))))
   (code
     (call
@@ -106636,10 +106917,94 @@ typst/call/math-call-named-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)
+                    (symbol)
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)
+                    (symbol)
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)
+                    (symbol)
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter))))))
         (string)))))
 
 ====================
@@ -106692,14 +107057,15 @@ $ func(my: a, my: b) $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter)))))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter))))))))
 
 ====================
 typst/call/math-call-named-shorthand-clash-1
@@ -106724,15 +107090,17 @@ $func(m: =) func(m:=)$
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
       (call
         (ident)
-        (formula
-          (letter)
-          (shorthand))))))
+        (group
+          (formula
+            (letter)
+            (shorthand)))))))
 
 ====================
 typst/call/math-call-named-shorthand-clash-2
@@ -106757,28 +107125,32 @@ $func(m::) func(m: :=) func(m:: =) func(m::=)$
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (shorthand))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (shorthand)))))
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (symbol)
-            (symbol))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (symbol)
+              (symbol)))))
       (call
         (ident)
-        (formula
-          (letter)
-          (shorthand))))))
+        (group
+          (formula
+            (letter)
+            (shorthand)))))))
 
 ====================
 typst/call/math-call-named-single-underscore
@@ -106801,10 +107173,11 @@ $ func(_: a) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/call/math-call-named-single-char-error
@@ -106829,10 +107202,11 @@ $ func(m : a) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/call/math-call-spread-basic
@@ -106886,20 +107260,21 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (field
-                      (call
-                        (ident)
-                        (group
-                          (number)
-                          (number)))
-                      (ident))
-                    (group
-                      (number))))))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (field
+                        (call
+                          (ident)
+                          (group
+                            (number)
+                            (number)))
+                        (ident))
+                      (group
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -106952,20 +107327,21 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (code
-                  (group
-                    (elude
-                      (call
-                        (field
-                          (call
-                            (ident)
-                            (group
-                              (number)
-                              (number)))
-                          (ident))
-                        (group
-                          (number))))))))))
+              (group
+                (formula
+                  (code
+                    (group
+                      (elude
+                        (call
+                          (field
+                            (call
+                              (ident)
+                              (group
+                                (number)
+                                (number)))
+                            (ident))
+                          (group
+                            (number)))))))))))
         (string))))
   (code
     (let
@@ -106988,10 +107364,11 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -107001,14 +107378,15 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -107018,14 +107396,15 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -107035,19 +107414,20 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -107057,17 +107437,18 @@ typst/call/math-call-spread-basic
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string)))))
 
 ====================
@@ -107114,9 +107495,10 @@ typst/call/math-call-spread-empty
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol))))))
         (string))))
   (code
     (call
@@ -107126,18 +107508,19 @@ typst/call/math-call-spread-empty
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol))
-              (formula
-                (symbol)
-                (symbol))
-              (formula
-                (symbol)
-                (symbol))
-              (formula
-                (symbol)
-                (symbol)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol))
+                (formula
+                  (symbol)
+                  (symbol))
+                (formula
+                  (symbol)
+                  (symbol))
+                (formula
+                  (symbol)
+                  (symbol))))))
         (string
           (escape)
           (escape)
@@ -107165,14 +107548,15 @@ $args(..(a + b))$
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (letter))))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (letter)))))))))
 
 ====================
 typst/call/math-call-spread-multiple-exprs
@@ -107196,12 +107580,13 @@ $args(..a + b)$
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (letter)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (letter)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/call/math-call-spread-unexpected-dots
@@ -107262,26 +107647,29 @@ $
     (comment)
     (comment)
     (call
-      (ident)
-      (formula
-        (symbol)
-        (fraction
+      item: (ident)
+      (group
+        (formula
           (symbol)
-          (symbol))))
+          (fraction
+            (symbol)
+            (symbol)))))
     (call
-      (ident)
-      (formula
-        (symbol)
-        (attach
+      item: (ident)
+      (group
+        (formula
           (symbol)
-          (symbol))))
+          (attach
+            (symbol)
+            sup: (symbol)))))
     (call
-      (ident)
-      (formula
-        (symbol)
-        (attach
+      item: (ident)
+      (group
+        (formula
           (symbol)
-          (symbol))))
+          (attach
+            (symbol)
+            sub: (symbol)))))
     (comment)
     (comment)
     (comment)
@@ -107294,12 +107682,12 @@ $
     (symbol)
     (attach
       (symbol)
-      (symbol))
+      sup: (symbol))
     (ident)
     (symbol)
     (attach
       (symbol)
-      (symbol))
+      sub: (symbol))
     (symbol)))
 
 ====================
@@ -107321,8 +107709,9 @@ $func(...)$
     (formula
       (call
         (ident)
-        (formula
-          (shorthand))))))
+        (group
+          (formula
+            (shorthand)))))))
 
 ====================
 typst/call/math-call-named-spread-override
@@ -107407,7 +107796,8 @@ typst/call/math-call-named-spread-override
         (math
           (formula
             (call
-              (ident))))
+              (ident)
+              (group))))
         (group
           (tagged
             (ident)
@@ -107423,14 +107813,15 @@ typst/call/math-call-named-spread-override
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (group
           (tagged
             (ident)
@@ -107446,14 +107837,15 @@ typst/call/math-call-named-spread-override
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (group
           (tagged
             (ident)
@@ -107469,20 +107861,21 @@ typst/call/math-call-named-spread-override
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))
                 (formula
-                  (code
-                    (number))))
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number)))))))
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))))))
         (group
           (tagged
             (ident)
@@ -107498,20 +107891,21 @@ typst/call/math-call-named-spread-override
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))
                 (formula
-                  (code
-                    (number))))
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number)))))))
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))))))
         (group
           (tagged
             (ident)
@@ -107553,20 +107947,21 @@ $func(a: #2, ..dict, a: #3)$
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number))))
           (formula
-            (code
-              (number))))
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number))))))))
+            (symbol)
+            (symbol)
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number)))))))))
 
 ====================
 typst/call/math-call-2d-basic
@@ -107621,10 +108016,11 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107634,12 +108030,13 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107649,18 +108046,19 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107670,10 +108068,11 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107683,10 +108082,11 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107696,27 +108096,13 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (letter))
-              (comment)
-              (formula
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
+              (group
+                (formula
+                  (letter)
+                  (letter))
                 (comment)
-                (letter))
-              (formula
-                (letter)))))
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -107726,21 +108112,29 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (comment)
-              (formula
-                (letter)
+              (group
+                (formula
+                  (letter)
+                  (comment)
+                  (letter))
+                (formula
+                  (letter))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
                 (comment)
-                (letter))
-              (comment))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident))))
+                (formula
+                  (letter)
+                  (comment)
+                  (letter))
+                (comment)))))
         (string))))
   (code
     (call
@@ -107750,10 +108144,21 @@ typst/call/math-call-2d-basic
           (formula
             (call
               (ident)
-              (comment)
-              (comment)
-              (comment)
-              (comment))))
+              (group))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (comment)
+                (comment)
+                (comment)
+                (comment)))))
         (string)))))
 
 ====================
@@ -107804,9 +108209,10 @@ typst/call/math-call-2d-semicolon-embedded-code
           (formula
             (call
               (ident)
-              (formula
-                (code
-                  (bool))))))
+              (group
+                (formula
+                  (code
+                    (bool)))))))
         (string))))
   (code
     (call
@@ -107816,10 +108222,11 @@ typst/call/math-call-2d-semicolon-embedded-code
           (formula
             (call
               (ident)
-              (formula
-                (string)
-                (code
-                  (string))))))
+              (group
+                (formula
+                  (string)
+                  (code
+                    (string)))))))
         (string))))
   (code
     (call
@@ -107829,9 +108236,10 @@ typst/call/math-call-2d-semicolon-embedded-code
           (formula
             (call
               (ident)
-              (formula
-                (code
-                  (bool))))))
+              (group
+                (formula
+                  (code
+                    (bool)))))))
         (string))))
   (code
     (call
@@ -107841,9 +108249,10 @@ typst/call/math-call-2d-semicolon-embedded-code
           (formula
             (call
               (ident)
-              (formula
-                (code
-                  (bool))))))
+              (group
+                (formula
+                  (code
+                    (bool)))))))
         (string)))))
 
 ====================
@@ -107916,10 +108325,11 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
-                (formula
-                  (letter))))))
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
         (string))))
   (code
     (call
@@ -107929,10 +108339,11 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
-                (formula
-                  (letter))))))
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
         (string))))
   (code
     (call
@@ -107942,10 +108353,11 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
-                (formula
-                  (letter))))))
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
         (string))))
   (code
     (call
@@ -107955,14 +108367,15 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (parbreak)
   (comment)
@@ -107974,18 +108387,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -107995,18 +108409,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108016,18 +108431,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108037,18 +108453,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108058,18 +108475,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter)))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108079,18 +108497,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
         (string))))
   (code
     (call
@@ -108100,18 +108519,19 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (letter))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
         (string))))
   (parbreak)
   (code
@@ -108122,18 +108542,61 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
                 (formula
                   (letter))))))
         (string))))
@@ -108145,59 +108608,20 @@ typst/call/math-call-2d-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
                 (formula
-                  (letter))))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter))
-              (tagged
-                (ident)
-                (formula
-                  (letter)))
-              (formula
-                (letter)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (tagged
-                (ident)
-                (formula
-                  (letter)))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string)))))
 
 ====================
@@ -108267,10 +108691,11 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108280,10 +108705,11 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108293,10 +108719,11 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108306,18 +108733,19 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108327,18 +108755,19 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108348,14 +108777,15 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108365,14 +108795,15 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108382,23 +108813,24 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -108408,23 +108840,24 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -108434,23 +108867,24 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -108460,23 +108894,24 @@ typst/call/math-call-2d-spread-pos
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string)))))
 
 ====================
@@ -108567,10 +109002,11 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108580,10 +109016,11 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (comment)
   (code
@@ -108594,12 +109031,13 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108609,14 +109047,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108626,14 +109065,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108643,14 +109083,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -108660,14 +109101,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108677,10 +109119,11 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108690,14 +109133,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -108707,14 +109151,15 @@ typst/call/math-call-2d-spread-named
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (group
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string)))))
 
 ====================
@@ -108739,36 +109184,42 @@ $ mat(
   (math
     (formula
       (call
-        (ident))))
+        (ident)
+        (group))))
   (comment)
   (math
     (formula
       (call
-        (ident))))
+        (ident)
+        (group))))
   (math
     (formula
       (call
         (ident)
-        (comment))))
-  (math
-    (formula
-      (call
-        (ident))))
-  (math
-    (formula
-      (call
-        (ident)
-        (comment))))
+        (group
+          (comment)))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (comment)))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/call/math-call-value-error
@@ -108787,17 +109238,19 @@ $ vec(#1) $
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (number))))))
+        (group
+          (formula
+            (code
+              (number)))))))
   (comment)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (number)))))))
+        (group
+          (formula
+            (code
+              (number))))))))
 
 ====================
 typst/call/math-call-value-non-func
@@ -108814,15 +109267,17 @@ typst/call/math-call-value-non-func
           (formula
             (call
               (ident)
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (code
-                  (number))))))))))
+              (group
+                (formula
+                  (code
+                    (number)))))))))))
 
 ====================
 typst/call/issue-2885-math-var-only-in-global
@@ -108843,17 +109298,19 @@ $text(rgb(0, 0, 0), "foo")$
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (number))
-            (formula
-              (number))
-            (formula
-              (number))))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))))
+          (formula
+            (string)))))))
 
 ====================
 typst/call/math-call-shadowed-builtin
@@ -108872,7 +109329,8 @@ $ box() $
   (math
     (formula
       (call
-        (ident)))))
+        (ident)
+        (group)))))
 
 ====================
 typst/call/math-call-error
@@ -108899,10 +109357,11 @@ $ func(a, b) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)))))))
 
 ====================
 typst/call/math-call-2d-error
@@ -108928,14 +109387,15 @@ $ func(a, b; c, d;) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter)))))))
 
 ====================
 typst/call/math-call-error-inside-func
@@ -108958,10 +109418,12 @@ $ int(
     (formula
       (call
         (ident)
-        (comment)
-        (formula
-          (call
-            (ident)))))))
+        (group
+          (comment)
+          (formula
+            (call
+              (ident)
+              (group))))))))
 
 ====================
 typst/cancel/math-cancel-inline
@@ -108982,15 +109444,17 @@ $c + (a dot.c cancel(b dot.c c))/(cancel(b dot.c c))$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (parbreak)
   (math
     (formula
@@ -109005,22 +109469,24 @@ $c + (a dot.c cancel(b dot.c c))/(cancel(b dot.c c))$
               (ident))
             (call
               (ident)
-              (formula
-                (letter)
-                (field
-                  (ident)
-                  (ident))
-                (letter)))))
+              (group
+                (formula
+                  (letter)
+                  (field
+                    (ident)
+                    (ident))
+                  (letter))))))
         (group
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (field
-                  (ident)
-                  (ident))
-                (letter)))))))))
+              (group
+                (formula
+                  (letter)
+                  (field
+                    (ident)
+                    (ident))
+                  (letter))))))))))
 
 ====================
 typst/cancel/math-cancel-display
@@ -109049,32 +109515,37 @@ $ e + (a dot.c cancel((b + c + d)))/(cancel(b + c + d)) $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (number)
       (symbol)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))))))
   (math
     (formula
       (letter)
@@ -109088,24 +109559,26 @@ $ e + (a dot.c cancel((b + c + d)))/(cancel(b + c + d)) $
               (ident))
             (call
               (ident)
-              (formula
-                (group
-                  (formula
-                    (letter)
-                    (symbol)
-                    (letter)
-                    (symbol)
-                    (letter)))))))
+              (group
+                (formula
+                  (group
+                    (formula
+                      (letter)
+                      (symbol)
+                      (letter)
+                      (symbol)
+                      (letter))))))))
         (group
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter)))))))))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))))))))))
 
 ====================
 typst/cancel/math-cancel-inverted
@@ -109123,48 +109596,53 @@ $ x + cancel("abcdefg", inverted: #true) $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
       (symbol)
       (number)
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))))))
+            (string))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool)))))))))
 
 ====================
 typst/cancel/math-cancel-cross
@@ -109182,22 +109660,23 @@ $ a + cancel(b + c + d, cross: #true) + e $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (ident)))))
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident))))))
       (symbol)
       (letter)))
   (math
@@ -109206,17 +109685,18 @@ $ a + cancel(b + c + d, cross: #true) + e $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
       (symbol)
       (letter))))
 
@@ -109249,72 +109729,76 @@ $ b + cancel(x, length: #150%) - cancel(a + b + c, length: #50%, stroke: #(blue 
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (group
-                (add
-                  (ident)
-                  (number
-                    (unit))))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (add
+                    (ident)
+                    (number
+                      (unit)))))))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (group
-                (add
-                  (ident)
-                  (number
-                    (unit)))))))))))
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (add
+                    (ident)
+                    (number
+                      (unit))))))))))))
 
 ====================
 typst/cancel/math-cancel-angle-absolute
@@ -109329,47 +109813,51 @@ $cancel(x, angle: #0deg) + cancel(x, angle: #45deg) + cancel(x, angle: #90deg) +
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/cancel/math-cancel-angle-func
@@ -109387,79 +109875,83 @@ $ e + cancel((j + e)/(f + e)) - cancel((j + e)/(f + e), angle: #(angle => angle 
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (block
-                (lambda
-                  (ident)
-                  (add
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (block
+                  (lambda
                     (ident)
-                    (number
-                      (unit)))))))))
+                    (add
+                      (ident)
+                      (number
+                        (unit))))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (group
-                (lambda
-                  (ident)
-                  (add
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (lambda
                     (ident)
-                    (number
-                      (unit)))))))))))
+                    (add
+                      (ident)
+                      (number
+                        (unit))))))))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)))
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter))))))
+        (group
+          (formula
+            (fraction
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)))
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
+            (fraction
               (group
-                (lambda
-                  (ident)
-                  (add
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (lambda
                     (ident)
-                    (number
-                      (unit))))))))))))
+                    (add
+                      (ident)
+                      (number
+                        (unit)))))))))))))
 
 ====================
 typst/cases/math-cases
@@ -109477,45 +109969,47 @@ $ f(x, y) := cases(
     (formula
       (apply
         (letter)
-        (formula
-          (letter)
-          (symbol)
-          (letter)))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))))
       (shorthand)
       (call
         (ident)
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)
-          (fraction
-            (group
-              (formula
-                (letter)
-                (ident)
-                (letter)))
+        (group
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)
+            (fraction
+              (group
+                (formula
+                  (letter)
+                  (ident)
+                  (letter)))
+              (number))
+            (shorthand)
             (number))
-          (shorthand)
-          (number))
-        (formula
-          (number)
-          (align)
-          (string)
-          (letter)
-          (ident)
-          (number))
-        (formula
-          (number)
-          (align)
-          (string)
-          (letter)
-          (ident)
-          (ident))
-        (formula
-          (number)
-          (align)
-          (string))))))
+          (formula
+            (number)
+            (align)
+            (string)
+            (letter)
+            (ident)
+            (number))
+          (formula
+            (number)
+            (align)
+            (string)
+            (letter)
+            (ident)
+            (ident))
+          (formula
+            (number)
+            (align)
+            (string)))))))
 
 ====================
 typst/cases/math-cases-gap
@@ -109542,10 +110036,11 @@ $ x = cases(1, 2) $
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/cases/math-cases-delim
@@ -109573,12 +110068,13 @@ $ cases(a, b, c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter)))))))
 
 ====================
 typst/cases/math-cases-linebreaks
@@ -109595,25 +110091,27 @@ $ cases(a, b, c) cases(reverse: #true, a \ b \ c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))
           (formula
-            (code
-              (bool))))
-        (formula
-          (letter)
-          (linebreak)
-          (letter)
-          (linebreak)
-          (letter))))))
+            (letter)
+            (linebreak)
+            (letter)
+            (linebreak)
+            (letter)))))))
 
 ====================
 typst/cases/math-cases-linebreaks-trailing
@@ -109630,9 +110128,10 @@ $ cases(a \ ) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (linebreak))))))
+        (group
+          (formula
+            (letter)
+            (linebreak)))))))
 
 ====================
 typst/cases/math-cases-delim-class
@@ -109649,33 +110148,35 @@ $ 2 cases(a, delim: bar.v)2 $
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number)))
   (math
     (formula
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number))))
 
 ====================
@@ -109700,49 +110201,55 @@ $ a class("normal", +) b \
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter)
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter)
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (string))
-            (formula
-              (escape)))
-          (fraction
-            (letter)
-            (letter))
-          (call
-            (ident)
-            (formula
-              (string))
-            (formula
-              (escape)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string))
+                (formula
+                  (escape))))
+            (fraction
+              (letter)
+              (letter))
+            (call
+              (ident)
+              (group
+                (formula
+                  (string))
+                (formula
+                  (escape)))))))
       (linebreak)
       (group
         (formula
           (letter)
           (call
             (ident)
-            (formula
-              (string))
-            (formula
-              (escape)))
+            (group
+              (formula
+                (string))
+              (formula
+                (escape))))
           (letter)
           (symbol)
           (number)))
@@ -109750,53 +110257,59 @@ $ a class("normal", +) b \
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (string))
+          (formula
+            (escape))))
       (letter)
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter)
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter)
       (linebreak)
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (string))
+          (formula
+            (ident))))
       (letter)
       (linebreak)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (string))
+          (formula
+            (symbol))))
       (letter))))
 
 ====================
@@ -109858,38 +110371,42 @@ $ a dotsq b \
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (string))
+          (formula
+            (ident))))
       (letter)
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (string))
+          (formula
+            (ident))))
       (letter)
       (linebreak)
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (string))
+          (formula
+            (ident))))
       (letter)
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (string))
+          (formula
+            (ident))))
       (letter))))
 
 ====================
@@ -109921,17 +110438,20 @@ $ a pluseq 5 $
         (formula
           (call
             (ident)
-            (formula
-              (string))
-            (formula
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (call
-                (ident)
-                (formula
-                  (symbol)))))))))
+            (group
+              (formula
+                (string))
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol)))))))))))
   (math
     (formula
       (letter)
@@ -109951,8 +110471,9 @@ $ sqrt(3)\/2 quad d_0.d_1d_2 dots $
     (formula
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (escape)
       (number)
       (ident)
@@ -109988,40 +110509,44 @@ $ scripts(class("relation", x))_a $
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (formula
-            (shorthand)))
+          (group
+            (formula
+              (string))
+            (formula
+              (shorthand))))
         (letter))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (formula
-            (letter)))
+          (group
+            (formula
+              (string))
+            (formula
+              (letter))))
         (letter))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (formula
-            (letter)))
+          (group
+            (formula
+              (string))
+            (formula
+              (letter))))
         (letter))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (formula
-            (shorthand)))
+          (group
+            (formula
+              (string))
+            (formula
+              (shorthand))))
         (letter))))
   (parbreak)
   (math
@@ -110029,26 +110554,30 @@ $ scripts(class("relation", x))_a $
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (string))
-              (formula
-                (shorthand)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (string))
+                  (formula
+                    (shorthand)))))))
         (letter))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (string))
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (string))
+                  (formula
+                    (letter)))))))
         (letter)))))
 
 ====================
@@ -110078,14 +110607,15 @@ $ & log x \
       (ident)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (letter))))))))
+        (group
+          (formula
+            (string))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (letter)))))))))
 
 ====================
 typst/class/issue-4985-up-tack-is-normal-perp-is-relation
@@ -110159,8 +110689,9 @@ $f(x/2) < zeta(c^2 + abs(a + b/2))$
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (symbol)
       (group
@@ -110170,26 +110701,29 @@ $f(x/2) < zeta(c^2 + abs(a + b/2))$
     (formula
       (apply
         (letter)
-        (formula
-          (fraction
-            (letter)
-            (number))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))
-          (symbol)
-          (call
-            (ident)
-            (formula
+        (group
+          (formula
+            (attach
               (letter)
-              (symbol)
-              (fraction
-                (letter)
-                (number)))))))))
+              (number))
+            (symbol)
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (fraction
+                    (letter)
+                    (number)))))))))))
 
 ====================
 typst/delimited/math-lr-unmatched
@@ -110243,12 +110777,13 @@ $ lr(| ]1,2\[ + 1/2|) $
       (shorthand)
       (call
         (ident)
-        (formula
-          (symbol)
-          (fraction
-            (letter)
-            (letter))
-          (symbol)))
+        (group
+          (formula
+            (symbol)
+            (fraction
+              (letter)
+              (letter))
+            (symbol))))
       (shorthand)
       (group
         (formula
@@ -110259,18 +110794,19 @@ $ lr(| ]1,2\[ + 1/2|) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (number))
-        (formula
-          (number)
-          (escape)
-          (symbol)
-          (fraction
-            (number)
+        (group
+          (formula
+            (symbol)
+            (symbol)
             (number))
-          (symbol))))))
+          (formula
+            (number)
+            (escape)
+            (symbol)
+            (fraction
+              (number)
+              (number))
+            (symbol)))))))
 
 ====================
 typst/delimited/math-lr-fences
@@ -110298,18 +110834,19 @@ $ |x + |y| + z/a| \
       (linebreak)
       (call
         (ident)
-        (formula
-          (symbol)
-          (letter)
-          (symbol)
-          (symbol)
-          (letter)
-          (symbol)
-          (symbol)
-          (fraction
+        (group
+          (formula
+            (symbol)
             (letter)
-            (letter))
-          (symbol))))))
+            (symbol)
+            (symbol)
+            (letter)
+            (symbol)
+            (symbol)
+            (fraction
+              (letter)
+              (letter))
+            (symbol)))))))
 
 ====================
 typst/delimited/math-lr-symbol-unmatched
@@ -110335,16 +110872,17 @@ $ bracket.l a/b bracket.r
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (fraction
-            (letter)
-            (letter))
-          (field
-            (ident)
-            (ident)))))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (fraction
+              (letter)
+              (letter))
+            (field
+              (ident)
+              (ident))))))))
 
 ====================
 typst/delimited/math-lr-half
@@ -110359,21 +110897,23 @@ $ lr(a/b\]) = a = lr(\{a/b) $
     (formula
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (letter))
-          (escape)))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (letter))
+            (escape))))
       (symbol)
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (escape)
-          (fraction
-            (letter)
-            (letter)))))))
+        (group
+          (formula
+            (escape)
+            (fraction
+              (letter)
+              (letter))))))))
 
 ====================
 typst/delimited/math-lr-size
@@ -110389,39 +110929,41 @@ $ lr(]sum_(x=1)^n x], size: #70%)
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (attach
-            (ident)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (number)))
-            (letter))
-          (letter)
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (symbol)
+            (attach
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (number)))
+              (letter))
+            (letter)
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (number)
-              (symbol)
-              (number))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (group
+              (formula
+                (number)
+                (symbol)
+                (number))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/delimited/math-lr-shorthands
@@ -110436,27 +110978,31 @@ $floor(x/2), ceil(x/2), abs(x), norm(x)$
     (formula
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (number))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (number))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/delimited/math-lr-color
@@ -110474,28 +111020,31 @@ $ lr(
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (ident)))))
-          (fraction
-            (letter)
-            (letter))
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (ident))))))
+            (fraction
+              (letter)
+              (letter))
+            (call
               (ident)
-              (formula
-                (code
-                  (ident))))))))))
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (ident))))))))))))
 
 ====================
 typst/delimited/math-lr-mid
@@ -110516,8 +111065,9 @@ $ { x mid(|) sum_(i=1)^oo phi_i (x) < 1 } \
           (letter)
           (call
             (ident)
-            (formula
-              (symbol)))
+            (group
+              (formula
+                (symbol))))
           (attach
             (ident)
             (group
@@ -110543,38 +111093,44 @@ $ { x mid(|) sum_(i=1)^oo phi_i (x) < 1 } \
           (symbol)
           (call
             (ident)
-            (formula
-              (field
+            (group
+              (formula
                 (field
-                  (ident)
-                  (ident))
-                (ident))))
+                  (field
+                    (ident)
+                    (ident))
+                  (ident)))))
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (letter)))
-              (call
-                (ident)
-                (formula
-                  (ident)))
-              (group
-                (formula
+            (group
+              (formula
+                (call
                   (ident)
-                  (call
-                    (ident)
+                  (group
                     (formula
-                      (symbol)))
-                  (ident)))
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (fraction
-                (letter)
-                (letter)))))))))
+                      (letter))))
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (ident))))
+                (group
+                  (formula
+                    (ident)
+                    (call
+                      (ident)
+                      (group
+                        (formula
+                          (symbol))))
+                    (ident)))
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (fraction
+                  (letter)
+                  (letter))))))))))
 
 ====================
 typst/delimited/math-lr-mid-size
@@ -110624,159 +111180,177 @@ $ lr({ A mid(|) integral }) quad
     (formula
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident)))))
+        (group
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident))))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (group
+        (group
+          (tagged
+            (ident)
             (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident)))))
+              (code
+                (number
+                  (unit)))))
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident))))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
-              (group
-                (add
-                  (number
-                    (unit))
-                  (number
-                    (unit)))))))
-        (formula
-          (group
+        (group
+          (tagged
+            (ident)
             (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident)))))
+              (code
+                (group
+                  (add
+                    (number
+                      (unit))
+                    (number
+                      (unit)))))))
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (symbol)
-          (letter)
-          (call
-            (ident)
-            (formula
-              (symbol)))
-          (ident)
-          (symbol)))
-      (ident)
-      (call
-        (ident)
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (symbol)
-          (letter)
-          (call
-            (ident)
-            (formula
-              (symbol)))
-          (ident)
-          (symbol)))
-      (ident)
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
+            (symbol)
+            (letter)
+            (call
+              (ident)
               (group
-                (add
-                  (number
-                    (unit))
-                  (number
-                    (unit)))))))
-        (formula
-          (symbol)
-          (letter)
-          (call
+                (formula
+                  (symbol))))
+            (ident)
+            (symbol))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (tagged
             (ident)
             (formula
-              (symbol)))
-          (ident)
-          (symbol)))
+              (code
+                (number
+                  (unit)))))
+          (formula
+            (symbol)
+            (letter)
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))))
+            (ident)
+            (symbol))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (add
+                    (number
+                      (unit))
+                    (number
+                      (unit)))))))
+          (formula
+            (symbol)
+            (letter)
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))))
+            (ident)
+            (symbol))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident)))))
+        (group
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident))))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (group
+        (group
+          (tagged
+            (ident)
             (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident)))))
+              (code
+                (number
+                  (unit)))))
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident))))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
-              (group
-                (add
-                  (number
-                    (unit))
-                  (number
-                    (unit)))))))
-        (formula
-          (group
+        (group
+          (tagged
+            (ident)
             (formula
-              (letter)
-              (call
-                (ident)
-                (formula
-                  (symbol)))
-              (ident))))))))
+              (code
+                (group
+                  (add
+                    (number
+                      (unit))
+                    (number
+                      (unit)))))))
+          (formula
+            (group
+              (formula
+                (letter)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol))))
+                (ident)))))))))
 
 ====================
 typst/delimited/math-lr-mid-size-nested-equation
@@ -110825,41 +111399,45 @@ $ lr(body) quad
               (letter)
               (call
                 (ident)
-                (formula
-                  (symbol)))
+                (group
+                  (formula
+                    (symbol))))
               (ident)))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))
           (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (ident)))
+            (ident))))
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (add
+                    (number
+                      (unit))
+                    (number
+                      (unit)))))))
           (formula
-            (code
-              (group
-                (add
-                  (number
-                    (unit))
-                  (number
-                    (unit)))))))
-        (formula
-          (ident))))))
+            (ident)))))))
 
 ====================
 typst/delimited/math-lr-mid-class
@@ -110888,8 +111466,9 @@ $ (a mid(class("unary", |)) b) $
           (letter)
           (call
             (ident)
-            (formula
-              (symbol)))
+            (group
+              (formula
+                (symbol))))
           (letter)))))
   (math
     (formula
@@ -110898,10 +111477,11 @@ $ (a mid(class("unary", |)) b) $
           (letter)
           (call
             (ident)
-            (formula
-              (string))
-            (formula
-              (symbol)))
+            (group
+              (formula
+                (string))
+              (formula
+                (symbol))))
           (letter)))))
   (math
     (formula
@@ -110910,13 +111490,15 @@ $ (a mid(class("unary", |)) b) $
           (letter)
           (call
             (ident)
-            (formula
-              (string))
-            (formula
-              (call
-                (ident)
-                (formula
-                  (symbol)))))
+            (group
+              (formula
+                (string))
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (symbol)))))))
           (letter)))))
   (math
     (formula
@@ -110925,13 +111507,15 @@ $ (a mid(class("unary", |)) b) $
           (letter)
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (string))
-                (formula
-                  (symbol)))))
+            (group
+              (formula
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (string))
+                    (formula
+                      (symbol)))))))
           (letter))))))
 
 ====================
@@ -111012,16 +111596,18 @@ $ lr(\[#h(1em, weak: true)lr(A dif x, f(x) dif x\))sum#h(1em, weak:true)a) $
                   (bool)))))
           (apply
             (letter)
-            (formula
-              (ident)
-              (letter)
-              (symbol)
-              (apply
+            (group
+              (formula
+                (ident)
                 (letter)
-                (formula
-                  (letter)))
-              (ident)
-              (letter)))
+                (symbol)
+                (apply
+                  (letter)
+                  (group
+                    (formula
+                      (letter))))
+                (ident)
+                (letter))))
           (ident)
           (code
             (call
@@ -111036,42 +111622,45 @@ $ lr(\[#h(1em, weak: true)lr(A dif x, f(x) dif x\))sum#h(1em, weak:true)a) $
     (formula
       (call
         (ident)
-        (formula
-          (escape)
-          (code
+        (group
+          (formula
+            (escape)
+            (code
+              (call
+                (ident)
+                (group
+                  (number
+                    (unit))
+                  (tagged
+                    (ident)
+                    (bool)))))
             (call
               (ident)
               (group
-                (number
-                  (unit))
-                (tagged
-                  (ident)
-                  (bool)))))
-          (call
-            (ident)
-            (formula
-              (letter)
-              (ident)
-              (letter))
-            (formula
-              (apply
-                (letter)
                 (formula
-                  (letter)))
-              (ident)
-              (letter)
-              (escape)))
-          (ident)
-          (code
-            (call
-              (ident)
-              (group
-                (number
-                  (unit))
-                (tagged
+                  (letter)
                   (ident)
-                  (bool)))))
-          (letter))))))
+                  (letter))
+                (formula
+                  (apply
+                    (letter)
+                    (group
+                      (formula
+                        (letter))))
+                  (ident)
+                  (letter)
+                  (escape))))
+            (ident)
+            (code
+              (call
+                (ident)
+                (group
+                  (number
+                    (unit))
+                  (tagged
+                    (ident)
+                    (bool)))))
+            (letter)))))))
 
 ====================
 typst/delimited/math-lr-nested
@@ -111112,72 +111701,78 @@ $lr(body2, size: #50%)$
         (formula
           (call
             (ident)
-            (formula
-              (symbol))
-            (tagged
-              (ident)
+            (group
               (formula
-                (code
-                  (number
-                    (unit))))))))))
+                (symbol))
+              (tagged
+                (ident)
+                (formula
+                  (code
+                    (number
+                      (unit)))))))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
-  (math
-    (formula
-      (call
-        (ident)
-        (formula
-          (call
+            (symbol))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
+              (code
+                (number
+                  (unit)))))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))))
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/delimited/math-lr-nested-mid
@@ -111192,36 +111787,39 @@ $ lr(lr({ integral_0^1 x mid(|) 1/e }, size: #3em), size: #50%) $
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
+        (group
+          (formula
+            (call
+              (ident)
               (group
                 (formula
-                  (attach
-                    (ident)
-                    (number)
-                    (number))
-                  (letter)
-                  (call
-                    (ident)
+                  (group
                     (formula
-                      (symbol)))
-                  (fraction
-                    (number)
-                    (letter)))))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit)))))))))
+                      (attach
+                        (ident)
+                        (number)
+                        (number))
+                      (letter)
+                      (call
+                        (ident)
+                        (group
+                          (formula
+                            (symbol))))
+                      (fraction
+                        (number)
+                        (letter)))))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/delimited/math-lr-ignore-ignorant
@@ -111333,43 +111931,46 @@ $ lr(size: #3em, |)_a^b lr(size: #3em, zws|)_a^b
       (attach
         (call
           (ident)
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit)))))
-          (formula
-            (symbol)))
-        (letter)
-        (letter))
-      (attach
-        (call
-          (ident)
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit)))))
-          (formula
-            (ident)
-            (symbol)))
-        (letter)
-        (letter))
-      (attach
-        (call
-          (ident)
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit)))))
-          (formula
-            (group
+          (group
+            (tagged
+              (ident)
               (formula
-                (letter)))))
+                (code
+                  (number
+                    (unit)))))
+            (formula
+              (symbol))))
+        (letter)
+        (letter))
+      (attach
+        (call
+          (ident)
+          (group
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))
+            (formula
+              (ident)
+              (symbol))))
+        (letter)
+        (letter))
+      (attach
+        (call
+          (ident)
+          (group
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))
+            (formula
+              (group
+                (formula
+                  (letter))))))
         (number)
         (number))
       (attach
@@ -111381,25 +111982,27 @@ $ lr(size: #3em, |)_a^b lr(size: #3em, zws|)_a^b
       (attach
         (call
           (ident)
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit)))))
-          (formula
-            (call
+          (group
+            (tagged
               (ident)
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))
               (formula
+                (code
+                  (number
+                    (unit)))))
+            (formula
+              (call
+                (ident)
                 (group
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit)))))
                   (formula
-                    (letter)))))))
+                    (group
+                      (formula
+                        (letter)))))))))
         (number)
         (number)))))
 
@@ -111461,8 +112064,9 @@ $
           (attach
             (call
               (ident)
-              (formula
-                (ident)))
+              (group
+                (formula
+                  (ident))))
             (letter))))))
   (math
     (formula
@@ -111535,22 +112139,25 @@ $
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111558,8 +112165,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111567,8 +112175,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111576,15 +112185,17 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111592,15 +112203,17 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111610,8 +112223,9 @@ $
               (ident))
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111621,8 +112235,9 @@ $
               (ident))
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111630,15 +112245,17 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111646,8 +112263,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111655,36 +112273,41 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111692,15 +112315,17 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111708,8 +112333,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111717,8 +112343,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111726,8 +112353,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111735,8 +112363,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111744,8 +112373,9 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
@@ -111753,34 +112383,39 @@ $
             (ident)
             (ident))
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (field
           (ident)
           (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak))))
 
 ====================
@@ -111796,14 +112431,15 @@ $ bracket.l(x, size: #400%) $
         (field
           (ident)
           (ident))
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/delimited/math-lr-sym-call-extra-arg
@@ -111820,12 +112456,13 @@ $ bracket.l(x, nope: "nope") $
         (field
           (ident)
           (ident))
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (string))))))))
 
 ====================
 typst/delimited/math-lr-sym-func-repr
@@ -111903,30 +112540,31 @@ $ abs(x + y & 1 & 2 & a + b \ 3 &&& 4, size: #200%) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (align)
-          (number)
-          (align)
-          (number)
-          (align)
-          (letter)
-          (symbol)
-          (letter)
-          (linebreak)
-          (number)
-          (align)
-          (align)
-          (align)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (letter)
+            (symbol)
+            (letter)
+            (align)
+            (number)
+            (align)
+            (number)
+            (align)
+            (letter)
+            (symbol)
+            (letter)
+            (linebreak)
+            (number)
+            (align)
+            (align)
+            (align)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/delimited/math-lr-multiline-align
@@ -112062,8 +112700,9 @@ $ F_n = round(1 / sqrt(5) phi.alt^n) $ <fib>
             (symbol)
             (call
               (ident)
-              (formula
-                (number)))))
+              (group
+                (formula
+                  (number))))))
         (number))))
   (label)
   (parbreak)
@@ -112078,18 +112717,20 @@ $ F_n = round(1 / sqrt(5) phi.alt^n) $ <fib>
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (number)
-            (call
-              (ident)
-              (formula
-                (number))))
-          (attach
-            (field
-              (ident)
-              (ident))
-            (letter))))))
+        (group
+          (formula
+            (fraction
+              (number)
+              (call
+                (ident)
+                (group
+                  (formula
+                    (number)))))
+            (attach
+              (field
+                (ident)
+                (ident))
+              (letter)))))))
   (label))
 
 ====================
@@ -112120,24 +112761,27 @@ $ v := vec(1 + 2, 2 - 4, sqrt(3), arrow(x)) + 1 $
       (shorthand)
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (number))
-        (formula
-          (number)
-          (symbol)
-          (number))
-        (formula
-          (call
-            (ident)
-            (formula
-              (number))))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (number))
+          (formula
+            (number)
+            (symbol)
+            (number))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number)))))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (number))))
 
@@ -114165,8 +114809,9 @@ A $B^2$ $ grave(C)' $
       (prime
         (call
           (ident)
-          (formula
-            (letter)))))))
+          (group
+            (formula
+              (letter))))))))
 
 ====================
 typst/frac/math-frac-baseline
@@ -114258,14 +114903,15 @@ $ x = (-b plus.minus sqrt(b^2 - 4a c))/(2a) $
               (ident))
             (call
               (ident)
-              (formula
-                (attach
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (number))
+                  (symbol)
+                  (number)
                   (letter)
-                  (number))
-                (symbol)
-                (number)
-                (letter)
-                (letter)))))
+                  (letter))))))
         (group
           (formula
             (number)
@@ -114284,10 +114930,11 @@ $ binom(circle, square) $
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (ident)))))))
 
 ====================
 typst/frac/math-binom-multiple
@@ -114302,20 +114949,21 @@ $ binom(n, k_1, k_2, k_3) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number))))))))
 
 ====================
 typst/frac/math-binom-missing-lower
@@ -114330,10 +114978,11 @@ $ binom(x^2) $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number)))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number))))))))
 
 ====================
 typst/frac/math-dif
@@ -114371,33 +115020,37 @@ $ (dif y)/(dif x), dif/x, x/dif, dif/dif \
       (linebreak)
       (call
         (ident)
-        (formula
-          (ident)
-          (letter))
-        (formula
-          (ident)
-          (letter)))
+        (group
+          (formula
+            (ident)
+            (letter))
+          (formula
+            (ident)
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (ident))
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (ident)))))))
 
 ====================
 typst/frac/math-frac-associativity
@@ -114446,18 +115099,21 @@ $ tan(x) = sin(x) / cos(x) \
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (call
           (ident)
-          (formula
-            (letter))))
+          (group
+            (formula
+              (letter)))))
       (linebreak)
       (ident)
       (letter)
@@ -114500,21 +115156,24 @@ $ a_1/b_2, 1/f(x), zeta(x)/2, "foo"[|x|]/2 \
         (number)
         (apply
           (letter)
-          (formula
-            (letter))))
+          (group
+            (formula
+              (letter)))))
       (symbol)
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (symbol)
       (fraction
         (apply
           (string)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (linebreak)
       (fraction
@@ -114579,8 +115238,9 @@ $ a_1/b_2, 1/f(x), zeta(x)/2, "foo"[|x|]/2 \
       (symbol)
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (fraction
         (group
           (formula
@@ -114639,8 +115299,9 @@ $
           (letter)
           (apply
             (ident)
-            (formula
-              (letter)))))
+            (group
+              (formula
+                (letter))))))
       (linebreak)
       (attach
         (ident)
@@ -114677,14 +115338,16 @@ $
           (letter)
           (apply
             (escape)
-            (formula
-              (letter))))
+            (group
+              (formula
+                (letter)))))
         (attach
           (letter)
           (apply
             (string)
-            (formula
-              (letter)))))
+            (group
+              (formula
+                (letter))))))
       (ident)
       (fraction
         (attach
@@ -114693,8 +115356,9 @@ $
             (field
               (ident)
               (ident))
-            (formula
-              (letter))))
+            (group
+              (formula
+                (letter)))))
         (attach
           (letter)
           (code
@@ -114711,27 +115375,32 @@ $
         (attach
           (apply
             (letter)
-            (formula
-              (letter)))
+            (group
+              (formula
+                (letter))))
           (apply
             (letter)
-            (formula
-              (letter)))
+            (group
+              (formula
+                (letter))))
           (apply
             (letter)
-            (formula
-              (letter))))
+            (group
+              (formula
+                (letter)))))
         (attach
           (prime
             (apply
               (letter)
-              (formula
-                (letter))))
+              (group
+                (formula
+                  (letter)))))
           (prime
             (apply
               (letter)
-              (formula
-                (letter))))))
+              (group
+                (formula
+                  (letter)))))))
       (linebreak)
       (prime
         (group
@@ -114773,14 +115442,15 @@ $ sqrt(n^(2/3)) $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number)))))))))))
 
 ====================
 typst/frac/math-frac-horizontal
@@ -114929,23 +115599,25 @@ $ frac(a, (b + c)), frac(a, b + c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (letter)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (letter))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/frac/math-frac-horizontal-nonparen-brackets
@@ -115011,29 +115683,31 @@ $a/(b+c), frac(a, b+c, style: "skewed"), frac(a, b+c, style: "vertical")$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string))))
+            (letter))
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (string)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (symbol)
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string)))))))
+            (letter))
+          (formula
+            (letter)
+            (symbol)
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (string))))))))
 
 ====================
 typst/frac/math-frac-line-fill-stroke
@@ -115188,12 +115862,13 @@ $ x := #table(columns: 2)[x][y]/mat(1, 2, 3)
               (text))))
         (call
           (ident)
-          (formula
-            (number))
-          (formula
-            (number))
-          (formula
-            (number))))
+          (group
+            (formula
+              (number))
+            (formula
+              (number))
+            (formula
+              (number)))))
       (symbol)
       (code
         (call
@@ -115289,16 +115964,17 @@ $ root(2, (a + b) / c) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (fraction
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (letter)))
-            (letter)))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (fraction
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))
+              (letter))))))))
 
 ====================
 typst/interactions/math-root-show-rule-2
@@ -115321,8 +115997,9 @@ $ sqrt(2) $
     (formula
       (call
         (ident)
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number)))))))
 
 ====================
 typst/interactions/math-root-show-rule-3
@@ -115342,14 +116019,16 @@ $ sqrt(2) root(2, 2) $
     (formula
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/interactions/math-root-show-rule-4
@@ -115373,16 +116052,18 @@ $ sqrt(x + y) root(4, 2) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))))
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/interactions/math-root-show-rule-5
@@ -115420,18 +116101,20 @@ $ sqrt(1/2) root(3, 1/2) $
     (formula
       (call
         (ident)
-        (formula
-          (fraction
-            (number)
-            (number))))
+        (group
+          (formula
+            (fraction
+              (number)
+              (number)))))
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (fraction
-            (number)
-            (number)))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (fraction
+              (number)
+              (number))))))))
 
 ====================
 typst/interactions/math-delim-show-rule-1
@@ -115461,28 +116144,29 @@ $ mat(delim: \[, a, b, c; d, e, f; g, h, i) quad [x + y] $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (ident)
       (group
         (formula
@@ -115526,21 +116210,23 @@ $ vec(1, 0, 0), mat(1; 0; 0), (1), binom(n, k) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))
       (symbol)
       (group
         (formula
@@ -115548,10 +116234,11 @@ $ vec(1, 0, 0), mat(1; 0; 0), (1), binom(n, k) $
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)))))))
 
 ====================
 typst/interactions/math-delim-show-rule-3
@@ -115573,14 +116260,15 @@ $ underbrace(1 + 1 = 2, "obviously") $
     (formula
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (symbol)
-          (number))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (symbol)
+            (number))
+          (formula
+            (string)))))))
 
 ====================
 typst/interactions/math-delim-show-rule-4
@@ -115602,30 +116290,31 @@ $ cases(x + y + z = 0, 2x - y = 0, -5y + 2z = 0) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (number))
-        (formula
-          (number)
-          (letter)
-          (symbol)
-          (letter)
-          (symbol)
-          (number))
-        (formula
-          (symbol)
-          (number)
-          (letter)
-          (symbol)
-          (number)
-          (letter)
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (number))
+          (formula
+            (number)
+            (letter)
+            (symbol)
+            (letter)
+            (symbol)
+            (number))
+          (formula
+            (symbol)
+            (number)
+            (letter)
+            (symbol)
+            (number)
+            (letter)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/interactions/math-delim-show-rule-5
@@ -115777,18 +116466,21 @@ $hat(x)$, $hat(hat(x))$, x\u{0302}
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))))
   (text
     (escape)))
 
@@ -115828,35 +116520,41 @@ $hat(x)$, $rhat(x)$, $hat(rhat(x))$, $rhat(hat(x))$, x\u{0302}
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))))
   (text
     (escape)))
 
@@ -115892,8 +116590,9 @@ $grave(x)$, x\u{0300}
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (text
     (escape)))
 
@@ -115931,15 +116630,17 @@ $hat(X)$, $hat(x)$
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (text)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/interactions/math-box-without-baseline
@@ -116258,23 +116959,25 @@ $ vec(1,2) * 2 $
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (number))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (code
-            (call
-              (ident)
-              (group
-                (math
-                  (formula
-                    (fraction
-                      (letter)
-                      (number)))))))))))
+        (group
+          (formula
+            (code
+              (call
+                (ident)
+                (group
+                  (math
+                    (formula
+                      (fraction
+                        (letter)
+                        (number))))))))))))
   (math
     (formula
       (letter)
@@ -116297,10 +117000,11 @@ $ vec(1,2) * 2 $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))))
       (symbol)
       (number))))
 
@@ -116356,8 +117060,9 @@ and #hide[$ f(x) := x^2 $]
           (formula
             (apply
               (letter)
-              (formula
-                (letter)))
+              (group
+                (formula
+                  (letter))))
             (shorthand)
             (attach
               (letter)
@@ -116453,9 +117158,10 @@ $ 2 baz(x,y,baz(u, v)) $
                     (formula
                       (call
                         (ident)
-                        (formula
-                          (code
-                            (ident)))))))))
+                        (group
+                          (formula
+                            (code
+                              (ident))))))))))
             (ident))
           (group
             (field
@@ -116468,19 +117174,21 @@ $ 2 baz(x,y,baz(u, v)) $
       (number)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (call
-                (ident)
-                (formula
-                  (letter))
-                (formula
-                  (letter)))))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (letter))
+                    (formula
+                      (letter)))))))))))
   (text)
   (parbreak)
   (text)
@@ -116489,19 +117197,21 @@ $ 2 baz(x,y,baz(u, v)) $
       (number)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (call
-                (ident)
-                (formula
-                  (letter))
-                (formula
-                  (letter)))))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (letter))
+                    (formula
+                      (letter)))))))))))
   (text)
   (parbreak)
   (text)
@@ -116510,17 +117220,19 @@ $ 2 baz(x,y,baz(u, v)) $
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (letter)))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter)))))))))
   (text)
   (parbreak)
   (math
@@ -116528,53 +117240,59 @@ $ 2 baz(x,y,baz(u, v)) $
       (number)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (call
-                (ident)
-                (formula
-                  (letter))
-                (formula
-                  (letter)))))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (letter))
+                    (formula
+                      (letter)))))))))))
   (math
     (formula
       (number)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (group
-            (formula
-              (letter)
-              (symbol)
-              (call
-                (ident)
-                (formula
-                  (letter))
-                (formula
-                  (letter)))))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (group
+              (formula
+                (letter)
+                (symbol)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (letter))
+                    (formula
+                      (letter)))))))))))
   (math
     (formula
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (letter))))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/interactions/math-size-resolve
@@ -116620,21 +117338,24 @@ $ x space x script(space) x sscript(space) x \
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (letter)
       (linebreak)
       (attach
         (letter)
         (call
           (ident)
-          (formula
-            (ident))))
+          (group
+            (formula
+              (ident)))))
       (attach
         (letter)
         (ident))
@@ -116642,8 +117363,9 @@ $ x space x script(space) x sscript(space) x \
         (letter)
         (call
           (ident)
-          (formula
-            (ident))))
+          (group
+            (formula
+              (ident)))))
       (letter))))
 
 ====================
@@ -116711,8 +117433,9 @@ $ width A^width A^A^width $
           (attach
             (call
               (ident)
-              (formula
-                (shorthand)))
+              (group
+                (formula
+                  (shorthand))))
             (string))))))
   (math
     (formula
@@ -116788,16 +117511,18 @@ $ sum != height(sum) $
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))))
+        (group
+          (formula
+            (ident))))))
   (math
     (formula
       (ident)
       (shorthand)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/interactions/math-size-math-content-3
@@ -116830,8 +117555,9 @@ $ sum != height(sum) $
       (shorthand)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/interactions/math-text-size
@@ -116902,59 +117628,66 @@ $mat() dot
   (math
     (formula
       (call
-        (ident))
-      (ident)
-      (call
-        (ident))
+        (ident)
+        (group))
       (ident)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group))
       (ident)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (number))
+          (formula
+            (number))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))))
       (ident)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))
       (ident)
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (align)
-          (number))
-        (formula
-          (fraction
+        (group
+          (formula
             (number)
-            (number)))
-        (formula
-          (align)
-          (number))
-        (formula
-          (number))))))
+            (symbol)
+            (align)
+            (number))
+          (formula
+            (fraction
+              (number)
+              (number)))
+          (formula
+            (align)
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-sparse
@@ -116974,46 +117707,47 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-baseline
@@ -117032,33 +117766,34 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (group
-              (formula
-                (letter)
-                (linebreak)
-                (letter))))
-          (letter))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))))
-        (formula
-          (ident))
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (linebreak)
+                  (letter))))
+            (letter))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))))
+          (formula
+            (ident))
+          (formula
+            (ident)))))))
 
 ====================
 typst/mat/math-mat-delim-set
@@ -117085,33 +117820,35 @@ $ a + mat(delim: #none, 1, 2; 3, 4) + b $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (none))))
           (formula
-            (code
-              (none))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))
       (symbol)
       (letter))))
 
@@ -117161,122 +117898,131 @@ typst/mat/math-mat-delim-direct
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string))))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string))))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))))))
         (math
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))
                 (formula
-                  (string)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string))))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string)))
-              (formula
-                (number)))))
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))
                 (formula
-                  (string)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))
                 (formula
-                  (string)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (string))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (string)))))))))))
 
 ====================
 typst/mat/math-mat-spread
@@ -117295,40 +118041,42 @@ $ mat(..nums, delim: "[") $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (field
-                (call
-                  (ident)
-                  (group
-                    (number)
-                    (number)))
-                (ident))
-              (group
-                (number))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (field
+                  (call
+                    (ident)
+                    (group
+                      (number)
+                      (number)))
+                  (ident))
+                (group
+                  (number)))))))
       (call
         (ident)
-        (formula
-          (code
-            (group
-              (elude
-                (call
-                  (field
-                    (call
-                      (ident)
-                      (group
-                        (number)))
-                    (ident))
-                  (group
-                    (lambda
-                      (ident)
+        (group
+          (formula
+            (code
+              (group
+                (elude
+                  (call
+                    (field
                       (call
                         (ident)
                         (group
-                          (number)))))))))))))
+                          (number)))
+                      (ident))
+                    (group
+                      (lambda
+                        (ident)
+                        (call
+                          (ident)
+                          (group
+                            (number))))))))))))))
   (parbreak)
   (code
     (let
@@ -117352,14 +118100,15 @@ $ mat(..nums, delim: "[") $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string)))))))
+            (symbol)
+            (symbol)
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (string))))))))
 
 ====================
 typst/mat/math-mat-spread-1d
@@ -117373,57 +118122,59 @@ $ mat(..#range(1, 5) ; 1, ..#range(2, 5))
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-spread-2d
@@ -117459,51 +118210,57 @@ $ mat(..nums) mat(..nums;) \
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string))))
+            (symbol)
+            (symbol)
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (string)))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string))))))
+            (symbol)
+            (symbol)
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (string)))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident)))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (ident))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident)))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (ident))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident)))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (ident))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (ident)))))))
 
 ====================
 typst/mat/math-mat-spread-expected-array-error
@@ -117538,14 +118295,15 @@ $ mat(..nums, 0, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (symbol)
+            (symbol)
+            (ident))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-gap
@@ -117570,14 +118328,15 @@ $ mat(1, 2; 3, 4) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-gaps
@@ -117608,52 +118367,55 @@ $ mat(column-gap: #1em, 1, 2; 3, 4)
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident)
-          (symbol)
-          (ident)
-          (symbol)
-          (code
-            (number
-              (unit))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (ident)
+            (symbol)
+            (ident)
+            (symbol)
+            (code
+              (number
+                (unit))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))
       (call
         (ident)
-        (formula
-          (ident)
-          (symbol)
-          (ident)
-          (symbol)
-          (code
-            (number
-              (unit))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (ident)
+            (symbol)
+            (ident)
+            (symbol)
+            (code
+              (number
+                (unit))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-augment
@@ -117694,389 +118456,401 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (number)))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (number)))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number)))))))))
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number)))))))))
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number)))))))))
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number))
-                      (tagged
-                        (ident)
-                        (number)))))))))
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (sign
-                          (number)))
-                      (tagged
-                        (ident)
-                        (sign
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
                           (number))))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number))
-                      (tagged
-                        (ident)
-                        (add
-                          (number
-                            (unit))
-                          (ident))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number))
-                      (tagged
-                        (ident)
-                        (add
-                          (number
-                            (unit))
-                          (ident))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number))
-                      (tagged
-                        (ident)
-                        (add
-                          (number
-                            (unit))
-                          (ident))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))
+                        (tagged
+                          (ident)
+                          (number))))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (number))
-                      (tagged
-                        (ident)
-                        (add
-                          (number
-                            (unit))
-                          (ident))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (sign
+                            (number)))
+                        (tagged
+                          (ident)
+                          (sign
+                            (number)))))))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (group
-                      (tagged
-                        (ident)
-                        (sign
-                          (number)))
-                      (tagged
-                        (ident)
-                        (add
-                          (number
-                            (unit))
-                          (ident))))))))))))))
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))
+                        (tagged
+                          (ident)
+                          (add
+                            (number
+                              (unit))
+                            (ident)))))))))))
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))
+                        (tagged
+                          (ident)
+                          (add
+                            (number
+                              (unit))
+                            (ident)))))))))))
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))
+                        (tagged
+                          (ident)
+                          (add
+                            (number
+                              (unit))
+                            (ident)))))))))))
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (number))
+                        (tagged
+                          (ident)
+                          (add
+                            (number
+                              (unit))
+                            (ident)))))))))))
+        (math
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (group
+                        (tagged
+                          (ident)
+                          (sign
+                            (number)))
+                        (tagged
+                          (ident)
+                          (add
+                            (number
+                              (unit))
+                            (ident)))))))))))))))
 
 ====================
 typst/mat/math-mat-augment-set
@@ -118119,30 +118893,31 @@ $ mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (code
     (set
@@ -118158,30 +118933,31 @@ $ mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (code
     (set
@@ -118207,23 +118983,24 @@ $ mat(1, 0, 0; 0, 1, 1; augment: #4) $,
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number)))))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number))))))))
   (text))
 
 ====================
@@ -118239,92 +119016,95 @@ $ mat(-1, 1, 1; 1, -1, 1; 1, 1, -1; align: #right) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident)))))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident)))))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident))))))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident)))))))))
 
 ====================
 typst/mat/math-mat-align-explicit-alternating
@@ -118343,24 +119123,25 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))))))
+        (group
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string))
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string))
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string)))))))
 
 ====================
 typst/mat/math-mat-align-implicit
@@ -118379,24 +119160,25 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string)))))))
 
 ====================
 typst/mat/math-mat-align-explicit-left
@@ -118415,33 +119197,34 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))))))
+        (group
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string)))))))
 
 ====================
 typst/mat/math-mat-align-explicit-right
@@ -118460,33 +119243,34 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))))))
+        (group
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align)))))))
 
 ====================
 typst/mat/math-mat-align-explicit-mixed
@@ -118630,82 +119414,86 @@ $ mat(stop &a+b&stop,c;...stop stop&d&...stop stop, e) $
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (letter))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (align)
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (align)
+            (letter))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (letter)
-          (symbol)
-          (letter)
-          (align))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (letter)
-          (align))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (align)
+            (letter)
+            (symbol)
+            (letter)
+            (align))
+          (formula
+            (letter))
+          (formula
+            (align)
+            (letter)
+            (align))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (align)
-          (align)
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (align)
-          (align)
-          (letter))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (align)
+            (align)
+            (align)
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (align)
+            (align)
+            (align)
+            (letter))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident)
-          (align)
-          (letter)
-          (symbol)
-          (letter)
-          (align)
-          (ident))
-        (formula
-          (letter))
-        (formula
-          (shorthand)
-          (ident)
-          (ident)
-          (align)
-          (letter)
-          (align)
-          (shorthand)
-          (ident)
-          (ident))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (ident)
+            (align)
+            (letter)
+            (symbol)
+            (letter)
+            (align)
+            (ident))
+          (formula
+            (letter))
+          (formula
+            (shorthand)
+            (ident)
+            (ident)
+            (align)
+            (letter)
+            (align)
+            (shorthand)
+            (ident)
+            (ident))
+          (formula
+            (letter)))))))
 
 ====================
 typst/mat/math-mat-align-signed-numbers
@@ -118723,117 +119511,121 @@ $ mat(&-1, &1, &1; 1, -1, 1; 1, 1, -1) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number)))))
+        (group
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (symbol)
-          (number)
-          (align)))))
+        (group
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (symbol)
+            (number)
+            (align))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number)))))
+        (group
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (symbol)
-          (number))
-        (formula
-          (align)
-          (number))
-        (formula
-          (align)
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (align)
+            (symbol)
+            (number))
+          (formula
+            (align)
+            (number))
+          (formula
+            (align)
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number)))))))
 
 ====================
 typst/mat/math-mat-bad-comma
@@ -118848,18 +119640,19 @@ $ mat(1, 2; 3, 4, delim: "[") $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string)))))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (string))))))))
 
 ====================
 typst/mat/issue-852-mat-type
@@ -118875,46 +119668,50 @@ $ mat(#1, #(foo: "bar")) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (letter)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (letter))
-        (formula
-          (ident)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)
+            (letter))
+          (formula
+            (ident))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (letter))
-        (formula
-          (ident)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter)
+            (letter))
+          (formula
+            (ident))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (number)))
-        (formula
-          (code
-            (group
-              (tagged
-                (ident)
-                (string)))))))))
+        (group
+          (formula
+            (code
+              (number)))
+          (formula
+            (code
+              (group
+                (tagged
+                  (ident)
+                  (string))))))))))
 
 ====================
 typst/mat/issue-2268-mat-augment-color
@@ -118950,15 +119747,16 @@ $mat(augment: #1, M, v) arrow.r.squiggly mat(augment: #1, R, b)$
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number))))
           (formula
-            (code
-              (number))))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+            (letter))
+          (formula
+            (letter))))
       (field
         (field
           (ident)
@@ -118966,15 +119764,16 @@ $mat(augment: #1, M, v) arrow.r.squiggly mat(augment: #1, R, b)$
         (ident))
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number))))
           (formula
-            (code
-              (number))))
-        (formula
-          (letter))
-        (formula
-          (letter))))))
+            (letter))
+          (formula
+            (letter)))))))
 
 ====================
 typst/mat/math-mat-delims
@@ -119012,332 +119811,351 @@ $ mat(delim: chevron.l, 1, 2; 3, 4) $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (none))))
           (formula
-            (code
-              (none))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
+        (group
+          (tagged
+            (ident)
+            (formula
               (field
                 (ident)
-                (ident))
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
+        (group
+          (tagged
+            (ident)
+            (formula
               (field
                 (ident)
-                (ident))
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (field
+                  (ident)
+                  (ident))
+                (ident))))
           (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (field
+                  (ident)
+                  (ident))
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-delims-inverted
@@ -119366,226 +120184,239 @@ $ mat(delim: chevron.r, 1, 2; 3, 4) $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (parbreak)
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
-  (math
-    (formula
-      (call
-        (ident)
-        (tagged
-          (ident)
-          (formula
-            (field
+        (group
+          (tagged
+            (ident)
+            (formula
               (field
                 (ident)
-                (ident))
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
           (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
           (formula
-            (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (field
+                  (ident)
+                  (ident))
+                (ident))))
           (formula
-            (field
-              (ident)
-              (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (parbreak)
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
+  (math
+    (formula
+      (call
+        (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-delims-pair
@@ -119599,50 +120430,52 @@ $ mat(delim: #(sym.chevron.r, sym.bracket.stroked.r), 1, 2; 3, 4) $
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
+                  (none)
+                  (string)))))
           (formula
-            (code
-              (group
-                (none)
-                (string)))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
-          (formula
-            (code
-              (group
-                (field
-                  (field
-                    (ident)
-                    (ident))
-                  (ident))
-                (field
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (group
                   (field
                     (field
                       (ident)
                       (ident))
                     (ident))
-                  (ident))))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+                  (field
+                    (field
+                      (field
+                        (ident)
+                        (ident))
+                      (ident))
+                    (ident))))))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/mat/math-mat-linebreaks
@@ -119659,20 +120492,22 @@ $ mat(a; b; c) mat(a \ b \ c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)
-          (linebreak)
-          (letter)
-          (linebreak)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (linebreak)
+            (letter)
+            (linebreak)
+            (letter)))))))
 
 ====================
 typst/mat/math-mat-linebreaks-trailing
@@ -119689,9 +120524,10 @@ $ mat(a \ ) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (linebreak))))))
+        (group
+          (formula
+            (letter)
+            (linebreak)))))))
 
 ====================
 typst/mat/math-mat-vec-cases-unity
@@ -119709,73 +120545,77 @@ $ mat(z_(n_p); a^2)
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (attach
-                  (letter)
-                  (letter))))))
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (letter))))))
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (attach
-                  (letter)
-                  (letter))))))
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (letter))))))
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (code
-              (bool))))
-        (tagged
-          (ident)
+            (attach
+              (letter)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (letter))))))
           (formula
-            (escape)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (attach
-                  (letter)
-                  (letter))))))
-        (formula
-          (attach
-            (letter)
-            (number))))
+            (attach
+              (letter)
+              (number)))))
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (attach
-                  (letter)
-                  (letter))))))
-        (formula
-          (attach
-            (letter)
-            (number)))))))
+            (attach
+              (letter)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (letter))))))
+          (formula
+            (attach
+              (letter)
+              (number))))))))
 
 ====================
 typst/mat/issue-1617-mat-align
@@ -119822,145 +120662,152 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))))))
   (parbreak)
   (math
     (formula
       (letter)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (symbol)
       (letter)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (letter)
-          (symbol)
-          (letter)
-          (letter))
-        (formula
-          (letter)
-          (letter)
-          (symbol)
-          (letter)
-          (letter)))))
+        (group
+          (formula
+            (letter)
+            (letter)
+            (symbol)
+            (letter)
+            (letter))
+          (formula
+            (letter)
+            (letter)
+            (symbol)
+            (letter)
+            (letter))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (ident))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (number))
-        (formula
-          (ident))
-        (formula
-          (number))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (ident))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (ident))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (number))
+          (formula
+            (ident))
+          (formula
+            (number))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (ident))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (field
-            (ident)
-            (ident)))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (field
+              (ident)
+              (ident))))))))
 
 ====================
 typst/mat/math-mat-delim-class
@@ -119977,28 +120824,30 @@ $ 2 mat(a, delim: bar.v)2 $
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number)))
   (math
     (formula
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number))))
 
 ====================
@@ -120028,16 +120877,17 @@ $ attach(F, bl: 2, br: 3) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-3
@@ -120098,14 +120948,15 @@ $ a / frac(style: "horizontal", b, 2) $
         (letter)
         (call
           (ident)
-          (tagged
-            (ident)
+          (group
+            (tagged
+              (ident)
+              (formula
+                (string)))
             (formula
-              (string)))
-          (formula
-            (letter))
-          (formula
-            (number)))))))
+              (letter))
+            (formula
+              (number))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-6
@@ -120124,45 +120975,49 @@ $
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (number)
-            (group
-              (formula
-                (attach
-                  (letter)
-                  (number))
-                (symbol)
-                (call
-                  (ident)
-                  (formula
-                    (fraction
-                      (number)
-                      (group
-                        (formula
-                          (attach
-                            (letter)
-                            (number))
-                          (symbol)
-                          (call
-                            (ident)
+        (group
+          (formula
+            (fraction
+              (number)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (number))
+                  (symbol)
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (fraction
+                          (number)
+                          (group
                             (formula
-                              (fraction
-                                (number)
+                              (attach
+                                (letter)
+                                (number))
+                              (symbol)
+                              (call
+                                (ident)
                                 (group
                                   (formula
-                                    (attach
-                                      (letter)
-                                      (number))
-                                    (symbol)
-                                    (call
-                                      (ident)
-                                      (formula
-                                        (fraction
-                                          (number)
+                                    (fraction
+                                      (number)
+                                      (group
+                                        (formula
                                           (attach
                                             (letter)
-                                            (number)))))))))))))))))))))))
+                                            (number))
+                                          (symbol)
+                                          (call
+                                            (ident)
+                                            (group
+                                              (formula
+                                                (fraction
+                                                  (number)
+                                                  (attach
+                                                    (letter)
+                                                    (number)))))))))))))))))))))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-7
@@ -120229,12 +121084,13 @@ $ binom(n, k / 2) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (fraction
-            (letter)
-            (number)))))))
+        (group
+          (formula
+            (letter))
+          (formula
+            (fraction
+              (letter)
+              (number))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-9
@@ -120247,10 +121103,11 @@ $ binom(p, 2) x^2 y^(p - 2) - 1 / (1 - x) 1 / (1 - x^2) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (number)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (number))))
       (attach
         (letter)
         (number))
@@ -120305,10 +121162,11 @@ $ sum_(0 <= i <= m \ 0 < j < n) P(i, j) $
             (letter))))
       (apply
         (letter)
-        (formula
-          (letter)
-          (symbol)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter)))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-11
@@ -120412,40 +121270,47 @@ $ sqrt(1 + sqrt(1 + sqrt(1 + sqrt(1 + sqrt(1 + sqrt(1 + sqrt(1 + x))))))) $
     (formula
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (number)
-              (symbol)
-              (call
-                (ident)
+        (group
+          (formula
+            (number)
+            (symbol)
+            (call
+              (ident)
+              (group
                 (formula
                   (number)
                   (symbol)
                   (call
                     (ident)
-                    (formula
-                      (number)
-                      (symbol)
-                      (call
-                        (ident)
-                        (formula
-                          (number)
-                          (symbol)
-                          (call
-                            (ident)
+                    (group
+                      (formula
+                        (number)
+                        (symbol)
+                        (call
+                          (ident)
+                          (group
                             (formula
                               (number)
                               (symbol)
                               (call
                                 (ident)
-                                (formula
-                                  (number)
-                                  (symbol)
-                                  (letter))))))))))))))))))
+                                (group
+                                  (formula
+                                    (number)
+                                    (symbol)
+                                    (call
+                                      (ident)
+                                      (group
+                                        (formula
+                                          (number)
+                                          (symbol)
+                                          (call
+                                            (ident)
+                                            (group
+                                              (formula
+                                                (number)
+                                                (symbol)
+                                                (letter)))))))))))))))))))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-14
@@ -120507,14 +121372,16 @@ $
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)
+                    (symbol)
+                    (letter)
+                    (letter)))))))
         (number))
       (symbol)
       (number))))
@@ -120603,40 +121470,42 @@ $
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
+        (group
+          (formula
+            (fraction
+              (number)
+              (number))
+            (align)
+            (string)
             (number)
-            (number))
-          (align)
-          (string)
-          (number)
-          (shorthand)
-          (letter)
-          (shorthand)
-          (number)
-          (escape))
-        (formula
-          (fraction
+            (shorthand)
+            (letter)
+            (shorthand)
             (number)
-            (number))
-          (align)
-          (string)
-          (number)
-          (shorthand)
-          (letter)
-          (shorthand)
-          (number)
-          (escape))
-        (formula
-          (number)
-          (align)
-          (string)
-          (symbol))))))
+            (escape))
+          (formula
+            (fraction
+              (number)
+              (number))
+            (align)
+            (string)
+            (number)
+            (shorthand)
+            (letter)
+            (shorthand)
+            (number)
+            (escape))
+          (formula
+            (number)
+            (align)
+            (string)
+            (symbol)))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-19
@@ -120649,17 +121518,18 @@ $ overbrace(x + dots.c + x, k "times") $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (field
-            (ident)
-            (ident))
-          (symbol)
-          (letter))
-        (formula
-          (letter)
-          (string))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (field
+              (ident)
+              (ident))
+            (symbol)
+            (letter))
+          (formula
+            (letter)
+            (string)))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-20
@@ -120718,8 +121588,9 @@ $ sum_(p "prime") f(p) = integral_(t > 1) f(t) dif pi(t) $
             (string))))
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (attach
         (ident)
@@ -120730,13 +121601,15 @@ $ sum_(p "prime") f(p) = integral_(t > 1) f(t) dif pi(t) $
             (number))))
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-22
@@ -120756,39 +121629,42 @@ $
         (formula
           (call
             (ident)
-            (formula
-              (call
-                (ident)
-                (formula
-                  (letter)
-                  (escape)
-                  (shorthand)
-                  (escape)
-                  (letter))
-                (formula
-                  (letter)
-                  (prime
-                    (letter))
-                  (letter)))
-              (escape)
-              (call
-                (ident)
-                (formula
-                  (letter)
-                  (escape)
-                  (shorthand)
-                  (escape)
-                  (letter))
-                (formula
+            (group
+              (formula
+                (call
                   (ident)
-                  (prime
-                    (letter))
-                  (letter))))
-            (formula
-              (letter)
-              (symbol)
-              (ident)
-              (string))))))))
+                  (group
+                    (formula
+                      (letter)
+                      (escape)
+                      (shorthand)
+                      (escape)
+                      (letter))
+                    (formula
+                      (letter)
+                      (prime
+                        (letter))
+                      (letter))))
+                (escape)
+                (call
+                  (ident)
+                  (group
+                    (formula
+                      (letter)
+                      (escape)
+                      (shorthand)
+                      (escape)
+                      (letter))
+                    (formula
+                      (ident)
+                      (prime
+                        (letter))
+                      (letter)))))
+              (formula
+                (letter)
+                (symbol)
+                (ident)
+                (string)))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-23
@@ -120806,41 +121682,45 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))))
-        (formula
-          (number))
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))
-            (formula
-              (letter))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter)))))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter)))))
+          (formula
+            (number))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/mozilla-mathml-test/mozilla-mathml-test-24
@@ -120886,125 +121766,126 @@ $
       (ident)
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (escape)))
           (formula
-            (escape)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (attach
-            (letter)
-            (letter)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (number)))))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (number)))))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (attach
-            (letter)
-            (letter)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (number)))))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (letter)
-                (symbol)
-                (number)))))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (number)
-                (letter))))))
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (attach
+              (letter)
+              (letter)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (number)))))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (number)))))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (attach
+              (letter)
+              (letter)))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (number)))))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (number)))))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (number)
+                  (letter)))))))
       (symbol)
       (number))))
 
@@ -121097,10 +121978,11 @@ $ lim_(n -> +oo) sqrt(2 pi n) / n! (n / e)^n = 1 $
       (fraction
         (call
           (ident)
-          (formula
-            (number)
-            (ident)
-            (letter)))
+          (group
+            (formula
+              (number)
+              (ident)
+              (letter))))
         (fac
           (letter)))
       (attach
@@ -121126,8 +122008,9 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (attach
         (ident)
@@ -121142,8 +122025,9 @@ $
         (field
           (ident)
           (ident))
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (attach
         (ident)
         (group
@@ -121289,20 +122173,21 @@ $ f := cases(
       (shorthand)
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (align)
-          (string)
-          (align)
-          (letter))
-        (formula
-          (number)
-          (align)
-          (string)
-          (align)
-          (letter))))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (align)
+            (string)
+            (align)
+            (letter))
+          (formula
+            (number)
+            (align)
+            (string)
+            (align)
+            (letter)))))))
 
 ====================
 typst/multiline/math-align-lines-mixed
@@ -122662,8 +123547,9 @@ $  &sin x + log_2 x \
       (align)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (attach
         (ident)
@@ -122758,13 +123644,14 @@ $ op("myop", limits: #false)_(x:=1) x \
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (bool)))))
+              (string))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (bool))))))
         (group
           (formula
             (letter)
@@ -122775,13 +123662,14 @@ $ op("myop", limits: #false)_(x:=1) x \
       (attach
         (call
           (ident)
-          (formula
-            (string))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (bool)))))
+              (string))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (bool))))))
         (group
           (formula
             (letter)
@@ -122806,8 +123694,9 @@ $expect A$
         (formula
           (call
             (ident)
-            (formula
-              (ident)))))))
+            (group
+              (formula
+                (ident))))))))
   (math
     (formula
       (ident)
@@ -122828,37 +123717,43 @@ $ \/ class("large", \/) op(\/) integral op(integral) $
       (escape)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (string))
+          (formula
+            (escape))))
       (call
         (ident)
-        (formula
-          (escape)))
+        (group
+          (formula
+            (escape))))
       (ident)
       (call
         (ident)
-        (formula
-          (ident)))))
+        (group
+          (formula
+            (ident))))))
   (math
     (formula
       (escape)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (escape)))
+        (group
+          (formula
+            (string))
+          (formula
+            (escape))))
       (call
         (ident)
-        (formula
-          (escape)))
+        (group
+          (formula
+            (escape))))
       (ident)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/op/math-op-styled
@@ -122874,16 +123769,18 @@ $ bold(op("bold", limits: #true))_x y $
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (string))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (bool)))))))
+                (group
+                  (formula
+                    (string))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (bool)))))))))
         (letter))
       (letter))))
 
@@ -122900,12 +123797,13 @@ $ op(#underline[ul]) a $
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (call
-              (ident)
-              (content
-                (text))))))
+        (group
+          (formula
+            (code
+              (call
+                (ident)
+                (content
+                  (text)))))))
       (letter))))
 
 ====================
@@ -122959,14 +123857,15 @@ $ colim_(x -> 0) inline(colim_(x -> 0)) $
             (number))))
       (call
         (ident)
-        (formula
-          (attach
-            (ident)
-            (group
-              (formula
-                (letter)
-                (shorthand)
-                (number)))))))))
+        (group
+          (formula
+            (attach
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (shorthand)
+                  (number))))))))))
 
 ====================
 typst/op/math-op-set-font
@@ -123010,8 +123909,9 @@ typst/op/math-op-set-font
         (formula
           (call
             (ident)
-            (formula
-              (letter)))
+            (group
+              (formula
+                (letter))))
           (attach
             (ident)
             (group
@@ -123057,27 +123957,30 @@ $ op(stretch(|, size: #300%)) stretch(|, size: #300%) $
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (symbol))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/primes/math-primes
@@ -123399,12 +124302,13 @@ $ limits(<)' $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol))))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))))
   (math
     (formula
       (symbol)
@@ -123413,31 +124317,34 @@ $ limits(<)' $
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
       (symbol)))
   (math
     (formula
       (prime
         (call
           (ident)
-          (formula
-            (symbol)))))))
+          (group
+            (formula
+              (symbol))))))))
 
 ====================
 typst/primes/math-primes-limits
@@ -123458,12 +124365,13 @@ $ attach(limits(x), t: ') $
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))))
   (math
     (formula
       (attach
@@ -123473,12 +124381,13 @@ $ attach(limits(x), t: ') $
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))))
   (math
     (formula
       (attach
@@ -123490,22 +124399,25 @@ $ attach(limits(x), t: ') $
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (symbol))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))
+          (tagged
             (ident)
             (formula
-              (letter))))
-        (tagged
-          (ident)
-          (formula
-            (symbol)))))))
+              (symbol))))))))
 
 ====================
 typst/primes/math-primes-merge-top
@@ -123556,194 +124468,216 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (align)
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (symbol)))))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+              (group
                 (formula
                   (letter))
                 (tagged
                   (ident)
                   (formula
-                    (symbol)))))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
+                    (symbol))))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (align)
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (letter))
                 (tagged
                   (ident)
                   (formula
-                    (symbol)))))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
           (formula
-            (symbol))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))
+                      (tagged
+                        (ident)
+                        (formula
+                          (symbol))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))
+                      (tagged
+                        (ident)
+                        (formula
+                          (symbol))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
       (linebreak)
       (comment)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (align)
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (symbol)))))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
-      (align)
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+              (group
                 (formula
                   (ident))
                 (tagged
                   (ident)
                   (formula
-                    (symbol)))))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
+                    (symbol))))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (align)
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (ident))
                 (tagged
                   (ident)
                   (formula
-                    (symbol)))))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
           (formula
-            (symbol)))))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (ident))
+                      (tagged
+                        (ident)
+                        (formula
+                          (symbol))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
+      (align)
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (ident))
+                      (tagged
+                        (ident)
+                        (formula
+                          (symbol))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol))))))))
 
 ====================
 typst/primes/math-primes-merge-top-nested
@@ -123768,126 +124702,139 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (symbol)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (ident)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (number)))
-            (tagged
-              (ident)
-              (formula
-                (symbol)))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (number))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
+            (call
               (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol)))
-        (tagged
-          (ident)
-          (formula
-            (number))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+              (group
                 (formula
                   (letter))
                 (tagged
                   (ident)
                   (formula
-                    (number)))))
-            (tagged
-              (ident)
-              (formula
-                (symbol)))))
-        (tagged
-          (ident)
+                    (number)))
+                (tagged
+                  (ident)
+                  (formula
+                    (symbol))))))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
+      (ident)
+      (call
+        (ident)
+        (group
           (formula
-            (number))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (number))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))
+                      (tagged
+                        (ident)
+                        (formula
+                          (number))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (symbol))))))
+          (tagged
+            (ident)
+            (formula
+              (number)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (number)))
-            (tagged
-              (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (symbol))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+            (call
+              (ident)
+              (group
                 (formula
                   (letter))
                 (tagged
                   (ident)
                   (formula
-                    (number)))))
-            (tagged
-              (ident)
-              (formula
-                (number)))))
-        (tagged
-          (ident)
+                    (number)))
+                (tagged
+                  (ident)
+                  (formula
+                    (number))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol)))))
+      (ident)
+      (call
+        (ident)
+        (group
           (formula
-            (symbol)))))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))
+                      (tagged
+                        (ident)
+                        (formula
+                          (number))))))
+                (tagged
+                  (ident)
+                  (formula
+                    (number))))))
+          (tagged
+            (ident)
+            (formula
+              (symbol))))))))
 
 ====================
 typst/primes/math-primes-merge-inner-prime
@@ -123908,63 +124855,69 @@ $
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (symbol))))))
+          (tagged
             (ident)
             (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (symbol)))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (ident)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (symbol)))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
             (ident)
             (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (symbol)))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol))))
+              (symbol)))))
       (ident)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))))
+          (tagged
             (ident)
             (formula
-              (letter))
-            (tagged
-              (ident)
-              (formula
-                (letter)))
-            (tagged
-              (ident)
-              (formula
-                (letter)))))
-        (tagged
-          (ident)
-          (formula
-            (symbol)))))))
+              (symbol))))))))
 
 ====================
 typst/primes/math-primes-after-code-expr
@@ -124034,27 +124987,30 @@ $
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (fraction
         (call
           (ident)
-          (formula
-            (attach
-              (letter)
-              (number))))
+          (group
+            (formula
+              (attach
+                (letter)
+                (number)))))
         (attach
           (letter)
           (number)))
       (fraction
         (call
           (ident)
-          (formula
-            (attach
-              (prime
-                (letter))
-              (number))))
+          (group
+            (formula
+              (attach
+                (prime
+                  (letter))
+                (number)))))
         (attach
           (prime
             (letter))
@@ -124062,12 +125018,13 @@ $
       (fraction
         (call
           (ident)
-          (formula
-            (attach
-              (prime
-                (letter))
-              (letter)
-              (number))))
+          (group
+            (formula
+              (attach
+                (prime
+                  (letter))
+                (letter)
+                (number)))))
         (attach
           (prime
             (letter))
@@ -124148,10 +125105,11 @@ $A = sqrt(x + y) = c$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (letter)))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (letter))))
       (symbol)
       (letter))))
 
@@ -124175,54 +125133,62 @@ $ sqrt(a) quad
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (ident)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (group))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (group)))))
       (ident)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))))
       (ident)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number)
-            (number)))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)
+              (number))))))))
 
 ====================
 typst/root/math-root-precomposed
@@ -124243,40 +125209,45 @@ $root(5, x)$
     (formula
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (letter)))))))
 
 ====================
 typst/root/math-root-large-body
@@ -124295,18 +125266,19 @@ $ v = sqrt(a +\ b) $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (group
-              (formula
-                (letter)))
-            (number))
-          (symbol)
-          (attach
-            (group
-              (formula
-                (letter)))
-            (number))))
+        (group
+          (formula
+            (attach
+              (group
+                (formula
+                  (letter)))
+              (number))
+            (symbol)
+            (attach
+              (group
+                (formula
+                  (letter)))
+              (number)))))
       (symbol)
       (group
         (formula
@@ -124317,83 +125289,87 @@ $ v = sqrt(a +\ b) $
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number)))))))
+        (group
+          (formula
+            (fraction
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (fraction
-            (group
-              (formula
-                (fraction
+        (group
+          (formula
+            (number))
+          (formula
+            (fraction
+              (group
+                (formula
                   (fraction
-                    (number)
-                    (number))
-                  (number))))
-            (group
-              (formula
-                (fraction
+                    (fraction
+                      (number)
+                      (number))
+                    (number))))
+              (group
+                (formula
                   (fraction
-                    (number)
-                    (number))
-                  (number)))))))
+                    (fraction
+                      (number)
+                      (number))
+                    (number))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (fraction
-            (group
-              (formula
-                (fraction
-                  (group
-                    (formula
-                      (fraction
-                        (number)
-                        (number))))
-                  (group
-                    (formula
-                      (fraction
-                        (number)
-                        (number)))))))
-            (group
-              (formula
-                (fraction
-                  (group
-                    (formula
-                      (fraction
-                        (number)
-                        (number))))
-                  (group
-                    (formula
-                      (fraction
-                        (number)
-                        (number))))))))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (fraction
+              (group
+                (formula
+                  (fraction
+                    (group
+                      (formula
+                        (fraction
+                          (number)
+                          (number))))
+                    (group
+                      (formula
+                        (fraction
+                          (number)
+                          (number)))))))
+              (group
+                (formula
+                  (fraction
+                    (group
+                      (formula
+                        (fraction
+                          (number)
+                          (number))))
+                    (group
+                      (formula
+                        (fraction
+                          (number)
+                          (number)))))))))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (symbol)
-          (linebreak)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (symbol)
+            (linebreak)
+            (letter)))))))
 
 ====================
 typst/root/math-root-large-index
@@ -124411,43 +125387,47 @@ $ root(2, x) quad
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (number))
+          (formula
+            (letter))))
       (ident)
       (call
         (ident)
-        (formula
-          (fraction
-            (number)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))))
-        (formula
-          (letter)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (fraction
-            (number)
-            (number)))
-        (formula
-          (letter)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (fraction
+        (group
+          (formula
             (fraction
               (number)
-              (number))
-            (number)))
-        (formula
-          (number))))))
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number))))))
+          (formula
+            (letter))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (fraction
+              (number)
+              (number)))
+          (formula
+            (letter))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (fraction
+              (fraction
+                (number)
+                (number))
+              (number)))
+          (formula
+            (number)))))))
 
 ====================
 typst/root/math-root-syntax
@@ -124469,10 +125449,11 @@ $ (√2+3) = (sqrt(2)+3) $
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (number)
-            (number))))))
+        (group
+          (formula
+            (attach
+              (number)
+              (number)))))))
   (math
     (formula
       (root
@@ -124500,8 +125481,9 @@ $ (√2+3) = (sqrt(2)+3) $
         (formula
           (call
             (ident)
-            (formula
-              (number)))
+            (group
+              (formula
+                (number))))
           (symbol)
           (number))))))
 
@@ -124548,8 +125530,9 @@ $ √a/b ∛a_b ∜f' √n! \
         (attach
           (apply
             (letter)
-            (formula
-              (letter)))
+            (group
+              (formula
+                (letter))))
           (letter))))))
 
 ====================
@@ -124568,52 +125551,58 @@ $ a root(, 3)         & a root(., 3) \
       (letter)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (align)
       (letter)
       (call
         (ident)
-        (formula
-          (symbol))
-        (formula
-          (number)))
+        (group
+          (formula
+            (symbol))
+          (formula
+            (number))))
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (align)
       (letter)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))))
       (linebreak)
       (letter)
       (call
         (ident)
-        (formula
-          (code
-            (call
-              (ident)
-              (group
-                (sign
-                  (number
-                    (unit)))))))
-        (formula
-          (number)))
+        (group
+          (formula
+            (code
+              (call
+                (ident)
+                (group
+                  (sign
+                    (number
+                      (unit)))))))
+          (formula
+            (number))))
       (align)
       (letter)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/root/math-root-line-fill-stroke
@@ -124648,8 +125637,9 @@ typst/root/math-root-line-fill-stroke
           (formula
             (call
               (ident)
-              (formula
-                (ident))))))))
+              (group
+                (formula
+                  (ident)))))))))
   (code
     (call
       (call
@@ -124667,10 +125657,11 @@ typst/root/math-root-line-fill-stroke
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (ident)))))))))
+              (group
+                (formula
+                  (number))
+                (formula
+                  (ident))))))))))
 
 ====================
 typst/root/math-root-index-cramped
@@ -124685,14 +125676,15 @@ $ root(x^2^2, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
+        (group
+          (formula
             (attach
-              (number)
-              (number))))
-        (formula
-          (number))))))
+              (letter)
+              (attach
+                (number)
+                (number))))
+          (formula
+            (number)))))))
 
 ====================
 typst/size/math-size
@@ -124713,85 +125705,97 @@ $a/b, display(a/b), display(a)/display(b), inline(a/b), script(a/b), sscript(a/b
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (letter))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (letter)))))
       (symbol)
       (fraction
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (call
           (ident)
+          (group
+            (formula
+              (letter)))))
+      (symbol)
+      (call
+        (ident)
+        (group
           (formula
-            (letter))))
+            (fraction
+              (letter)
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (letter))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (letter)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (fraction
-            (letter)
-            (letter))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (fraction
-            (letter)
-            (letter))))
+        (group
+          (formula
+            (fraction
+              (letter)
+              (letter)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (fraction
-                (letter)
-                (letter))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (fraction
+                    (letter)
+                    (letter))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (fraction
-                (letter)
-                (letter))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (fraction
+                    (letter)
+                    (letter))))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (letter)))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool)))))
+            (attach
+              (letter)
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (letter)))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (bool))))))))
+            (attach
+              (letter)
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (bool)))))))))
 
 ====================
 typst/size/issue-3658-math-size
@@ -124877,8 +125881,9 @@ $f(x) sin(y)$
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (symbol)
       (group
         (formula
@@ -124926,8 +125931,9 @@ $f(x) sin(y)$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (linebreak)
   (math
     (formula
@@ -124939,18 +125945,21 @@ $f(x) sin(y)$
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (apply
         (string)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (linebreak)
   (math
     (formula
@@ -124965,12 +125974,14 @@ $f(x) sin(y)$
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/spacing/math-spacing-kept-spaces
@@ -124993,8 +126004,9 @@ $A"B"C, A "B" C$
       (symbol)
       (apply
         (letter)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (linebreak)
   (math
     (formula
@@ -125163,8 +126175,9 @@ $a attach(equiv, tl: a, tr: b) b attach(limits(+), t: a, b: b) c tilde(-) d brev
       (number)
       (call
         (ident)
-        (formula
-          (string)))
+        (group
+          (formula
+            (string))))
       (number)))
   (linebreak)
   (math
@@ -125172,36 +126185,43 @@ $a attach(equiv, tl: a, tr: b) b attach(limits(+), t: a, b: b) c tilde(-) d brev
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (letter)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (letter)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand)))
+        (group
+          (formula
+            (shorthand))))
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (number)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (string)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string)))))))
       (number)))
   (linebreak)
   (math
@@ -125209,36 +126229,43 @@ $a attach(equiv, tl: a, tr: b) b attach(limits(+), t: a, b: b) c tilde(-) d brev
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (letter)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (letter)
       (call
         (ident)
-        (formula
-          (symbol)))
+        (group
+          (formula
+            (symbol))))
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand)))
+        (group
+          (formula
+            (shorthand))))
       (letter)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (number)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (string)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string)))))))
       (number)))
   (linebreak)
   (linebreak)
@@ -125247,74 +126274,83 @@ $a attach(equiv, tl: a, tr: b) b attach(limits(+), t: a, b: b) c tilde(-) d brev
       (letter)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (letter)
-      (call
-        (ident)
-        (formula
-          (call
+            (ident))
+          (tagged
             (ident)
             (formula
-              (symbol))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
-      (letter)
-      (call
-        (ident)
-        (formula
-          (symbol)))
-      (letter)
-      (call
-        (ident)
-        (formula
-          (shorthand)))
-      (letter)
-      (call
-        (ident)
-        (formula
-          (call
+              (letter)))
+          (tagged
             (ident)
             (formula
-              (ident))))
-        (tagged
-          (ident)
+              (letter)))))
+      (letter)
+      (call
+        (ident)
+        (group
           (formula
-            (letter)))
-        (tagged
-          (ident)
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
+      (letter)
+      (call
+        (ident)
+        (group
           (formula
-            (letter))))
+            (symbol))))
+      (letter)
+      (call
+        (ident)
+        (group
+          (formula
+            (shorthand))))
+      (letter)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))
+          (tagged
+            (ident)
+            (formula
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (number)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string)))))
+          (tagged
             (ident)
             (formula
-              (string))))
-        (tagged
-          (ident)
-          (formula
-            (letter)))
-        (tagged
-          (ident)
-          (formula
-            (letter))))
+              (letter)))
+          (tagged
+            (ident)
+            (formula
+              (letter)))))
       (number))))
 
 ====================
@@ -125335,8 +126371,9 @@ $integral f(x) #h(0.166em, weak: true)dif x$
       (ident)
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (letter)))
   (text)
@@ -125346,8 +126383,9 @@ $integral f(x) #h(0.166em, weak: true)dif x$
       (ident)
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (ident)
       (ident)
       (letter)))
@@ -125358,8 +126396,9 @@ $integral f(x) #h(0.166em, weak: true)dif x$
       (ident)
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (code
         (call
           (ident)
@@ -125396,16 +126435,17 @@ $a #h(0.9em) b$
               (bool)))))
       (call
         (ident)
-        (formula
-          (code
-            (call
-              (ident)
-              (group
-                (number
-                  (unit))
-                (tagged
-                  (ident)
-                  (bool)))))))
+        (group
+          (formula
+            (code
+              (call
+                (ident)
+                (group
+                  (number
+                    (unit))
+                  (tagged
+                    (ident)
+                    (bool))))))))
       (letter)))
   (linebreak)
   (math
@@ -125460,15 +126500,16 @@ $x^(a #h(1em) b) + x^x^(a #h(1em) b) + sscript(a #h(1em) b)$
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (code
-            (call
-              (ident)
-              (group
-                (number
-                  (unit)))))
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (code
+              (call
+                (ident)
+                (group
+                  (number
+                    (unit)))))
+            (letter)))))))
 
 ====================
 typst/spacing/math-spacing-ignorant
@@ -125602,25 +126643,7 @@ $ P -> Q stretch(->, size: #200%) R \
       (letter)
       (call
         (ident)
-        (formula
-          (shorthand))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (letter)
-      (linebreak)
-      (letter)
-      (call
-        (ident)
-        (formula
-          (shorthand)))
-      (letter)
-      (attach
-        (call
-          (ident)
+        (group
           (formula
             (shorthand))
           (tagged
@@ -125628,7 +126651,28 @@ $ P -> Q stretch(->, size: #200%) R \
             (formula
               (code
                 (number
-                  (unit))))))
+                  (unit)))))))
+      (letter)
+      (linebreak)
+      (letter)
+      (call
+        (ident)
+        (group
+          (formula
+            (shorthand))))
+      (letter)
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (shorthand))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string))
       (letter))))
 
@@ -125651,8 +126695,9 @@ $ H stretch(=)^"define" U + p V \
       (attach
         (call
           (ident)
-          (formula
-            (symbol)))
+          (group
+            (formula
+              (symbol))))
         (string))
       (letter)
       (symbol)
@@ -125662,35 +126707,7 @@ $ H stretch(=)^"define" U + p V \
       (letter)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (letter)
-      (call
-        (ident)
-        (formula
-          (escape))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (letter)
-      (linebreak)
-      (letter)
-      (symbol)
-      (letter)
-      (attach
-        (call
-          (ident)
+        (group
           (formula
             (field
               (ident)
@@ -125700,7 +126717,38 @@ $ H stretch(=)^"define" U + p V \
             (formula
               (code
                 (number
-                  (unit))))))
+                  (unit)))))))
+      (letter)
+      (call
+        (ident)
+        (group
+          (formula
+            (escape))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
+      (letter)
+      (linebreak)
+      (letter)
+      (symbol)
+      (letter)
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (field
+                (ident)
+                (ident)))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string))
       (letter)
       (linebreak)
@@ -125708,18 +126756,19 @@ $ H stretch(=)^"define" U + p V \
       (attach
         (call
           (ident)
-          (formula
-            (shorthand))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (group
-                  (add
-                    (number
-                      (unit))
-                    (number
-                      (unit))))))))
+              (shorthand))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (group
+                    (add
+                      (number
+                        (unit))
+                      (number
+                        (unit)))))))))
         (group
           (formula
             (string))))
@@ -125773,49 +126822,53 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (symbol))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident)))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (field
+                (ident)
+                (ident)))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident)))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (field
+                (ident)
+                (ident)))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string))))
   (parbreak)
   (math
@@ -125826,8 +126879,9 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (symbol)))
+          (group
+            (formula
+              (symbol))))
         (group
           (formula
             (letter)
@@ -125841,14 +126895,15 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (symbol))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (symbol))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (group
           (formula
             (letter)
@@ -125862,14 +126917,15 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (symbol))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (symbol))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (group
           (formula
             (letter)
@@ -125885,8 +126941,9 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (ident)))
+          (group
+            (formula
+              (ident))))
         (group
           (formula
             (ident)
@@ -125896,18 +126953,19 @@ $ P = Q
       (attach
         (call
           (ident)
-          (formula
-            (ident))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (group
-                  (add
-                    (number
-                      (unit))
-                    (number
-                      (unit))))))))
+              (ident))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (group
+                    (add
+                      (number
+                        (unit))
+                      (number
+                        (unit)))))))))
         (group
           (formula
             (ident)
@@ -125937,42 +126995,45 @@ $stretch(arrow.t, size: #200%)^"map"$
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident))))
+          (group
+            (formula
+              (field
+                (ident)
+                (ident)))))
         (string))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident)))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (field
+                (ident)
+                (ident)))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (field
-              (ident)
-              (ident)))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (field
+                (ident)
+                (ident)))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (string)))))
 
 ====================
@@ -126000,87 +127061,95 @@ $ integral
       (ident)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (ident)
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/stretch/math-stretch-nested-vertical-attach
@@ -126103,140 +127172,156 @@ $ stretch(stretch(\[, size: #4em))
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (escape))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (call
+              (ident)
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (escape))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (escape))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
-        (letter))
-      (attach
-        (call
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (escape))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (call
+                (ident)
+                (group
+                  (formula
+                    (escape))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (escape))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
-        (letter))
-      (attach
-        (call
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (escape))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (call
+                (ident)
+                (group
+                  (formula
+                    (escape))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
+        (letter))
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (escape))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
+        (letter))
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (escape))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (letter)))))
 
 ====================
@@ -126256,188 +127341,208 @@ $ stretch(stretch(->, size: #4em)) >> stretch(stretch(->, size: #4em))_A \
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (shorthand))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (shorthand))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (shorthand))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (shorthand))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (shorthand))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (shorthand))
+              (code
+                (number
+                  (unit)))))))
+      (symbol)
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (shorthand))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
             (tagged
               (ident)
               (formula
                 (code
                   (number
                     (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (symbol)
-      (attach
-        (call
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (shorthand))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
         (letter))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (shorthand))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (shorthand))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (shorthand))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (shorthand))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (shorthand))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (shorthand))
+              (code
+                (number
+                  (unit)))))))
+      (symbol)
+      (attach
+        (call
+          (ident)
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (shorthand))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
             (tagged
               (ident)
               (formula
                 (code
                   (number
                     (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (symbol)
-      (attach
-        (call
-          (ident)
+        (letter))
+      (linebreak)
+      (call
+        (ident)
+        (group
           (formula
             (call
               (ident)
-              (formula
-                (shorthand))
-              (tagged
-                (ident)
+              (group
                 (formula
-                  (code
-                    (number
-                      (unit)))))))
+                  (shorthand))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
           (tagged
             (ident)
             (formula
               (code
                 (number
-                  (unit))))))
-        (letter))
-      (linebreak)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
+                  (unit)))))))
+      (symbol)
+      (attach
+        (call
+          (ident)
+          (group
             (formula
-              (shorthand))
+              (call
+                (ident)
+                (group
+                  (formula
+                    (shorthand))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
             (tagged
               (ident)
               (formula
                 (code
                   (number
                     (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
-      (symbol)
-      (attach
-        (call
-          (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (shorthand))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
         (string)))))
 
 ====================
@@ -126468,319 +127573,351 @@ $ stretch(lr(arrow.t, size: #3em))
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (field
-                (ident)
-                (ident)))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit)))))))))
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/stretch/math-stretch-lr-nested-vertical-attach
@@ -126811,349 +127948,381 @@ $ stretch(lr(arrow.t, size: #3em))^A
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (symbol)
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (field
+                      (ident)
+                      (ident)))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (field
-                  (ident)
-                  (ident)))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter)))))
 
 ====================
@@ -127184,287 +128353,319 @@ $ stretch(lr(=, size: #2em))
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (symbol))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (symbol))
-            (tagged
+        (group
+          (formula
+            (call
               (ident)
-              (formula
-                (code
-                  (number
-                    (unit))))))))
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol)))))
+          (tagged
             (ident)
             (formula
-              (symbol))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol)))))
+          (tagged
             (ident)
             (formula
-              (symbol))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))
+              (code
+                (number
+                  (unit)))))))
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit)))))))))
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/stretch/math-stretch-lr-nested-horizontal-attach
@@ -127495,317 +128696,349 @@ $ stretch(lr(=, size: #2em))_A
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (symbol))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (linebreak)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (symbol))
-              (tagged
+          (group
+            (formula
+              (call
                 (ident)
-                (formula
-                  (code
-                    (number
-                      (unit))))))))
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (linebreak)
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol)))))
+            (tagged
               (ident)
               (formula
-                (symbol))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (linebreak)
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol)))))
+            (tagged
               (ident)
               (formula
-                (symbol))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter))
       (attach
         (call
           (ident)
-          (formula
-            (call
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (symbol))
+                  (tagged
+                    (ident)
+                    (formula
+                      (code
+                        (number
+                          (unit))))))))
+            (tagged
               (ident)
               (formula
-                (symbol))
-              (tagged
-                (ident)
-                (formula
-                  (code
-                    (number
-                      (unit)))))))
-          (tagged
-            (ident)
-            (formula
-              (code
-                (number
-                  (unit))))))
+                (code
+                  (number
+                    (unit)))))))
         (letter)))))
 
 ====================
@@ -127826,14 +129059,15 @@ $ big_0^1 stretch(|, size: #1.5em)_0^1
         (formula
           (call
             (ident)
-            (formula
-              (symbol))
-            (tagged
-              (ident)
+            (group
               (formula
-                (code
-                  (number
-                    (unit))))))))))
+                (symbol))
+              (tagged
+                (ident)
+                (formula
+                  (code
+                    (number
+                      (unit)))))))))))
   (math
     (formula
       (attach
@@ -127843,27 +129077,29 @@ $ big_0^1 stretch(|, size: #1.5em)_0^1
       (attach
         (call
           (ident)
-          (formula
-            (symbol))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (symbol))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (number)
         (number))
       (attach
         (call
           (ident)
-          (formula
-            (ident))
-          (tagged
-            (ident)
+          (group
             (formula
-              (code
-                (number
-                  (unit))))))
+              (ident))
+            (tagged
+              (ident)
+              (formula
+                (code
+                  (number
+                    (unit)))))))
         (number)
         (number))
       (attach
@@ -127904,59 +129140,67 @@ $ ext(arrow.r) quad ext(arrow.l.double.bar) \
     (formula
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
+        (group
+          (formula
             (field
               (field
-                (ident)
+                (field
+                  (ident)
+                  (ident))
                 (ident))
-              (ident))
-            (ident))))
+              (ident)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
+      (linebreak)
+      (call
+        (ident)
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
+      (linebreak)
+      (call
+        (ident)
+        (group
+          (formula
             (ident))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (linebreak)
-      (call
-        (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (linebreak)
-      (call
-        (ident)
-        (formula
-          (ident)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/stretch/math-stretch-vertical
@@ -127993,93 +129237,105 @@ $ ext(bar.v) quad ext(bar.v.double) quad
     (formula
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (field
+        (group
+          (formula
             (field
               (ident)
-              (ident))
-            (ident))))
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (field
+                (ident)
+                (ident))
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (field
+        (group
+          (formula
+            (field
+              (field
+                (ident)
+                (ident))
+              (ident)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (field
+              (field
+                (ident)
+                (ident))
+              (ident)))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
             (field
               (ident)
-              (ident))
-            (ident))))
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
+        (group
+          (formula
             (field
               (ident)
-              (ident))
-            (ident))))
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (ident)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (field
-            (ident)
-            (ident)))))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))))))))
 
 ====================
 typst/stretch/math-stretch-shorthand
@@ -128099,74 +129355,80 @@ $stretch(↣, size: #2em)$
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (escape))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (escape))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (shorthand))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (shorthand))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/stretch/math-stretch-nested
@@ -128188,34 +129450,37 @@ $ stretch(base, size: #50%) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))
+            (symbol))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (symbol))
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit))))))))
+          (tagged
             (ident)
             (formula
-              (symbol))
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))))
-        (tagged
-          (ident)
-          (formula
-            (code
-              (number
-                (unit))))))))
+              (code
+                (number
+                  (unit)))))))))
   (parbreak)
   (code
     (let
@@ -128236,14 +129501,15 @@ $ stretch(base, size: #50%) $
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))))))
   (parbreak)
   (code
     (let
@@ -128252,26 +129518,28 @@ $ stretch(base, size: #50%) $
         (formula
           (call
             (ident)
-            (formula
-              (symbol))
-            (tagged
-              (ident)
+            (group
               (formula
-                (code
-                  (number
-                    (unit))))))))))
+                (symbol))
+              (tagged
+                (ident)
+                (formula
+                  (code
+                    (number
+                      (unit)))))))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit))))))))))
 
 ====================
 typst/stretch/math-stretch-attach-nested-equation
@@ -128298,8 +129566,9 @@ $ body^"text" $
         (formula
           (call
             (ident)
-            (formula
-              (symbol)))))))
+            (group
+              (formula
+                (symbol))))))))
   (math
     (formula
       (attach
@@ -128314,8 +129583,9 @@ $ body^"text" $
           (formula
             (call
               (ident)
-              (formula
-                (symbol))))))
+              (group
+                (formula
+                  (symbol)))))))
       (for
         (ident)
         (call
@@ -128369,8 +129639,9 @@ $ stretch(->)^"Gauss-Jordan Elimination" $
       (attach
         (call
           (ident)
-          (formula
-            (shorthand)))
+          (group
+            (formula
+              (shorthand))))
         (string)))))
 
 ====================
@@ -128388,55 +129659,61 @@ $ stretch(size: #200%, \/) quad
     (formula
       (call
         (ident)
-        (tagged
-          (ident)
+        (group
+          (tagged
+            (ident)
+            (formula
+              (code
+                (number
+                  (unit)))))
           (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (escape)))
+            (escape))))
       (ident)
       (escape)
       (ident)
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (escape)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (string))
-        (formula
-          (call
-            (ident)
-            (tagged
-              (ident)
-              (formula
-                (code
-                  (number
-                    (unit)))))
-            (formula
-              (escape)))))
-      (ident)
-      (call
-        (ident)
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (number
-                (unit)))))
-        (formula
-          (call
+            (string))
+          (formula
+            (escape))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (formula
+            (string))
+          (formula
+            (call
+              (ident)
+              (group
+                (tagged
+                  (ident)
+                  (formula
+                    (code
+                      (number
+                        (unit)))))
+                (formula
+                  (escape)))))))
+      (ident)
+      (call
+        (ident)
+        (group
+          (tagged
             (ident)
             (formula
-              (string))
-            (formula
-              (escape))))))))
+              (code
+                (number
+                  (unit)))))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string))
+                (formula
+                  (escape))))))))))
 
 ====================
 typst/stretch/math-stretch-fallback
@@ -128466,17 +129743,19 @@ $ integral_(-oo)^oo e^(-(m omega)/(2 planck) (x^2 + (2 i p)/(m omega) x)) dif x 
       (attach
         (call
           (ident)
-          (formula
-            (fraction
-              (letter)
-              (letter))
-            (symbol)))
+          (group
+            (formula
+              (fraction
+                (letter)
+                (letter))
+              (symbol))))
         (call
           (ident)
-          (formula
-            (fraction
-              (letter)
-              (letter)))))))
+          (group
+            (formula
+              (fraction
+                (letter)
+                (letter))))))))
   (math
     (formula
       (attach
@@ -128546,19 +129825,21 @@ $ sscript(sqrt(a / b) quad (c / d)) $
     (formula
       (call
         (ident)
-        (formula
-          (call
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (fraction
+                    (letter)
+                    (letter)))))
             (ident)
-            (formula
-              (fraction
-                (letter)
-                (letter))))
-          (ident)
-          (group
-            (formula
-              (fraction
-                (letter)
-                (letter)))))))))
+            (group
+              (formula
+                (fraction
+                  (letter)
+                  (letter))))))))))
 
 ====================
 typst/stretch/math-no-stretch-fallback
@@ -128586,14 +129867,16 @@ $ script(sqrt(x) (a)) $
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))
-          (group
-            (formula
-              (letter))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))))
+            (group
+              (formula
+                (letter)))))))))
 
 ====================
 typst/style/math-style-italic-default
@@ -128639,98 +129922,116 @@ $A, italic(A), upright(A), bold(A), bold(upright(A)), \
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
-      (symbol)
-      (linebreak)
-      (call
-        (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter)))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (linebreak)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (letter))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (letter))))
       (symbol)
       (linebreak)
       (call
         (ident)
-        (formula
-          (string)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (string)))))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (linebreak)
       (call
         (ident)
-        (formula
-          (string)))
+        (group
+          (formula
+            (string))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string)))))))
+      (symbol)
+      (linebreak)
+      (call
+        (ident)
+        (group
+          (formula
+            (string))))
       (group
         (formula
           (letter)))
       (ident)
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/style/math-style-fallback
@@ -128750,84 +130051,103 @@ serif(sans(A)) != serif(A)$
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (ident))))))))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (ident)))))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident)))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))))
       (shorthand)
       (ident)
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (shorthand)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (shorthand)
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/style/math-style-dotless
@@ -128858,132 +130178,154 @@ $ dotless.i dotless.j,
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident))))))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident))))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident))))))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident)))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (field
+                    (ident)
+                    (ident)))))))))))
 
 ====================
 typst/style/math-style-font-no-dotless
@@ -129025,82 +130367,92 @@ $ dotless.i dotless.j, upright(dotless.i dotless.j),
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (field
-            (ident)
-            (ident))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (field
+              (ident)
+              (ident)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (field
-                (ident)
-                (ident))
-              (field
-                (ident)
-                (ident))))))
-      (symbol)
-      (call
-        (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
                   (field
                     (ident)
                     (ident))
                   (field
                     (ident)
-                    (ident)))))))))))
+                    (ident))))))))
+      (symbol)
+      (call
+        (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (field
+                          (ident)
+                          (ident))
+                        (field
+                          (ident)
+                          (ident))))))))))))))
 
 ====================
 typst/style/math-style-exceptions
@@ -129120,138 +130472,169 @@ $h, bb(N), cal(R), Theta, italic(Theta), sans(Theta), sans(italic(Theta)) \
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (ident)
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/style/math-style-greek-exceptions
@@ -129266,28 +130649,33 @@ $bb(Gamma) , bb(gamma), bb(Pi), bb(pi), bb(sum)$
     (formula
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/style/math-style-hebrew-exceptions
@@ -129313,23 +130701,27 @@ $upright(aleph), upright(beth), upright(gimel), upright(daleth)$
     (formula
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))))))
+        (group
+          (formula
+            (ident)))))))
 
 ====================
 typst/style/math-style-script
@@ -129347,26 +130739,32 @@ $scr(E) cal(E) bold(scr(Y)) cal(bold(Y))$
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))))
   (parbreak)
   (code
     (show
@@ -129384,26 +130782,32 @@ $scr(E) cal(E) bold(scr(Y)) cal(bold(Y))$
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)))))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter))))))))))
 
 ====================
 typst/style/math-style-cluster
@@ -129428,29 +130832,36 @@ $cluster bb(cluster) bold(sans(upright(cluster))) scr(cluster) bold(cal(cluster)
       (ident)
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
-                  (ident)))))))
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (ident))))))))))
       (call
         (ident)
-        (formula
-          (ident)))
+        (group
+          (formula
+            (ident))))
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (ident))))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (ident))))))))))
 
 ====================
 typst/style/issue-3650-italic-equation
@@ -129468,25 +130879,28 @@ $bold(sin(x) "abc" #box[abc])$ \
       (formula
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (string))))
   (linebreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))
-          (string)
-          (code
+        (group
+          (formula
             (call
               (ident)
-              (content
-                (text))))))))
+              (group
+                (formula
+                  (letter))))
+            (string)
+            (code
+              (call
+                (ident)
+                (content
+                  (text)))))))))
   (linebreak)
   (strong
     (text)
@@ -129494,25 +130908,28 @@ $bold(sin(x) "abc" #box[abc])$ \
       (formula
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (string))))
   (linebreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)))
-          (string)
-          (code
+        (group
+          (formula
             (call
               (ident)
-              (content
-                (text))))))))
+              (group
+                (formula
+                  (letter))))
+            (string)
+            (code
+              (call
+                (ident)
+                (content
+                  (text)))))))))
   (linebreak))
 
 ====================
@@ -129528,20 +130945,24 @@ $ cal(B) cal(L) cal(P) cal(R) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (code
     (show
       (field
@@ -129558,20 +130979,24 @@ $ cal(B) cal(L) cal(P) cal(R) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter))))))
+        (group
+          (formula
+            (letter)))))))
 
 ====================
 typst/symbols/math-symbol-basic
@@ -129806,43 +131231,45 @@ $ underline(f' : NN -> RR) \
     (formula
       (call
         (ident)
-        (formula
-          (prime
-            (letter))
-          (symbol)
-          (ident)
-          (shorthand)
-          (ident)))
+        (group
+          (formula
+            (prime
+              (letter))
+            (symbol)
+            (ident)
+            (shorthand)
+            (ident))))
       (linebreak)
       (letter)
       (shorthand)
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (number)))
-          (align)
-          (string)
-          (letter)
-          (shorthand)
-          (number))
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (align)
-          (string)
-          (letter)
-          (shorthand)
-          (number))
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (ident)
-          (align)
-          (shorthand))))))
+        (group
+          (formula
+            (group
+              (formula
+                (number)))
+            (align)
+            (string)
+            (letter)
+            (shorthand)
+            (number))
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (align)
+            (string)
+            (letter)
+            (shorthand)
+            (number))
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (ident)
+            (align)
+            (shorthand)))))))
 
 ====================
 typst/syntax/math-shorthands-noncontinuable
@@ -129860,8 +131287,9 @@ $ x >=(y) / z \
       (fraction
         (apply
           (shorthand)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (linebreak)
       (letter)
@@ -129909,20 +131337,22 @@ $floor(phi.alt. )$
     (formula
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (symbol)))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (symbol))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (field
-            (ident)
-            (ident))
-          (symbol))))))
+        (group
+          (formula
+            (field
+              (ident)
+              (ident))
+            (symbol)))))))
 
 ====================
 typst/syntax/issue-4828-math-number-multi-char
@@ -129994,18 +131424,20 @@ $text(#red, "time"^2) + sqrt("place")$
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (ident)))
-        (formula
-          (attach
-            (string)
-            (number))))
+        (group
+          (formula
+            (code
+              (ident)))
+          (formula
+            (attach
+              (string)
+              (number)))))
       (symbol)
       (call
         (ident)
-        (formula
-          (string))))))
+        (group
+          (formula
+            (string)))))))
 
 ====================
 typst/text/math-text-single-grapheme-cluster
@@ -130237,22 +131669,25 @@ $ product.co_(B in scr(B))^(B in scr(bold(B))) cal(B)(X) $
             (formula
               (call
                 (ident)
-                (formula
-                  (ident)))))))))
+                (group
+                  (formula
+                    (ident))))))))))
   (math
     (formula
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))))
   (text)
   (math
@@ -130260,21 +131695,25 @@ $ product.co_(B in scr(B))^(B in scr(bold(B))) cal(B)(X) $
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter))))
   (math
     (formula
@@ -130288,23 +131727,27 @@ $ product.co_(B in scr(B))^(B in scr(bold(B))) cal(B)(X) $
             (ident)
             (call
               (ident)
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (group
           (formula
             (letter)
             (ident)
             (call
               (ident)
-              (formula
-                (call
-                  (ident)
-                  (formula
-                    (letter))))))))
+              (group
+                (formula
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter))))))))))
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (group
         (formula
           (letter))))))
@@ -130358,8 +131801,9 @@ $ cal(P)_i (X) * cal(C)_1 $
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (group
         (formula
@@ -130368,8 +131812,9 @@ $ cal(P)_i (X) * cal(C)_1 $
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number)))))
 
 ====================
@@ -130490,19 +131935,20 @@ $ lr(brace.stroked.l -1 brace.stroked.r) $
     (formula
       (call
         (ident)
-        (formula
-          (field
+        (group
+          (formula
             (field
-              (ident)
+              (field
+                (ident)
+                (ident))
               (ident))
-            (ident))
-          (symbol)
-          (number)
-          (field
+            (symbol)
+            (number)
             (field
-              (ident)
-              (ident))
-            (ident)))))))
+              (field
+                (ident)
+                (ident))
+              (ident))))))))
 
 ====================
 typst/text/math-optical-size-nested-scripts
@@ -130650,14 +132096,15 @@ $sum_(k in NN)^prime 1/k^2$
       (attach
         (call
           (ident)
-          (formula
-            (attach
-              (ident)
-              (group
-                (formula
-                  (letter)
-                  (ident)
-                  (ident))))))
+          (group
+            (formula
+              (attach
+                (ident)
+                (group
+                  (formula
+                    (letter)
+                    (ident)
+                    (ident)))))))
         (ident))
       (fraction
         (number)
@@ -130799,102 +132246,110 @@ $ f(t) = cases(
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)
-          (number)
-          (symbol)
-          (letter)
-          (symbol)
-          (number)
-          (escape))
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)))))
+        (group
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)
+            (number)
+            (symbol)
+            (letter)
+            (symbol)
+            (number)
+            (escape))
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string))))))
   (math
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)
-          (number)
-          (symbol)
-          (letter)
-          (symbol)
-          (number)
-          (escape))
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)))))
+        (group
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)
+            (number)
+            (symbol)
+            (letter)
+            (symbol)
+            (number)
+            (escape))
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string))))))
   (math
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)
-          (number)
-          (symbol)
-          (letter)
-          (symbol)
-          (number)
-          (escape))
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)))))
+        (group
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)
+            (number)
+            (symbol)
+            (letter)
+            (symbol)
+            (number)
+            (escape))
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string))))))
   (math
     (formula
       (apply
         (letter)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string)
-          (number)
-          (symbol)
-          (letter)
-          (symbol)
-          (number)
-          (escape))
-        (formula
-          (number)
-          (ident)
-          (align)
-          (string))))))
+        (group
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)
+            (number)
+            (symbol)
+            (letter)
+            (symbol)
+            (number)
+            (escape))
+          (formula
+            (number)
+            (ident)
+            (align)
+            (string)))))))
 
 ====================
 typst/text/issue-8261-string-as-empty
@@ -130959,23 +132414,25 @@ $ x = underbrace(
       (symbol)
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (symbol)
-          (shorthand)
-          (symbol)
-          (number))
-        (formula
-          (call
-            (ident)
-            (formula
-              (string))
-            (formula
-              (letter)
-              (symbol)
-              (letter))))))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (symbol)
+            (shorthand)
+            (symbol)
+            (number))
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (string))
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter))))))))))
 
 ====================
 typst/underover/math-underover-line-bracket
@@ -130995,24 +132452,27 @@ $ x = overbracket(
       (symbol)
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (call
-                (ident)
+        (group
+          (formula
+            (call
+              (ident)
+              (group
                 (formula
-                  (letter)
-                  (symbol)
-                  (letter))))))
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (symbol)
-          (shorthand)
-          (symbol)
-          (number))))))
+                  (call
+                    (ident)
+                    (group
+                      (formula
+                        (letter)
+                        (symbol)
+                        (letter))))))))
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (symbol)
+            (shorthand)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/underover/math-underover-brackets
@@ -131029,16 +132489,17 @@ $ underbracket([1, 2/3], "relevant stuff")
     (formula
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (number)
-              (symbol)
-              (fraction
+        (group
+          (formula
+            (group
+              (formula
                 (number)
-                (number)))))
-        (formula
-          (string)))
+                (symbol)
+                (fraction
+                  (number)
+                  (number)))))
+          (formula
+            (string))))
       (field
         (field
           (field
@@ -131050,16 +132511,17 @@ $ underbracket([1, 2/3], "relevant stuff")
         (ident))
       (call
         (ident)
-        (formula
-          (group
-            (formula
-              (fraction
-                (number)
-                (number))
-              (symbol)
-              (number))))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (group
+              (formula
+                (fraction
+                  (number)
+                  (number))
+                (symbol)
+                (number))))
+          (formula
+            (string)))))))
 
 ====================
 typst/underover/math-underover-parens
@@ -131077,23 +132539,25 @@ $ overparen(
     (formula
       (call
         (ident)
-        (formula
-          (call
-            (ident)
-            (formula
-              (letter)
-              (symbol)
-              (letter))
-            (formula
-              (string))))
-        (formula
-          (number)
-          (symbol)
-          (number)
-          (symbol)
-          (shorthand)
-          (symbol)
-          (number))))))
+        (group
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter))
+                (formula
+                  (string)))))
+          (formula
+            (number)
+            (symbol)
+            (number)
+            (symbol)
+            (shorthand)
+            (symbol)
+            (number)))))))
 
 ====================
 typst/underover/math-underover-shells
@@ -131111,21 +132575,23 @@ $ undershell(
     (formula
       (call
         (ident)
-        (formula
-          (number)
-          (symbol)
-          (call
-            (ident)
-            (formula
-              (number)
-              (symbol)
-              (shorthand))
-            (formula
-              (letter)
-              (symbol)
-              (letter))))
-        (formula
-          (string))))))
+        (group
+          (formula
+            (number)
+            (symbol)
+            (call
+              (ident)
+              (group
+                (formula
+                  (number)
+                  (symbol)
+                  (shorthand))
+                (formula
+                  (letter)
+                  (symbol)
+                  (letter)))))
+          (formula
+            (string)))))))
 
 ====================
 typst/underover/math-underover-line-subscript
@@ -131147,25 +132613,29 @@ $A_2 != overline(A)_2 != underline(A)_2 != underline(overline(A))_2 \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (number))
       (linebreak)
       (attach
@@ -131175,25 +132645,29 @@ $A_2 != overline(A)_2 != underline(A)_2 != underline(overline(A))_2 \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter))
       (linebreak)
       (attach
@@ -131203,25 +132677,29 @@ $A_2 != overline(A)_2 != underline(A)_2 != underline(overline(A))_2 \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter)))))
 
 ====================
@@ -131244,25 +132722,29 @@ $J^b != overline(J)^b != underline(J)^b != underline(overline(J))^b \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter))
       (linebreak)
       (attach
@@ -131272,25 +132754,29 @@ $J^b != overline(J)^b != underline(J)^b != underline(overline(J))^b \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (number))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (number))
       (linebreak)
       (attach
@@ -131300,25 +132786,29 @@ $J^b != overline(J)^b != underline(J)^b != underline(overline(J))^b \
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (letter)))
+          (group
+            (formula
+              (letter))))
         (letter))
       (shorthand)
       (attach
         (call
           (ident)
-          (formula
-            (call
-              (ident)
-              (formula
-                (letter)))))
+          (group
+            (formula
+              (call
+                (ident)
+                (group
+                  (formula
+                    (letter)))))))
         (letter)))))
 
 ====================
@@ -131339,54 +132829,58 @@ $ S = underbrace(beta (alpha) S I, "one line")
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)
-          (group
-            (formula
-              (ident)))
-          (letter)
-          (letter))
-        (formula
-          (string)))
+        (group
+          (formula
+            (ident)
+            (group
+              (formula
+                (ident)))
+            (letter)
+            (letter))
+          (formula
+            (string))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)
-          (group
-            (formula
-              (letter))))
-        (formula
-          (string)
-          (linebreak)
-          (string)))))
+        (group
+          (formula
+            (ident)
+            (group
+              (formula
+                (letter))))
+          (formula
+            (string)
+            (linebreak)
+            (string))))))
   (math
     (formula
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)
-          (group
-            (formula
-              (ident)))
-          (letter)
-          (letter))
-        (formula
-          (string)))
+        (group
+          (formula
+            (ident)
+            (group
+              (formula
+                (ident)))
+            (letter)
+            (letter))
+          (formula
+            (string))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident)
-          (group
-            (formula
-              (letter))))
-        (formula
-          (string)
-          (linebreak)
-          (string))))))
+        (group
+          (formula
+            (ident)
+            (group
+              (formula
+                (letter))))
+          (formula
+            (string)
+            (linebreak)
+            (string)))))))
 
 ====================
 typst/underover/math-underover-multiline-annotation-align
@@ -131405,33 +132899,35 @@ $ x = underbrace(
       (symbol)
       (call
         (ident)
-        (formula
-          (string))
-        (comment)
-        (formula
-          (call
-            (ident)
-            (formula
-              (align)
-              (number)
-              (symbol)
-              (number)
-              (linebreak)
-              (number)
-              (symbol)
-              (align)
-              (number))
-            (formula
-              (letter)
-              (letter)
-              (symbol)
-              (align)
-              (letter)
-              (linebreak)
-              (letter)
-              (symbol)
-              (align)
-              (letter))))))))
+        (group
+          (formula
+            (string))
+          (comment)
+          (formula
+            (call
+              (ident)
+              (group
+                (formula
+                  (align)
+                  (number)
+                  (symbol)
+                  (number)
+                  (linebreak)
+                  (number)
+                  (symbol)
+                  (align)
+                  (number))
+                (formula
+                  (letter)
+                  (letter)
+                  (symbol)
+                  (align)
+                  (letter)
+                  (linebreak)
+                  (letter)
+                  (symbol)
+                  (align)
+                  (letter))))))))))
 
 ====================
 typst/underover/math-underover-line-fill-stroke
@@ -131466,13 +132962,15 @@ typst/underover/math-underover-line-fill-stroke
           (formula
             (call
               (ident)
-              (formula
-                (ident)))
+              (group
+                (formula
+                  (ident))))
             (symbol)
             (call
               (ident)
-              (formula
-                (ident))))))))
+              (group
+                (formula
+                  (ident)))))))))
   (code
     (call
       (call
@@ -131490,13 +132988,15 @@ typst/underover/math-underover-line-fill-stroke
           (formula
             (call
               (ident)
-              (formula
-                (ident)))
+              (group
+                (formula
+                  (ident))))
             (symbol)
             (call
               (ident)
-              (formula
-                (ident)))))))))
+              (group
+                (formula
+                  (ident))))))))))
 
 ====================
 typst/vec/math-vec-gap
@@ -131521,10 +133021,11 @@ $ vec(1, 2) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/vec/math-vec-align
@@ -131539,49 +133040,52 @@ $ vec(-1, 1, -1, align: #left)
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident)))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident))))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident)))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident))))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (code
-              (ident))))))))
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (code
+                (ident)))))))))
 
 ====================
 typst/vec/math-vec-align-explicit-alternating
@@ -131600,24 +133104,25 @@ $ vec(
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))))))
+        (group
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string))
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string))
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string)))))))
 
 ====================
 typst/vec/math-vec-wide
@@ -131634,14 +133139,15 @@ $ v = vec(1, 2+3, 4) $
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)
-          (symbol)
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)
+            (symbol)
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/vec/math-vec-delim-set
@@ -131667,10 +133173,11 @@ $ vec(1, 2) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/vec/math-vec-delim-empty-string
@@ -131813,20 +133320,22 @@ $ vec(a, b, c) vec(a \ b \ c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter)
-          (linebreak)
-          (letter)
-          (linebreak)
-          (letter))))))
+        (group
+          (formula
+            (letter)
+            (linebreak)
+            (letter)
+            (linebreak)
+            (letter)))))))
 
 ====================
 typst/vec/math-vec-linebreaks-trailing
@@ -131843,9 +133352,10 @@ $ vec(a \ ) $
     (formula
       (call
         (ident)
-        (formula
-          (letter)
-          (linebreak))))))
+        (group
+          (formula
+            (letter)
+            (linebreak)))))))
 
 ====================
 typst/vec/math-vec-delim-class
@@ -131862,28 +133372,30 @@ $ 2 vec(a, delim: bar.v)2 $
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number)))
   (math
     (formula
       (number)
       (call
         (ident)
-        (formula
-          (letter))
-        (tagged
-          (ident)
+        (group
           (formula
-            (field
-              (ident)
-              (ident)))))
+            (letter))
+          (tagged
+            (ident)
+            (formula
+              (field
+                (ident)
+                (ident))))))
       (number))))
 
 ====================
@@ -137804,12 +139316,13 @@ typst/enum/issue-1204-enum-baseline-alignment
           (letter))
         (call
           (ident)
-          (formula
-            (attach
-              (letter)
-              (number)))
-          (formula
-            (letter))))))
+          (group
+            (formula
+              (attach
+                (letter)
+                (number)))
+            (formula
+              (letter)))))))
   (item
     (code
       (call
@@ -144021,22 +145534,23 @@ typst/list/list-baseline-text-with-math
                   (formula
                     (call
                       (ident)
-                      (formula
-                        (fraction
-                          (group
-                            (formula
-                              (attach
-                                (ident)
-                                (group
-                                  (formula
-                                    (letter)
-                                    (symbol)
-                                    (number)))
-                                (number))
-                              (attach
-                                (letter)
-                                (letter))))
-                          (number))))))))
+                      (group
+                        (formula
+                          (fraction
+                            (group
+                              (formula
+                                (attach
+                                  (ident)
+                                  (group
+                                    (formula
+                                      (letter)
+                                      (symbol)
+                                      (number)))
+                                  (number))
+                                (attach
+                                  (letter)
+                                  (letter))))
+                            (number)))))))))
             (number)))))
     (item
       (math
@@ -144054,22 +145568,23 @@ typst/list/list-baseline-text-with-math
                   (formula
                     (call
                       (ident)
-                      (formula
-                        (fraction
-                          (group
-                            (formula
-                              (attach
-                                (ident)
-                                (group
-                                  (formula
-                                    (letter)
-                                    (symbol)
-                                    (number)))
-                                (number))
-                              (attach
-                                (letter)
-                                (letter))))
-                          (number))))))))
+                      (group
+                        (formula
+                          (fraction
+                            (group
+                              (formula
+                                (attach
+                                  (ident)
+                                  (group
+                                    (formula
+                                      (letter)
+                                      (symbol)
+                                      (number)))
+                                  (number))
+                                (attach
+                                  (letter)
+                                  (letter))))
+                            (number)))))))))
             (number)))))))
 
 ====================
@@ -144093,22 +145608,23 @@ typst/list/list-baseline-math-fraction
                 (formula
                   (call
                     (ident)
-                    (formula
-                      (fraction
-                        (group
-                          (formula
-                            (attach
-                              (ident)
-                              (group
-                                (formula
-                                  (letter)
-                                  (symbol)
-                                  (number)))
-                              (number))
-                            (attach
-                              (letter)
-                              (letter))))
-                        (number))))))))
+                    (group
+                      (formula
+                        (fraction
+                          (group
+                            (formula
+                              (attach
+                                (ident)
+                                (group
+                                  (formula
+                                    (letter)
+                                    (symbol)
+                                    (number)))
+                                (number))
+                              (attach
+                                (letter)
+                                (letter))))
+                          (number)))))))))
           (number))))))
 
 ====================
@@ -145180,12 +146696,13 @@ typst/list/issue-1204-list-baseline-alignment
           (letter))
         (call
           (ident)
-          (formula
-            (attach
-              (letter)
-              (number)))
-          (formula
-            (letter))))))
+          (group
+            (formula
+              (attach
+                (letter)
+                (number)))
+            (formula
+              (letter)))))))
   (item
     (code
       (call
@@ -154050,8 +155567,9 @@ typst/figure/figure-tags-with-alt-flatten-content-basic
                   (number)))
               (apply
                 (letter)
-                (formula
-                  (letter))))))))))
+                (group
+                  (formula
+                    (letter)))))))))))
 
 ====================
 typst/figure/figure-tags-with-alt-flatten-content-complex
@@ -167581,8 +169099,9 @@ typst/methods/math-field-call-accent-accent
                   (ident)
                   (ident))
                 (ident))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (math
           (formula
             (code
@@ -167617,8 +169136,9 @@ typst/methods/math-field-call-accent-non-func
               (field
                 (ident)
                 (ident))
-              (formula
-                (letter)))))
+              (group
+                (formula
+                  (letter))))))
         (math
           (formula
             (field
@@ -167674,12 +169194,13 @@ typst/methods/math-field-call-import-module
               (field
                 (ident)
                 (ident))
-              (formula
-                (code
-                  (number)))
-              (formula
-                (code
-                  (number))))))
+              (group
+                (formula
+                  (code
+                    (number)))
+                (formula
+                  (code
+                    (number)))))))
         (math
           (formula
             (code
@@ -167717,7 +169238,8 @@ $ std.assert.noteq() $
           (field
             (ident)
             (ident))
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-unknown-generic-type
@@ -167751,7 +169273,8 @@ $ std.red.fun() $
           (field
             (ident)
             (ident))
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-unknown-content
@@ -167789,7 +169312,8 @@ $ pi.fun() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-invalid-content-field-func
@@ -167859,10 +169383,11 @@ $ cancel.angle(#30deg) $
         (field
           (ident)
           (ident))
-        (formula
-          (code
-            (number
-              (unit))))))))
+        (group
+          (formula
+            (code
+              (number
+                (unit)))))))))
 
 ====================
 typst/methods/field-call-invalid-non-func
@@ -167919,7 +169444,8 @@ typst/methods/math-field-call-invalid-non-func
                 (field
                   (ident)
                   (ident))
-                (ident))))))))
+                (ident))
+              (group)))))))
   (comment))
 
 ====================
@@ -167981,7 +169507,8 @@ $ pi.alt() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-dict-non-func
@@ -168038,7 +169565,8 @@ $ pi.alt() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-args-invalid
@@ -168103,7 +169631,8 @@ $ pi.alt() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-args-non-func
@@ -168164,7 +169693,8 @@ $ pi.alt() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-mut-basic
@@ -168249,39 +169779,45 @@ $
             (field
               (ident)
               (ident))
-            (formula
-              (string)))
+            (group
+              (formula
+                (string))))
           (call
             (field
               (ident)
               (ident))
-            (formula
-              (code
-                (number)))
-            (formula
-              (call
-                (field
-                  (ident)
-                  (ident))
-                (formula
-                  (string)))))
+            (group
+              (formula
+                (code
+                  (number)))
+              (formula
+                (call
+                  (field
+                    (ident)
+                    (ident))
+                  (group
+                    (formula
+                      (string)))))))
           (call
             (field
               (ident)
               (ident))
-            (formula
-              (call
-                (field
-                  (ident)
-                  (ident))))
-            (formula
-              (call
-                (field
-                  (ident)
-                  (ident))
-                (formula
-                  (code
-                    (number))))))))))
+            (group
+              (formula
+                (call
+                  (field
+                    (ident)
+                    (ident))
+                  (group)))
+              (formula
+                (call
+                  (field
+                    (ident)
+                    (ident))
+                  (group
+                    (formula
+                      (code
+                        (number))))))))))))
   (code
     (call
       (ident)
@@ -168591,7 +170127,8 @@ $ dict.pop() $
       (call
         (field
           (ident)
-          (ident))))))
+          (ident))
+        (group)))))
 
 ====================
 typst/methods/field-call-dict-non-func-pop-arg
@@ -168649,10 +170186,11 @@ $ dict.pop(arg: "something") $
         (field
           (ident)
           (ident))
-        (tagged
-          (ident)
-          (formula
-            (string)))))))
+        (group
+          (tagged
+            (ident)
+            (formula
+              (string))))))))
 
 ====================
 typst/methods/field-call-mut-access
@@ -168804,9 +170342,10 @@ typst/methods/math-field-call-mut-access-module-push
                   (ident)
                   (ident))
                 (ident))
-              (formula
-                (code
-                  (number))))))
+              (group
+                (formula
+                  (code
+                    (number)))))))
         (math
           (formula
             (code
@@ -169150,12 +170689,13 @@ typst/methods/math-field-call-accent-eval-order-assign
                 (field
                   (ident)
                   (ident))
-                (formula
-                  (code
-                    (block
-                      (assign
-                        (ident)
-                        (ident))))))))
+                (group
+                  (formula
+                    (code
+                      (block
+                        (assign
+                          (ident)
+                          (ident)))))))))
           (math
             (formula
               (code
@@ -169255,11 +170795,12 @@ typst/methods/math-field-call-accent-eval-order-shadowed
                 (field
                   (ident)
                   (ident))
-                (formula
-                  (code
-                    (let
-                      (ident)
-                      (bool)))))))
+                (group
+                  (formula
+                    (code
+                      (let
+                        (ident)
+                        (bool))))))))
           (math
             (formula
               (code
@@ -169363,11 +170904,12 @@ typst/methods/math-field-call-accent-eval-order-shadowed-push
                 (field
                   (ident)
                   (ident))
-                (formula
-                  (code
-                    (let
-                      (ident)
-                      (bool)))))))
+                (group
+                  (formula
+                    (code
+                      (let
+                        (ident)
+                        (bool))))))))
           (math
             (formula
               (code
@@ -202368,20 +203910,23 @@ $ a dot cancel(5) = cancel(25) 5 x + cancel(5) 1 $
       (ident)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (symbol)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (number)
       (letter)
       (symbol)
       (call
         (ident)
-        (formula
-          (number)))
+        (group
+          (formula
+            (number))))
       (number))))
 
 ====================
@@ -202431,17 +203976,19 @@ $ nabla dot bold(E) = frac(rho, epsilon_0) $
       (ident)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (ident))
-        (formula
-          (attach
-            (ident)
-            (number)))))))
+        (group
+          (formula
+            (ident))
+          (formula
+            (attach
+              (ident)
+              (number))))))))
 
 ====================
 typst/gradient/gradient-math-root
@@ -202492,25 +204039,27 @@ $ x_"1,2" = frac(-b plus.minus sqrt(b^2 - 4 a c), 2 a) $
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol)
-          (letter)
-          (field
-            (ident)
-            (ident))
-          (call
-            (ident)
-            (formula
-              (attach
-                (letter)
-                (number))
-              (symbol)
-              (number)
-              (letter)
-              (letter))))
-        (formula
-          (number)
-          (letter))))))
+        (group
+          (formula
+            (symbol)
+            (letter)
+            (field
+              (ident)
+              (ident))
+            (call
+              (ident)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (number))
+                  (symbol)
+                  (number)
+                  (letter)
+                  (letter)))))
+          (formula
+            (number)
+            (letter)))))))
 
 ====================
 typst/gradient/gradient-math-mat
@@ -202563,24 +204112,25 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/gradient/gradient-math-underover
@@ -202628,16 +204178,18 @@ $ overline("hello, world!") $
     (formula
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number))))))
+        (group
+          (formula
+            (attach
+              (letter)
+              (number)))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (string))))))
+        (group
+          (formula
+            (string)))))))
 
 ====================
 typst/gradient/gradient-math-dir
@@ -202695,24 +204247,25 @@ $ x_"1,2" = frac(-b plus.minus sqrt(b^2 - 4 a c), 2 a) $
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -202722,25 +204275,27 @@ $ x_"1,2" = frac(-b plus.minus sqrt(b^2 - 4 a c), 2 a) $
       (symbol)
       (call
         (ident)
-        (formula
-          (symbol)
-          (letter)
-          (field
-            (ident)
-            (ident))
-          (call
-            (ident)
-            (formula
-              (attach
-                (letter)
-                (number))
-              (symbol)
-              (number)
-              (letter)
-              (letter))))
-        (formula
-          (number)
-          (letter))))))
+        (group
+          (formula
+            (symbol)
+            (letter)
+            (field
+              (ident)
+              (ident))
+            (call
+              (ident)
+              (group
+                (formula
+                  (attach
+                    (letter)
+                    (number))
+                  (symbol)
+                  (number)
+                  (letter)
+                  (letter)))))
+          (formula
+            (number)
+            (letter)))))))
 
 ====================
 typst/gradient/gradient-math-misc
@@ -202793,8 +204348,9 @@ $ attach(
     (formula
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (ident)
       (letter)
@@ -202802,22 +204358,25 @@ $ attach(
       (symbol)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))
+        (group
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)))))
+        (group
+          (formula
+            (letter))))))
   (math
     (formula
       (letter)
@@ -202825,14 +204384,15 @@ $ attach(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (tagged
-          (ident)
+        (group
           (formula
-            (string))))))
+            (number))
+          (formula
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (string)))))))
   (math
     (formula
       (attach
@@ -202849,36 +204409,37 @@ $ attach(
     (formula
       (call
         (ident)
-        (formula
-          (ident))
-        (tagged
-          (ident)
+        (group
           (formula
-            (ident)))
-        (tagged
-          (ident)
-          (formula
-            (ident)))
-        (tagged
-          (ident)
-          (formula
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)
-            (symbol)
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)
-            (symbol)
-            (number)))
-        (tagged
-          (ident)
-          (formula
-            (number)))))))
+            (ident))
+          (tagged
+            (ident)
+            (formula
+              (ident)))
+          (tagged
+            (ident)
+            (formula
+              (ident)))
+          (tagged
+            (ident)
+            (formula
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)
+              (symbol)
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number)
+              (symbol)
+              (number)))
+          (tagged
+            (ident)
+            (formula
+              (number))))))))
 
 ====================
 typst/gradient/gradient-math-radial
@@ -202938,24 +204499,25 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/gradient/gradient-math-conic
@@ -203008,24 +204570,25 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))))))
+        (group
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))))))
 
 ====================
 typst/gradient/gradient-kind

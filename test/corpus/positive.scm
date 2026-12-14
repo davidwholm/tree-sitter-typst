@@ -2788,8 +2788,9 @@ $eq.not(0)$
 				item: (field
 					(ident)
 					field: (ident))
-				(formula
-					(number))))))
+				(group
+					(formula
+						(number)))))))
 
 
 =====================
@@ -2803,8 +2804,9 @@ $y[5)$
 		(formula
 			(apply
 				item: (letter)
-				(formula
-					(number))))))
+				(group
+					(formula
+						(number)))))))
 
 
 =====================
@@ -2834,7 +2836,8 @@ $1^\=()$
 			(attach
 				(number)
 				sup: (apply
-					item: (escape))))))
+					item: (escape)
+					(group))))))
 
 
 =====================
@@ -2849,7 +2852,8 @@ $1^"hello"()$
 			(attach
 				(number)
 				sup: (apply
-					item: (string))))))
+					item: (string)
+					(group))))))
 
 
 =====================
@@ -2896,8 +2900,9 @@ $ cal(A) :=
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(letter)))
+				(group
+					(formula
+						(letter))))
 			(shorthand)
 			(group
 				(formula
@@ -3407,10 +3412,11 @@ $lim(1, 3)$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(number))
-				(formula
-					(number))))))
+				(group
+					(formula
+						(number))
+					(formula
+						(number)))))))
 
 
 =====================
@@ -3424,14 +3430,15 @@ $lim(1, 3; 5, 9)$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(number))
-				(formula
-					(number))
-				(formula
-					(number))
-				(formula
-					(number))))))
+				(group
+					(formula
+						(number))
+					(formula
+						(number))
+					(formula
+						(number))
+					(formula
+						(number)))))))
 
 
 =====================
@@ -3538,10 +3545,11 @@ $mt( dl: 0)$
 		(formula
 			(call
 				item: (ident)
-				(tagged
-					field: (ident)
-					(formula
-						(number)))))))
+				(group
+					(tagged
+						field: (ident)
+						(formula
+							(number))))))))
 
 
 =====================
@@ -3555,14 +3563,15 @@ $mat(2, 2, delim: "[")$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(number))
-				(formula
-					(number))
-				(tagged
-					field: (ident)
+				(group
 					(formula
-						(string)))))))
+						(number))
+					(formula
+						(number))
+					(tagged
+						field: (ident)
+						(formula
+							(string))))))))
 
 
 =====================
@@ -3576,10 +3585,11 @@ $ap(av:0)$
 		(formula
 			(call
 				item: (ident)
-				(tagged
-					field: (ident)
-					(formula
-						(number)))))))
+				(group
+					(tagged
+						field: (ident)
+						(formula
+							(number))))))))
 
 
 =====================
@@ -3623,10 +3633,11 @@ $ mat(
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(field
-						(ident)
-						field: (ident)))))))
+				(group
+					(formula
+						(field
+							(ident)
+							field: (ident))))))))
 
 
 =====================
@@ -3640,8 +3651,9 @@ $mat(a)$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(letter))))))
+				(group
+					(formula
+						(letter)))))))
 
 
 =====================
@@ -3655,8 +3667,9 @@ $mat(avvv)$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(ident))))))
+				(group
+					(formula
+						(ident)))))))
 
 
 =====================
@@ -3670,9 +3683,10 @@ $mat(/* hello */ avvv)$
 		(formula
 			(call
 				item: (ident)
-				(comment)
-				(formula
-					(ident))))))
+				(group
+					(comment)
+					(formula
+						(ident)))))))
 
 
 =====================
@@ -3686,11 +3700,12 @@ $mat(/* hello */ delim: "[")$
 		(formula
 			(call
 				item: (ident)
-				(comment)
-				(tagged
-					field: (ident)
-					(formula
-						(string)))))))
+				(group
+					(comment)
+					(tagged
+						field: (ident)
+						(formula
+							(string))))))))
 
 
 =====================
@@ -3838,7 +3853,8 @@ $e^mat()'$
 				(letter)
 				sup: (prime
 					(call
-						item: (ident)))))))
+						item: (ident)
+						(group)))))))
 
 
 =====================
@@ -4498,13 +4514,14 @@ $ lim_x =
 			(attach
 				(call
 					item: (ident)
-					(formula
-						(string))
-					(tagged
-						field: (ident)
+					(group
 						(formula
-							(code
-								(bool)))))
+							(string))
+						(tagged
+							field: (ident)
+							(formula
+								(code
+									(bool))))))
 				sub: (letter)))))
 
 
@@ -4521,13 +4538,14 @@ $ op("custom",
 			(attach
 				(call
 					item: (ident)
-					(formula
-						(string))
-					(tagged
-						field: (ident)
+					(group
 						(formula
-							(code
-								(bool)))))
+							(string))
+						(tagged
+							field: (ident)
+							(formula
+								(code
+									(bool))))))
 				sub: (group
 					(formula
 						(letter)
@@ -4548,21 +4566,23 @@ $ vec(a, b, c) dot vec(1, 2, 3)
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(letter))
-				(formula
-					(letter))
-				(formula
-					(letter)))
+				(group
+					(formula
+						(letter))
+					(formula
+						(letter))
+					(formula
+						(letter))))
 			(ident)
 			(call
 				item: (ident)
-				(formula
-					(number))
-				(formula
-					(number))
-				(formula
-					(number)))
+				(group
+					(formula
+						(number))
+					(formula
+						(number))
+					(formula
+						(number))))
 			(symbol)
 			(letter)
 			(symbol)
@@ -5055,7 +5075,8 @@ $2^:=()$
 			(attach
 				(number)
 				sup: (apply
-					item: (shorthand))))))
+					item: (shorthand)
+					(group))))))
 
 
 =====================
@@ -5085,7 +5106,8 @@ $2^Ⅷ()$
 			(attach
 				(number)
 				sup: (apply
-					item: (letter))))))
+					item: (letter)
+					(group))))))
 
 
 =====================
@@ -5100,7 +5122,8 @@ $2^〇()$
 			(attach
 				(number)
 				sup: (apply
-					item: (letter))))))
+					item: (letter)
+					(group))))))
 
 
 =====================
@@ -5481,39 +5504,41 @@ $ f(x, y) := cases(
 		(formula
 			(apply
 				item: (letter)
-				(formula
-					(letter)
-					(symbol)
-					(letter)))
+				(group
+					(formula
+						(letter)
+						(symbol)
+						(letter))))
 			(shorthand)
 			(call
 				item: (ident)
-				(formula
-					(number)
-					(string)
-					(fraction
-						(group
-							(formula
-								(letter)
-								(ident)
-								(letter)))
+				(group
+					(formula
+						(number)
+						(string)
+						(fraction
+							(group
+								(formula
+									(letter)
+									(ident)
+									(letter)))
+							(number))
+						(shorthand)
 						(number))
-					(shorthand)
-					(number))
-				(formula
-					(number)
-					(string)
-					(letter)
-					(string))
-				(formula
-					(number)
-					(string)
-					(letter)
-					(ident)
-					(ident))
-				(formula
-					(number)
-					(string))))))
+					(formula
+						(number)
+						(string)
+						(letter)
+						(string))
+					(formula
+						(number)
+						(string)
+						(letter)
+						(ident)
+						(ident))
+					(formula
+						(number)
+						(string)))))))
 
 
 =====================
@@ -5636,10 +5661,11 @@ $ (x+y)^n=sum_(k=0)^n binom(n, k) x^k y^(n-k). $
 				sup: (letter))
 			(call
 				item: (ident)
-				(formula
-					(letter))
-				(formula
-					(letter)))
+				(group
+					(formula
+						(letter))
+					(formula
+						(letter))))
 			(attach
 				(letter)
 				sup: (letter))
@@ -6724,16 +6750,18 @@ $func(b: x) func(b : x)$
 		(formula
 			(call
 				item: (ident)
-				(tagged
-					field: (ident)
-					(formula
-						(letter))))
+				(group
+					(tagged
+						field: (ident)
+						(formula
+							(letter)))))
 			(call
 				item: (ident)
-				(formula
-					(letter)
-					(symbol)
-					(letter))))))
+				(group
+					(formula
+						(letter)
+						(symbol)
+						(letter)))))))
 
 
 =====================
@@ -6747,20 +6775,23 @@ $func(m::) func(m:=) func(m::=)$
 		(formula
 			(call
 				item: (ident)
-				(tagged
-					field: (ident)
+				(group
+					(tagged
+						field: (ident)
+						(formula
+							(symbol)))))
+			(call
+				item: (ident)
+				(group
 					(formula
-						(symbol))))
+						(letter)
+						(shorthand))))
 			(call
 				item: (ident)
-				(formula
-					(letter)
-					(shorthand)))
-			(call
-				item: (ident)
-				(formula
-					(letter)
-					(shorthand))))))
+				(group
+					(formula
+						(letter)
+						(shorthand)))))))
 
 
 =====================
@@ -6774,18 +6805,19 @@ $ rule(name: "Bool", "bool" b : "Expr", b : ) $
 		(formula
 			(call
 				item: (ident)
-				(tagged
-					field: (ident)
+				(group
+					(tagged
+						field: (ident)
+						(formula
+							(string)))
 					(formula
-						(string)))
-				(formula
-					(string)
-					(letter)
-					(symbol)
-					(string))
-				(formula
-					(letter)
-					(symbol))))))
+						(string)
+						(letter)
+						(symbol)
+						(string))
+					(formula
+						(letter)
+						(symbol)))))))
 
 
 =====================

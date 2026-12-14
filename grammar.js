@@ -270,9 +270,14 @@ module.exports = grammar({
       $._immediate_math_field,
       field('field', alias($._token_math_ident, $.ident))
     )),
+    // The arguments are a group, as in code: f(a, b) is
+    // (call (ident) (group (formula) (formula))).
     _math_call: $ => prec(8, seq(
       field('item', $._math_item),
       $._immediate_math_call,
+      alias($._math_args, $.group),
+    )),
+    _math_args: $ => prec(8, seq(
       L($, '_l_math_lpar'),
       repeat(seq(
         choice(alias($._math_tagged, $.tagged), optional($.formula)),
@@ -302,7 +307,7 @@ module.exports = grammar({
         $._math_item,
       )),
       $._immediate_math_apply,
-      $._math_group
+      alias($._math_group, $.group),
     )),
     _math_shorthand: $ => seq(T($, '_l_math_shorthand'), $._immediate),
     _math_symbol: $ => choice(

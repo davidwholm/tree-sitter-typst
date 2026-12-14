@@ -378,10 +378,10 @@
     },
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
-          "type": "formula",
+          "type": "group",
           "named": true
         }
       ]
@@ -1553,23 +1553,15 @@
       }
     },
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
         {
           "type": "content",
           "named": true
         },
         {
-          "type": "formula",
-          "named": true
-        },
-        {
           "type": "group",
-          "named": true
-        },
-        {
-          "type": "tagged",
           "named": true
         }
       ]
