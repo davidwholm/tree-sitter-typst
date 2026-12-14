@@ -38,9 +38,14 @@ The status in this fork (see [PATCHED.md](PATCHED.md)), updated from upstream's 
   - [x] Helix
   - [x] Emacs
   - [x] NeoVim
-- Not pursued in this fork: the full rewrite, a parser generator, and
-  moving all lexing to the scanner.  Editors' queries depend on this
-  grammar's node names, so this fork fixes the grammar in place.
+- [x] Migrate all lexing to the external scanner: every token is
+      external; see "Lexing" in [DOC.md](DOC.md)
+- [x] A parser generator for the lexer: `lexer/generate.js` compiles the
+      tokens of `lexer/tokens.js` (a regular, type 3, grammar) to a DFA
+- [x] Rewrite the scanner for a maintainable code base: one scan
+      function per concern, tried in order.  The grammar's rules and node
+      names stay, since editors' queries depend on them; trees are as
+      before, except that math call arguments are now a `group`
 
 ## Features
 

@@ -14,6 +14,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 dest="$here/../../tree-sitter/libtree-sitter-typst.dylib"
 
 cd "$here"
+node lexer/generate.js          # lexer/tokens.js -> src/lexer.h
 npx -y "$CLI" generate --abi "$ABI"
 
 if [ "${1-}" != "--no-test" ]; then

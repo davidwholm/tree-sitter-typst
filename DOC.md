@@ -35,6 +35,55 @@ The solution is to rely on external scanner when parsing spaces or comments. Let
 
 This way when a token has to be immediate, an external token can be required and will only match if flag is `true`. It means, any pre-immediate token have to be preceded by a token that will set to `true` the flag.
 
+# Lexing
+
+The scanner (`src/scanner.c`) lexes every token: all are external.  A
+call first tries the context-sensitive tokens, then the tokens of
+`lexer/tokens.js`.
+
+## Context tokens
+
+`scan_context` tries a list of scan functions in order (`scan_fns`).
+Each returns a token; `SCAN_NEXT`, none of its tokens, so the next
+function is tried; or `SCAN_NONE`, no context token here at all, so the
+DFA lexes.  The order matters: trivia before line starts, immediate
+tokens after trivia, and so on.
+
+## The DFA
+
+`lexer/tokens.js` lists the tokens tree-sitter's own lexer used to lex,
+as literal strings or patterns.  `lexer/generate.js` parses the
+patterns, builds an NFA for each token (Thompson's construction) and one
+DFA for all (subset construction), and writes it to `src/lexer.h` as
+tables, with the runtime of `lexer/runtime.h`.  A DFA state keeps the
+tokens its NFA states belong to, so the scanner lexes with exactly the
+tokens valid in the parse state, and resolves conflicts as tree-sitter
+does: higher precedence, then the longer match, then a string over a
+pattern, then the token listed first.  Keywords are lexed as identifiers,
+then looked up.
+
+## Going back
+
+Tree-sitter's lexer cannot go back: a token ends where `mark_end` was
+last called, and only moves forward.  When a context scan looks ahead and
+gives up, the scanner has the characters it read (`self->buf`): the DFA
+runs over them first, then reads on.  If the token ends before what was
+read, too late to mark its end, the scanner returns `_hint`, a hidden
+zero-width extra, and sets `lexical_only`: the parse state stays the
+same, and the next call lexes from the same place with the DFA alone.
+
+## Invalid tokens and errors
+
+When no valid token matches, the scanner lexes an invalid one, for the
+parser to report and recover from: one of the general tokens of the
+parse state's mode (`modes` in tokens.js), as tree-sitter's own lexer,
+whose states held the tokens of similar parse states, did.  After a
+syntax error (every external valid, `_recovery` included) it lexes with
+the tokens of tree-sitter's old error recovery state (`recovery: false`
+marks the others).  The lexical tokens come first in `externals`, as
+tree-sitter numbered them when they were its own: error recovery tries
+missing tokens in that order.
+
 # Scanner
 
 ## Containers

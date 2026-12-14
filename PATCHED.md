@@ -54,6 +54,22 @@ grammar parses with ERROR or MISSING.  It lists none now; keep it so.
 `src/parser.c` is generated: on a conflict there, resolve `grammar.js`
 and regenerate.
 
+## Lexing in the scanner
+
+On branch `rewrite`, merged into `local`: the scanner lexes every token
+(see "Lexing" in DOC.md).  `lexer/tokens.js` lists the tokens that
+tree-sitter's own lexer used to lex, and `lexer/generate.js` compiles
+them to `src/lexer.h`; `build.sh` runs it.  Edit tokens there, never in
+`grammar.js`.
+
+- Every corpus tree is as before, except 9 error-recovery snapshots
+  (reviewed): the parse table no longer merges states over externally
+  lexed tokens (7103 states, from 4435), which changes how some errors
+  are recovered from.
+- **Math call arguments are a `group`**, as in code: `$f(a, b)$` is
+  `(call item: (ident) (group (formula ...) (formula ...)))`, and the
+  argument of an `apply` (`$f(x)$`) too.
+
 ## Fixes
 
 - **Math named arguments need the colon right after the name.** Typst
