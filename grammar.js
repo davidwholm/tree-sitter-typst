@@ -85,7 +85,6 @@ module.exports = grammar({
     $._token_raw_blck_rdlm,
     $._token_raw_blck_blob,
     $._token_raw_lang,
-    $._token_identifier,
     $._token_label,
     $._token_anti_markup,
 

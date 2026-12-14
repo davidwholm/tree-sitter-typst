@@ -3928,10 +3928,6 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_token_identifier"
-    },
-    {
-      "type": "SYMBOL",
       "name": "_token_label"
     },
     {
